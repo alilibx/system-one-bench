@@ -566,6 +566,17 @@
       "cost_basis": "At list price",
       "latency": "API; not timed (round 13 ran on Google's own API from a machine whose round trips don't compare with the board's)",
       "note": "Closed weights, on Google's Decisions API, which takes a different request body: run_decisions.py --provider google sends the same state and questions, with the state as JSON text in `input`, noul criteria renamed true_description and false_description, and images as image blocks. Google's safety filter refused 4 text cases (2 OSACT4 offensive, 1 SST-5, 1 DAIR Emotion), which count as wrong. Cost is input tokens at the $0.10 per 1M list price, since the API reports no cost. Ran on a paid-tier key, so Google doesn't train on the requests. Doesn't answer Box questions."
+    },
+    "visionjev_v02_9b": {
+      "label": "VisionJEV v0.2 9B",
+      "maker": "taoszhang",
+      "access": "Open weights, local",
+      "slug": "taoszhang/VisionJEV-v0.2-9B",
+      "run": "2026-12-01",
+      "series": 9,
+      "short": "VisionJEV 9B",
+      "latency": "Open weights, local CUDA GPU (not directly comparable to API board timings)",
+      "note": "9B multimodal System One decision model based on Qwen/Qwen3.5-9B (Apache-2.0), evaluated at pinned Hugging Face revision 6facb3988b98d2d04ad5d3bf675f57f8c0927933 via its bundled d3_server.py (/v1/systemone). Doesn't answer Box questions (img_refcoco excluded). Training data composition is private and not publicly disclosed."
     }
   },
   "languages": [

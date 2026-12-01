@@ -1867,5 +1867,129 @@
   },
   "data_sha256": "9fcf4def08b3c6b1f2a043897d65c6721f4d146c2b3eff18214a1f7fa6ad992e",
   "latency_ms": null
+ },
+ "visionjev_v02_9b": {
+  "suite:img_ar_sentiment": {
+   "n": 200,
+   "failed": 0,
+   "acc": 0.57,
+   "macro_f1": 0.5674,
+   "nll": 0.9155,
+   "brier": 0.5673,
+   "ece": 0.1204,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.6237,
+   "acc_at_50cov": 0.68
+  },
+  "suite:img_count": {
+   "n": 200,
+   "failed": 0,
+   "acc": 0.82,
+   "macro_f1": 0.823,
+   "nll": 0.5514,
+   "brier": 0.2418,
+   "ece": 0.0474,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.8946,
+   "acc_at_50cov": 0.99,
+   "score_mae": 0.3211
+  },
+  "suite:img_pets": {
+   "n": 200,
+   "failed": 0,
+   "acc": 0.88,
+   "macro_f1": 0.8802,
+   "nll": 0.3987,
+   "brier": 0.1955,
+   "ece": 0.1054,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.8584,
+   "acc_at_50cov": 0.97
+  },
+  "suite:img_sst2": {
+   "n": 200,
+   "failed": 0,
+   "acc": 0.94,
+   "macro_f1": 0.9399,
+   "nll": 0.1822,
+   "brier": 0.1069,
+   "ece": 0.0269,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.8555,
+   "acc_at_50cov": 1.0
+  },
+  "suite:img_vqa_yesno": {
+   "n": 200,
+   "failed": 0,
+   "acc": 0.895,
+   "macro_f1": 0.895,
+   "nll": 0.2575,
+   "brier": 0.1592,
+   "ece": 0.0364,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.8441,
+   "acc_at_50cov": 0.98
+  },
+  "type:choice": {
+   "n": 400,
+   "failed": 0,
+   "acc": 0.725,
+   "macro_f1": 0.8751,
+   "nll": 0.6571,
+   "brier": 0.3814,
+   "ece": 0.031,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.7503,
+   "acc_at_50cov": 0.865
+  },
+  "type:noul": {
+   "n": 400,
+   "failed": 0,
+   "acc": 0.9175,
+   "macro_f1": 0.9175,
+   "nll": 0.2199,
+   "brier": 0.133,
+   "ece": 0.0255,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.8522,
+   "acc_at_50cov": 0.99
+  },
+  "type:score": {
+   "n": 200,
+   "failed": 0,
+   "acc": 0.82,
+   "macro_f1": 0.823,
+   "nll": 0.5514,
+   "brier": 0.2418,
+   "ece": 0.0474,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.8946,
+   "acc_at_50cov": 0.99,
+   "score_mae": 0.3211
+  },
+  "all": {
+   "n": 1000,
+   "failed": 0,
+   "acc": 0.821,
+   "macro_f1": 0.8708,
+   "nll": 0.4611,
+   "brier": 0.2541,
+   "ece": 0.0117,
+   "p_true_zero": 0.0,
+   "conf_auroc": 0.8356,
+   "acc_at_50cov": 0.97,
+   "score_mae": 0.3211
+  },
+  "cost": {
+   "usd": null,
+   "input_tokens": 824854,
+   "output_tokens": 0,
+   "calls": 1000
+  },
+  "data_sha256": "9fcf4def08b3c6b1f2a043897d65c6721f4d146c2b3eff18214a1f7fa6ad992e",
+  "latency_ms": {
+   "p50": 415.3,
+   "p95": 561.2
+  }
  }
 }

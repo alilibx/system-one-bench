@@ -80,6 +80,7 @@ Models covered so far:
 | Kev 0.8B (`jaredpalmer/kev-0.8b`) | Jared Palmer | open weights, llama.cpp on a 4-vCPU CPU | 2026-10-18 |
 | Naluri-279M and Naluri-308M (`jerichosiahaya/Naluri-{279M,308M}-encoder`) | Jericho Siahaya | open weights, PyTorch on a 4-vCPU CPU | 2026-10-17 |
 | Dexy-Decision-9B (`Patrick-18/Dexy-Decision-9B`) | Patrick-18 | open weights, the maker's vLLM adapter on a cloud A100 GPU | 2026-11-11 |
+| VisionJEV v0.2 9B (`taoszhang/VisionJEV-v0.2-9B`) | taoszhang | open weights, bundled `d3_server.py` on local CUDA GPU | 2026-12-01, text and vision |
 
 Every API model is called at `POST https://openrouter.ai/api/alpha/decisions`, so they all share one gateway.
 
@@ -1034,3 +1035,10 @@ runs as shipped. The Router sends Arabic to `laya-multilingual`, so its column i
   [SECURITY.md](SECURITY.md) describes.
 
 [![Contributors](https://contrib.rocks/image?repo=alilibx/system-one-bench)](https://github.com/alilibx/system-one-bench/graphs/contributors)
+### Round 14: VisionJEV v0.2 9B (2026-12-01)
+
+Added open-weights multimodal decision model **VisionJEV v0.2 9B** ([`taoszhang/VisionJEV-v0.2-9B`](https://huggingface.co/taoszhang/VisionJEV-v0.2-9B), pinned revision `6facb3988b98d2d04ad5d3bf675f57f8c0927933`, base `Qwen/Qwen3.5-9B`), evaluated via its bundled `d3_server.py` (`/v1/systemone`) on both frozen tracks (`cases.jsonl` `ef835b824477` and `image_cases.jsonl` `9fcf4def08b3` excluding Box `img_refcoco`):
+
+- **Text (3,250 cases, 0 failed)**: Accuracy `77.44%`, Macro-F1 `79.43%`, NLL `0.6091`, ECE `0.0685`, Acc@50%Cov `93.98%`.
+- **Vision (1,000 non-Box cases, 0 failed)**: Accuracy `82.10%`, Macro-F1 `87.08%`, NLL `0.4611`, ECE `0.0117`, Acc@50%Cov `97.00%` (`img_sst2` 94.0%, `img_vqa_yesno` 89.5%, `img_pets` 88.0%, `img_count` 82.0%, `img_ar_sentiment` 57.0%).
+- Latency was timed locally on CUDA GPUs and is not directly comparable to the board's API timings.
