@@ -4,6 +4,7 @@
 .env.*
 # generated data (rebuild with build_suites.py / build_arabic.py and the run_* scripts)
 *.jsonl
+!v2/dev_samples/splits/dev/*.jsonl
 *.log
 __pycache__/
 .DS_Store

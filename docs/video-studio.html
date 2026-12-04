@@ -1,0 +1,251 @@
+<!-- Source of site/media/system-one-v2.mp4 and its poster: a 16 s, 1280x720 reel in four 4 s chapters.
+     Render with `node v2/render_video.mjs`, which passes in site/v2_dev.json and calls window.renderAt(t) once per
+     frame. Every style is a pure function of t, so the render is deterministic. The suite, track and case counts and
+     the lock hash come from v2_dev.json; SNAPSHOT below is only what you see when you open this file in a browser.
+     Chapter 3 compares two models from the v1 board (11 November 2026); update its numbers by hand. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System One Bench v2 reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400&display=block" rel="stylesheet">
+<style>
+  :root { --bg: #ffffff; --ink: #161616; --ink-2: #55575c; --muted: #84868b; --rule: #e5e5e2; --rule-2: #c8c8c4; --hl: #ffe45e;
+    --sans: "IBM Plex Sans", system-ui, sans-serif; --serif: "IBM Plex Serif", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  body { color: var(--ink); font: 22px/1.3 var(--sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1280px; height: 720px; }
+
+  .top, .bot { position: absolute; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; font-size: 20px; }
+  .top { top: 0; height: 72px; border-bottom: 1px solid var(--rule); }
+  .bot { bottom: 0; height: 60px; border-top: 1px solid var(--rule); color: var(--muted); }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+  .chap { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+  .chap span { margin-right: 10px; }
+  .chap i { display: block; width: 44px; height: 2px; background: var(--rule-2); position: relative; }
+  .chap i b { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+
+  .scene { position: absolute; left: 72px; right: 72px; top: 72px; bottom: 60px; visibility: hidden; }
+  h1 { font: 400 92px/1.04 var(--serif); letter-spacing: -0.025em; }
+  h2 { font: 400 54px/1.1 var(--serif); letter-spacing: -0.02em; }
+  .line { display: block; }
+  .sub { color: var(--ink-2); font-size: 26px; line-height: 1.35; }
+  mark { background: var(--hl); color: var(--ink); padding: 0 6px; }
+
+  /* 1 */
+  #s1 h1 { position: absolute; top: 58px; }
+  #s1 .sub { position: absolute; top: 278px; width: 800px; }
+  .figs { position: absolute; left: 0; right: 0; bottom: 44px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .figs div { padding: 18px 0 0 24px; border-left: 1px solid var(--rule); }
+  .figs div:first-child { border-left: 0; padding-left: 0; }
+  .figs b { display: block; font: 500 64px/1.05 var(--sans); letter-spacing: -0.03em; }
+  .figs span { display: block; color: var(--ink-2); font-size: 22px; margin-top: 6px; }
+
+  /* 2 */
+  #s2 h2, #s3 h2, #s4 h2 { position: absolute; top: 44px; }
+  .vault { position: absolute; left: 0; right: 0; top: 164px; height: 340px; }
+  .box { position: absolute; top: 0; width: 430px; height: 340px; padding: 22px 26px; }
+  .box.open { left: 0; }
+  .box.sealed { right: 0; background-image: repeating-linear-gradient(135deg, transparent 0 11px, var(--rule) 11px 12px); }
+  .box .edge { position: absolute; background: var(--ink); }
+  .box .edge.t { left: 0; top: 0; height: 1.5px; width: 100%; transform-origin: left; }
+  .box .edge.b { left: 0; bottom: 0; height: 1.5px; width: 100%; transform-origin: right; }
+  .box .edge.l { left: 0; top: 0; width: 1.5px; height: 100%; transform-origin: top; }
+  .box .edge.r { right: 0; top: 0; width: 1.5px; height: 100%; transform-origin: bottom; }
+  .box h3 { font: 600 28px/1 var(--sans); margin-bottom: 16px; }
+  .box h3 small { font-weight: 400; font-size: 22px; color: var(--muted); margin-left: 10px; }
+  .box p { font: 400 22px/1 var(--mono); padding: 13px 0; border-top: 1px solid var(--rule); background: var(--bg); }
+  .box.sealed p { padding-left: 12px; }
+  .wire { position: absolute; left: 430px; width: 276px; top: 110px; height: 1.5px; background: var(--ink); transform-origin: left; }
+  .wire.w2 { top: 234px; }
+  .tagw { position: absolute; left: 430px; width: 276px; text-align: center; font: 500 22px/1 var(--mono); }
+  .tagw span { background: var(--bg); padding: 0 12px; }
+  .tagw.t1 { top: 99px; } .tagw.t2 { top: 223px; }
+  .hash { position: absolute; left: 0; top: 540px; font: 400 22px/1 var(--mono); color: var(--ink-2); white-space: pre; }
+
+  /* 3 */
+  #s3 .sub { position: absolute; top: 116px; }
+  .cmp { position: absolute; left: 0; right: 0; top: 196px; }
+  .cmp .row { display: grid; grid-template-columns: 300px 1fr; align-items: center; border-top: 1px solid var(--rule); padding: 20px 0; }
+  .cmp .row:first-child { border-top: 1px solid var(--ink); }
+  .cmp .name { font-size: 26px; font-weight: 500; }
+  .cmp .name small { display: block; font-size: 20px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .cmp .bars { display: grid; gap: 10px; }
+  .cmp .bar { display: grid; grid-template-columns: 96px 1fr 130px; align-items: center; font-size: 22px; }
+  .cmp .bar > span { color: var(--ink-2); }
+  .cmp .track { height: 12px; position: relative; }
+  .cmp .track i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .cmp .bar.b .track i { background: #9a9da3; }
+  .cmp .bar > b { text-align: right; font-weight: 500; font-size: 24px; }
+
+  /* 4 */
+  .trk { position: absolute; left: 0; right: 0; top: 150px; }
+  .trk .row { display: grid; grid-template-columns: 310px 130px 1fr 120px; align-items: center; border-top: 1px solid var(--rule); height: var(--rh, 68px); font-size: 26px; }
+  .trk .row:first-child { border-top: 1px solid var(--ink); }
+  .trk .row > b { font-weight: 500; }
+  .trk .row > span { color: var(--ink-2); font-size: 22px; }
+  .trk .row .track { height: 12px; position: relative; margin-right: 24px; }
+  .trk .row .track i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .trk .row > em { font-style: normal; text-align: right; font-weight: 500; }
+  .trk .row.total { border-top: 1px solid var(--ink); font-weight: 600; }
+  .trk .row.total > span, .trk .row.total > em { color: var(--ink); font-weight: 600; font-size: 26px; }
+  .end { position: absolute; left: 0; bottom: 34px; font: 400 34px/1.2 var(--serif); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 26 26"><rect x="1" y="7" width="24" height="12" rx="6" fill="none" stroke="#161616" stroke-width="2"/><rect x="4" y="10" width="13" height="6" rx="3" fill="#161616"/></svg>
+      System One Bench
+    </div>
+    <div class="chap"><span id="chap"></span><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+
+  <section class="scene" id="s1">
+    <h1><span class="line" data-a="rise:0.15:0.6">Open spec.</span><span class="line" data-a="rise:0.35:0.6">Private vault.</span></h1>
+    <p class="sub" data-a="rise:0.7:0.5">v2 of the benchmark keeps the scorer and the hashes public, and the test cases sealed.</p>
+    <div class="figs" data-a="fade:0.85:0.3">
+      <div><b data-a="count:0.9:0.7" id="n-suites"></b><span>private suites</span></div>
+      <div><b data-a="count:0.95:0.7" id="n-tracks"></b><span>tracks</span></div>
+      <div><b data-a="count:1.0:0.7" id="n-cases"></b><span>sealed cases</span></div>
+      <div><b data-a="fade:1.1:0.5">κ ≥ 0.80</b><span>label agreement</span></div>
+    </div>
+  </section>
+
+  <section class="scene" id="s2">
+    <h2 data-a="rise:0.1:0.5">Everything but the cases is public.</h2>
+    <div class="vault">
+      <div class="box open">
+        <i class="edge t" data-a="sx:0.3:0.4"></i><i class="edge r" data-a="sy:0.3:0.4"></i><i class="edge b" data-a="sx:0.3:0.4"></i><i class="edge l" data-a="sy:0.3:0.4"></i>
+        <h3 data-a="fade:0.45:0.3">Open <small>public repository</small></h3>
+        <p data-a="rise:0.55:0.3">v2/schema.py</p>
+        <p data-a="rise:0.65:0.3">v2/scorer.py</p>
+        <p data-a="rise:0.75:0.3">v2/dev_samples/</p>
+        <p data-a="rise:0.85:0.3">v2/data.lock.json</p>
+        <p data-a="rise:0.95:0.3">significance.json</p>
+      </div>
+      <i class="wire" data-a="sx:1.3:0.5"></i><div class="tagw t1" data-a="fade:1.6:0.3"><span>sha256</span></div>
+      <i class="wire w2" data-a="sx:1.5:0.5"></i><div class="tagw t2" data-a="fade:1.8:0.3"><span>no retention</span></div>
+      <div class="box sealed">
+        <i class="edge t" data-a="sx:1.8:0.4"></i><i class="edge r" data-a="sy:1.8:0.4"></i><i class="edge b" data-a="sx:1.8:0.4"></i><i class="edge l" data-a="sy:1.8:0.4"></i>
+        <h3 data-a="fade:1.95:0.3"><span style="background:#fff;padding:0 8px 0 0">Sealed <small>private vault</small></span></h3>
+        <p data-a="rise:2.05:0.3">splits/eval/</p>
+        <p data-a="rise:2.15:0.3">splits/canary/</p>
+        <p data-a="rise:2.25:0.3">images/</p>
+        <p data-a="rise:2.35:0.3">annotations/</p>
+        <p data-a="rise:2.45:0.3">runs/</p>
+      </div>
+    </div>
+    <p class="hash" data-a="type:2.5:1.0" id="hash"></p>
+  </section>
+
+  <section class="scene" id="s3">
+    <h2 data-a="rise:0.1:0.5">Same accuracy. Different probabilities.</h2>
+    <p class="sub" data-a="fade:0.45:0.4">Two models on the current board.</p>
+    <div class="cmp">
+      <div class="row" data-a="fade:0.6:0.3">
+        <div class="name">Accuracy<small>System One Index</small></div>
+        <div class="bars">
+          <div class="bar a"><span>Model A</span><div class="track"><i data-a="w:0.7:0.7" data-w="82.4"></i></div><b>82.4</b></div>
+          <div class="bar b"><span>Model B</span><div class="track"><i data-a="w:0.8:0.7" data-w="82.3"></i></div><b>82.3</b></div>
+        </div>
+      </div>
+      <div class="row" data-a="fade:1.2:0.3">
+        <div class="name">Calibration error<small>lower is better</small></div>
+        <div class="bars">
+          <div class="bar a"><span>Model A</span><div class="track"><i data-a="w:1.3:0.7" data-w="87.3"></i></div><b><mark data-a="hl:2.3:0.4">13.1%</mark></b></div>
+          <div class="bar b"><span>Model B</span><div class="track"><i data-a="w:1.4:0.7" data-w="14"></i></div><b>2.1%</b></div>
+        </div>
+      </div>
+      <div class="row" data-a="fade:1.8:0.3">
+        <div class="name">Log loss<small>lower is better</small></div>
+        <div class="bars">
+          <div class="bar a"><span>Model A</span><div class="track"><i data-a="w:1.9:0.7" data-w="87.9"></i></div><b>0.703</b></div>
+          <div class="bar b"><span>Model B</span><div class="track"><i data-a="w:2.0:0.7" data-w="67.6"></i></div><b>0.541</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="s4">
+    <h2 data-a="rise:0.1:0.5" id="trk-title"></h2>
+    <div class="trk" id="trk"></div>
+    <p class="end" data-a="rise:2.1:0.5">The v1 board is live at <mark data-a="hl:2.6:0.4">systemonebench.dev</mark></p>
+  </section>
+
+  <div class="bot"><span>systemonebench.dev</span><span id="tc"></span></div>
+</div>
+
+<script>
+// [track, eval cases] per suite, as in site/v2_dev.json on 4 December 2026.
+const SNAPSHOT = { dev_lock_sha256: "df2427add4647550d9f7f4eedeaabf6401de22eda0d2f9aec96d198f46ae418b",
+  suites: [["core", 400], ["core", 400], ["core", 400], ["core", 300], ["core", 400], ["core", 300], ["agentic", 400], ["agentic", 350], ["agentic", 350], ["agentic", 300],
+    ["robustness", 300], ["robustness", 500], ["robustness", 300], ["robustness", 300], ["multilingual", 400], ["multilingual", 300], ["multilingual", 500],
+    ["vision", 300], ["vision", 300], ["vision", 250], ["vision_box", 250], ["omnimodal", 200], ["omnimodal", 150], ["omnimodal", 150]].map(([track, target_eval_n]) => ({ track, target_eval_n })) };
+const V2 = window.__V2__ || SNAPSHOT, SUITES = Object.values(V2.suites);
+const TRACKS = [["Core text and agentic", ["core", "agentic"]], ["Robustness", ["robustness"]], ["Multilingual", ["multilingual"]], ["Vision", ["vision", "vision_box"]], ["Omnimodal", ["omnimodal"]]];
+const known = new Set(TRACKS.flatMap(t => t[1]));
+const GROUPS = [...TRACKS, ...[...new Set(SUITES.map(s => s.track))].filter(t => !known.has(t)).map(t => [t, [t]])]
+  .map(([name, keys]) => { const rows = SUITES.filter(s => keys.includes(s.track)); return { name, n: rows.length, cases: rows.reduce((a, s) => a + s.target_eval_n, 0) }; })
+  .filter(g => g.n).sort((a, b) => b.cases - a.cases);
+const TOTAL = SUITES.reduce((a, s) => a + s.target_eval_n, 0), fmt = n => n.toLocaleString("en");
+document.getElementById("n-suites").dataset.to = SUITES.length;
+document.getElementById("n-tracks").dataset.to = GROUPS.length;
+document.getElementById("n-cases").dataset.to = TOTAL;
+document.getElementById("hash").dataset.text = "dev.lock.json  sha256 " + V2.dev_lock_sha256.slice(0, 48);
+document.getElementById("trk-title").textContent = `${SUITES.length} suites in ${GROUPS.length} tracks.`;
+document.getElementById("trk").style.setProperty("--rh", Math.min(68, Math.floor(340 / (GROUPS.length + 1))) + "px");
+document.getElementById("trk").innerHTML = GROUPS.map((g, i) => `<div class="row" data-a="fade:${(0.4 + 0.15 * i).toFixed(2)}:0.3"><b>${g.name}</b><span>${g.n} ${g.n === 1 ? "suite" : "suites"}</span><div class="track"><i data-a="w:${(0.5 + 0.15 * i).toFixed(2)}:0.6" data-w="${(100 * g.cases / GROUPS[0].cases).toFixed(1)}"></i></div><em>${fmt(g.cases)}</em></div>`).join("") +
+  `<div class="row total" data-a="fade:${(0.6 + 0.15 * GROUPS.length).toFixed(2)}:0.3"><b>Sealed cases</b><span></span><div></div><em>${fmt(TOTAL)}</em></div>`;
+
+const SCENES = [["s1", "v2 Private"], ["s2", "Vault"], ["s3", "Calibration"], ["s4", "Tracks"]].map(([id, name]) => ({ el: document.getElementById(id), name }));
+const LEN = 4, FADE = 0.25;
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = p => 1 - Math.pow(1 - clamp(p), 3);
+const items = SCENES.map(s => [...s.el.querySelectorAll("[data-a]")].map(el => {
+  const [kind, start, dur] = el.dataset.a.split(":");
+  return { el, kind, start: +start, dur: +dur };
+}));
+const segs = [...document.querySelectorAll(".chap i b")];
+
+window.renderAt = function (t) {
+  t = ((t % 16) + 16) % 16;
+  const idx = Math.min(3, Math.floor(t / LEN)), lt = t - idx * LEN;
+  document.getElementById("chap").textContent = SCENES[idx].name;
+  document.getElementById("tc").textContent = "0:" + String(Math.floor(t)).padStart(2, "0");
+  segs.forEach((b, i) => { b.style.width = (i < idx ? 100 : i === idx ? 100 * lt / LEN : 0).toFixed(2) + "%"; });
+  SCENES.forEach((s, i) => {
+    s.el.style.visibility = i === idx ? "visible" : "hidden";
+    if (i !== idx) return;
+    s.el.style.opacity = clamp((LEN - lt) / FADE).toFixed(3);
+    for (const it of items[i]) {
+      const p = ease((lt - it.start) / it.dur), st = it.el.style;
+      if (it.kind === "rise") { st.opacity = p.toFixed(3); st.transform = `translateY(${((1 - p) * 18).toFixed(2)}px)`; }
+      else if (it.kind === "fade") st.opacity = p.toFixed(3);
+      else if (it.kind === "sx") st.transform = `scaleX(${p.toFixed(4)})`;
+      else if (it.kind === "sy") st.transform = `scaleY(${p.toFixed(4)})`;
+      else if (it.kind === "w") st.width = (p * +it.el.dataset.w).toFixed(2) + "%";
+      else if (it.kind === "count") it.el.textContent = Math.round(p * +it.el.dataset.to).toLocaleString("en");
+      else if (it.kind === "type") it.el.textContent = it.el.dataset.text.slice(0, Math.round(clamp((lt - it.start) / it.dur) * it.el.dataset.text.length));
+      else if (it.kind === "hl") st.background = `linear-gradient(90deg, var(--hl) ${(p * 100).toFixed(1)}%, transparent ${(p * 100).toFixed(1)}%)`;
+    }
+  });
+};
+
+// The renderer waits for this before the first frame, so no frame is drawn in a fallback font.
+window.__ready = Promise.all(['400 92px "IBM Plex Serif"', '400 22px "IBM Plex Sans"', '500 22px "IBM Plex Sans"', '600 22px "IBM Plex Sans"', '400 22px "IBM Plex Mono"', '500 22px "IBM Plex Mono"']
+  .map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => true, () => true);
+window.renderAt(0);
+
+if (!window.__HEADLESS_RENDER__) {
+  let start = null;
+  const tick = ts => { if (start == null) start = ts; window.renderAt((ts - start) / 1000); requestAnimationFrame(tick); };
+  window.__ready.then(() => requestAnimationFrame(tick));
+}
+</script>
+</body>
+</html>

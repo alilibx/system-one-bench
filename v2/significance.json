@@ -1,0 +1,7459 @@
+{
+  "schema_version": "2.0.0",
+  "suites": [
+    "agent_state",
+    "guardrails_adv",
+    "multiturn_state",
+    "long_context",
+    "tool_routing",
+    "calibration_ambiguity"
+  ],
+  "n_bootstrap": 5000,
+  "models": {
+    "baseline_gpt41_mini": {
+      "core_acc": 64.51,
+      "core_acc_ci95": [
+        60.71,
+        68.46
+      ],
+      "core_prob_skill": 34.59,
+      "core_prob_skill_ci95": [
+        19.98,
+        46.76
+      ],
+      "rank_min": 18,
+      "rank_max": 18
+    },
+    "baseline_gpt4o_mini": {
+      "core_acc": 77.42,
+      "core_acc_ci95": [
+        73.89,
+        80.81
+      ],
+      "core_prob_skill": -8.14,
+      "core_prob_skill_ci95": [
+        -33.78,
+        15.24
+      ],
+      "rank_min": 16,
+      "rank_max": 17
+    },
+    "clef": {
+      "core_acc": 91.08,
+      "core_acc_ci95": [
+        88.89,
+        93.14
+      ],
+      "core_prob_skill": 79.24,
+      "core_prob_skill_ci95": [
+        75.83,
+        82.36
+      ],
+      "rank_min": 5,
+      "rank_max": 13
+    },
+    "d1_2_ultra": {
+      "core_acc": 93.51,
+      "core_acc_ci95": [
+        91.63,
+        95.24
+      ],
+      "core_prob_skill": 82.33,
+      "core_prob_skill_ci95": [
+        79.09,
+        85.35
+      ],
+      "rank_min": 1,
+      "rank_max": 9
+    },
+    "d1_3_ultra": {
+      "core_acc": 93.45,
+      "core_acc_ci95": [
+        91.58,
+        95.22
+      ],
+      "core_prob_skill": 81.95,
+      "core_prob_skill_ci95": [
+        78.73,
+        85.0
+      ],
+      "rank_min": 1,
+      "rank_max": 9
+    },
+    "d1_ultra": {
+      "core_acc": 93.99,
+      "core_acc_ci95": [
+        92.21,
+        95.64
+      ],
+      "core_prob_skill": 84.64,
+      "core_prob_skill_ci95": [
+        81.36,
+        87.73
+      ],
+      "rank_min": 1,
+      "rank_max": 8
+    },
+    "drex_max": {
+      "core_acc": 93.14,
+      "core_acc_ci95": [
+        91.23,
+        95.0
+      ],
+      "core_prob_skill": 81.02,
+      "core_prob_skill_ci95": [
+        74.9,
+        86.55
+      ],
+      "rank_min": 1,
+      "rank_max": 11
+    },
+    "drex_v2": {
+      "core_acc": 90.5,
+      "core_acc_ci95": [
+        88.15,
+        92.63
+      ],
+      "core_prob_skill": 78.4,
+      "core_prob_skill_ci95": [
+        75.17,
+        81.48
+      ],
+      "rank_min": 7,
+      "rank_max": 13
+    },
+    "elephant1": {
+      "core_acc": 79.56,
+      "core_acc_ci95": [
+        76.96,
+        82.16
+      ],
+      "core_prob_skill": 66.43,
+      "core_prob_skill_ci95": [
+        63.07,
+        69.64
+      ],
+      "rank_min": 16,
+      "rank_max": 17
+    },
+    "gemini_decision1": {
+      "core_acc": 92.55,
+      "core_acc_ci95": [
+        90.58,
+        94.4
+      ],
+      "core_prob_skill": 79.82,
+      "core_prob_skill_ci95": [
+        77.04,
+        82.33
+      ],
+      "rank_min": 1,
+      "rank_max": 12
+    },
+    "glide": {
+      "core_acc": 93.55,
+      "core_acc_ci95": [
+        91.45,
+        95.43
+      ],
+      "core_prob_skill": 84.14,
+      "core_prob_skill_ci95": [
+        79.91,
+        88.03
+      ],
+      "rank_min": 1,
+      "rank_max": 9
+    },
+    "jev_114": {
+      "core_acc": 91.26,
+      "core_acc_ci95": [
+        89.24,
+        93.28
+      ],
+      "core_prob_skill": 78.87,
+      "core_prob_skill_ci95": [
+        75.64,
+        81.89
+      ],
+      "rank_min": 5,
+      "rank_max": 13
+    },
+    "luna": {
+      "core_acc": 85.29,
+      "core_acc_ci95": [
+        82.44,
+        88.16
+      ],
+      "core_prob_skill": 63.34,
+      "core_prob_skill_ci95": [
+        52.6,
+        72.53
+      ],
+      "rank_min": 14,
+      "rank_max": 15
+    },
+    "mammoth1": {
+      "core_acc": 82.09,
+      "core_acc_ci95": [
+        79.75,
+        84.47
+      ],
+      "core_prob_skill": 70.44,
+      "core_prob_skill_ci95": [
+        67.48,
+        73.3
+      ],
+      "rank_min": 14,
+      "rank_max": 15
+    },
+    "msft_d1": {
+      "core_acc": 93.03,
+      "core_acc_ci95": [
+        91.1,
+        94.87
+      ],
+      "core_prob_skill": 81.07,
+      "core_prob_skill_ci95": [
+        76.61,
+        85.2
+      ],
+      "rank_min": 1,
+      "rank_max": 11
+    },
+    "pplx_flash_v12": {
+      "core_acc": 90.04,
+      "core_acc_ci95": [
+        87.91,
+        92.14
+      ],
+      "core_prob_skill": 76.47,
+      "core_prob_skill_ci95": [
+        72.43,
+        80.58
+      ],
+      "rank_min": 8,
+      "rank_max": 13
+    },
+    "pplx_v12": {
+      "core_acc": 91.77,
+      "core_acc_ci95": [
+        89.8,
+        93.64
+      ],
+      "core_prob_skill": 76.95,
+      "core_prob_skill_ci95": [
+        72.26,
+        81.49
+      ],
+      "rank_min": 2,
+      "rank_max": 13
+    },
+    "span02": {
+      "core_acc": 91.82,
+      "core_acc_ci95": [
+        89.62,
+        93.85
+      ],
+      "core_prob_skill": 82.34,
+      "core_prob_skill_ci95": [
+        77.97,
+        86.22
+      ],
+      "rank_min": 1,
+      "rank_max": 13
+    }
+  },
+  "pairs": {
+    "baseline_gpt41_mini__vs__baseline_gpt4o_mini": {
+      "a": "baseline_gpt41_mini",
+      "b": "baseline_gpt4o_mini",
+      "acc_diff": -12.84,
+      "acc_diff_ci95": [
+        -17.58,
+        -7.97
+      ],
+      "p_value": 0.0,
+      "significant_winner": "baseline_gpt4o_mini",
+      "prob_skill_diff_ci95": [
+        21.16,
+        66.46
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 36,
+          "b_wins": 8,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 7,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 20,
+          "p_value": 0.0005
+        },
+        "long_context": {
+          "a_wins": 5,
+          "b_wins": 12,
+          "p_value": 0.1435
+        },
+        "tool_routing": {
+          "a_wins": 12,
+          "b_wins": 28,
+          "p_value": 0.0166
+        },
+        "calibration_ambiguity": {
+          "a_wins": 7,
+          "b_wins": 23,
+          "p_value": 0.0052
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__clef": {
+      "a": "baseline_gpt41_mini",
+      "b": "clef",
+      "acc_diff": -26.53,
+      "acc_diff_ci95": [
+        -30.54,
+        -22.41
+      ],
+      "p_value": 0.0,
+      "significant_winner": "clef",
+      "prob_skill_diff_ci95": [
+        -58.45,
+        -32.63
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 28,
+          "b_wins": 13,
+          "p_value": 0.0288
+        },
+        "guardrails_adv": {
+          "a_wins": 1,
+          "b_wins": 44,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 18,
+          "p_value": 0.0001
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 38,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 29,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__d1_2_ultra": {
+      "a": "baseline_gpt41_mini",
+      "b": "d1_2_ultra",
+      "acc_diff": -28.97,
+      "acc_diff_ci95": [
+        -32.85,
+        -25.03
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        -61.84,
+        -35.68
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 21,
+          "p_value": 0.3105
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 40,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 19,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 40,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 29,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__d1_3_ultra": {
+      "a": "baseline_gpt41_mini",
+      "b": "d1_3_ultra",
+      "acc_diff": -28.9,
+      "acc_diff_ci95": [
+        -32.81,
+        -24.92
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        -61.71,
+        -35.06
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 25,
+          "p_value": 0.1081
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 20,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 27,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__d1_ultra": {
+      "a": "baseline_gpt41_mini",
+      "b": "d1_ultra",
+      "acc_diff": -29.45,
+      "acc_diff_ci95": [
+        -33.38,
+        -25.5
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        -64.33,
+        -37.73
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 16,
+          "b_wins": 24,
+          "p_value": 0.2682
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 22,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 19,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 30,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__drex_max": {
+      "a": "baseline_gpt41_mini",
+      "b": "drex_max",
+      "acc_diff": -28.6,
+      "acc_diff_ci95": [
+        -32.53,
+        -24.66
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_max",
+      "prob_skill_diff_ci95": [
+        -60.97,
+        -33.33
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 15,
+          "b_wins": 21,
+          "p_value": 0.405
+        },
+        "guardrails_adv": {
+          "a_wins": 1,
+          "b_wins": 44,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 22,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 19,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 28,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__drex_v2": {
+      "a": "baseline_gpt41_mini",
+      "b": "drex_v2",
+      "acc_diff": -25.95,
+      "acc_diff_ci95": [
+        -29.84,
+        -21.96
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_v2",
+      "prob_skill_diff_ci95": [
+        -57.65,
+        -32.15
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 17,
+          "b_wins": 16,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 35,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 19,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 38,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 27,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__elephant1": {
+      "a": "baseline_gpt41_mini",
+      "b": "elephant1",
+      "acc_diff": -15.04,
+      "acc_diff_ci95": [
+        -19.44,
+        -10.78
+      ],
+      "p_value": 0.0,
+      "significant_winner": "elephant1",
+      "prob_skill_diff_ci95": [
+        -45.61,
+        -19.86
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 21,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 39,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 54,
+          "b_wins": 7,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 17,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 40,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 28,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__gemini_decision1": {
+      "a": "baseline_gpt41_mini",
+      "b": "gemini_decision1",
+      "acc_diff": -28.01,
+      "acc_diff_ci95": [
+        -31.99,
+        -23.88
+      ],
+      "p_value": 0.0,
+      "significant_winner": "gemini_decision1",
+      "prob_skill_diff_ci95": [
+        -59.35,
+        -33.02
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 21,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 44,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 22,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 19,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 28,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__glide": {
+      "a": "baseline_gpt41_mini",
+      "b": "glide",
+      "acc_diff": -29.0,
+      "acc_diff_ci95": [
+        -32.82,
+        -24.97
+      ],
+      "p_value": 0.0,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        -63.89,
+        -37.25
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 22,
+          "p_value": 0.0801
+        },
+        "guardrails_adv": {
+          "a_wins": 1,
+          "b_wins": 43,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 17,
+          "p_value": 0.0001
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 29,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__jev_114": {
+      "a": "baseline_gpt41_mini",
+      "b": "jev_114",
+      "acc_diff": -26.72,
+      "acc_diff_ci95": [
+        -30.8,
+        -22.64
+      ],
+      "p_value": 0.0,
+      "significant_winner": "jev_114",
+      "prob_skill_diff_ci95": [
+        -58.36,
+        -32.12
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 25,
+          "b_wins": 17,
+          "p_value": 0.2801
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 40,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 22,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 18,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 40,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 29,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__luna": {
+      "a": "baseline_gpt41_mini",
+      "b": "luna",
+      "acc_diff": -20.75,
+      "acc_diff_ci95": [
+        -25.12,
+        -16.37
+      ],
+      "p_value": 0.0,
+      "significant_winner": "luna",
+      "prob_skill_diff_ci95": [
+        -45.03,
+        -13.33
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 28,
+          "b_wins": 14,
+          "p_value": 0.0449
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 36,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 2,
+          "b_wins": 21,
+          "p_value": 0.0001
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 15,
+          "p_value": 0.0001
+        },
+        "tool_routing": {
+          "a_wins": 4,
+          "b_wins": 37,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 9,
+          "b_wins": 27,
+          "p_value": 0.0039
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__mammoth1": {
+      "a": "baseline_gpt41_mini",
+      "b": "mammoth1",
+      "acc_diff": -17.57,
+      "acc_diff_ci95": [
+        -21.82,
+        -13.38
+      ],
+      "p_value": 0.0,
+      "significant_winner": "mammoth1",
+      "prob_skill_diff_ci95": [
+        -49.76,
+        -23.9
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 15,
+          "b_wins": 22,
+          "p_value": 0.324
+        },
+        "guardrails_adv": {
+          "a_wins": 0,
+          "b_wins": 45,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 54,
+          "b_wins": 7,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 20,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 40,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 28,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__msft_d1": {
+      "a": "baseline_gpt41_mini",
+      "b": "msft_d1",
+      "acc_diff": -28.5,
+      "acc_diff_ci95": [
+        -32.57,
+        -24.41
+      ],
+      "p_value": 0.0,
+      "significant_winner": "msft_d1",
+      "prob_skill_diff_ci95": [
+        -60.85,
+        -33.6
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 22,
+          "b_wins": 21,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 44,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 18,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 30,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__pplx_flash_v12": {
+      "a": "baseline_gpt41_mini",
+      "b": "pplx_flash_v12",
+      "acc_diff": -25.51,
+      "acc_diff_ci95": [
+        -29.41,
+        -21.52
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_flash_v12",
+      "prob_skill_diff_ci95": [
+        -56.02,
+        -29.81
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 26,
+          "b_wins": 19,
+          "p_value": 0.3711
+        },
+        "guardrails_adv": {
+          "a_wins": 9,
+          "b_wins": 35,
+          "p_value": 0.0002
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 23,
+          "p_value": 0.0001
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 18,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 27,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__pplx_v12": {
+      "a": "baseline_gpt41_mini",
+      "b": "pplx_v12",
+      "acc_diff": -27.24,
+      "acc_diff_ci95": [
+        -31.21,
+        -23.18
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_v12",
+      "prob_skill_diff_ci95": [
+        -57.21,
+        -29.59
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 20,
+          "p_value": 0.2153
+        },
+        "guardrails_adv": {
+          "a_wins": 9,
+          "b_wins": 32,
+          "p_value": 0.0006
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 19,
+          "p_value": 0.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 40,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 30,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt41_mini__vs__span02": {
+      "a": "baseline_gpt41_mini",
+      "b": "span02",
+      "acc_diff": -27.27,
+      "acc_diff_ci95": [
+        -31.19,
+        -23.17
+      ],
+      "p_value": 0.0,
+      "significant_winner": "span02",
+      "prob_skill_diff_ci95": [
+        -62.34,
+        -35.56
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 23,
+          "b_wins": 17,
+          "p_value": 0.4296
+        },
+        "guardrails_adv": {
+          "a_wins": 1,
+          "b_wins": 45,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 18,
+          "p_value": 0.0001
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 39,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 29,
+          "p_value": 0.0
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__clef": {
+      "a": "baseline_gpt4o_mini",
+      "b": "clef",
+      "acc_diff": -13.69,
+      "acc_diff_ci95": [
+        -17.57,
+        -9.91
+      ],
+      "p_value": 0.0,
+      "significant_winner": "clef",
+      "prob_skill_diff_ci95": [
+        -112.72,
+        -64.57
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 35,
+          "p_value": 0.028
+        },
+        "guardrails_adv": {
+          "a_wins": 6,
+          "b_wins": 14,
+          "p_value": 0.1153
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 7,
+          "p_value": 0.0703
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 12,
+          "p_value": 0.0129
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 16,
+          "p_value": 0.0266
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__d1_2_ultra": {
+      "a": "baseline_gpt4o_mini",
+      "b": "d1_2_ultra",
+      "acc_diff": -16.12,
+      "acc_diff_ci95": [
+        -19.86,
+        -12.47
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        -116.04,
+        -67.15
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 7,
+          "b_wins": 42,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 11,
+          "p_value": 0.6476
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 7,
+          "p_value": 0.0156
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 13,
+          "p_value": 0.0018
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 24,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 16,
+          "p_value": 0.0266
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__d1_3_ultra": {
+      "a": "baseline_gpt4o_mini",
+      "b": "d1_3_ultra",
+      "acc_diff": -16.06,
+      "acc_diff_ci95": [
+        -19.83,
+        -12.31
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        -115.73,
+        -66.76
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 8,
+          "b_wins": 42,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 7,
+          "b_wins": 10,
+          "p_value": 0.6291
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 7,
+          "p_value": 0.0156
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 14,
+          "p_value": 0.0042
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 25,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 15,
+          "p_value": 0.0414
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__d1_ultra": {
+      "a": "baseline_gpt4o_mini",
+      "b": "d1_ultra",
+      "acc_diff": -16.61,
+      "acc_diff_ci95": [
+        -20.33,
+        -12.96
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        -118.31,
+        -69.44
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 6,
+          "b_wins": 41,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 7,
+          "b_wins": 11,
+          "p_value": 0.4807
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 7,
+          "p_value": 0.0703
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 14,
+          "p_value": 0.0042
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 25,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 16,
+          "p_value": 0.0118
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__drex_max": {
+      "a": "baseline_gpt4o_mini",
+      "b": "drex_max",
+      "acc_diff": -15.76,
+      "acc_diff_ci95": [
+        -19.75,
+        -11.9
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_max",
+      "prob_skill_diff_ci95": [
+        -115.46,
+        -64.94
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 9,
+          "b_wins": 43,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 12,
+          "p_value": 0.1435
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 7,
+          "p_value": 0.0703
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 14,
+          "p_value": 0.0042
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 25,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 8,
+          "b_wins": 17,
+          "p_value": 0.1078
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__drex_v2": {
+      "a": "baseline_gpt4o_mini",
+      "b": "drex_v2",
+      "acc_diff": -13.11,
+      "acc_diff_ci95": [
+        -16.91,
+        -9.36
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_v2",
+      "prob_skill_diff_ci95": [
+        -111.82,
+        -63.87
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 36,
+          "p_value": 0.0009
+        },
+        "guardrails_adv": {
+          "a_wins": 13,
+          "b_wins": 8,
+          "p_value": 0.3833
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 6,
+          "p_value": 0.0312
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 13,
+          "p_value": 0.0074
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 21,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 15,
+          "p_value": 0.0414
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__elephant1": {
+      "a": "baseline_gpt4o_mini",
+      "b": "elephant1",
+      "acc_diff": -2.19,
+      "acc_diff_ci95": [
+        -6.27,
+        1.87
+      ],
+      "p_value": 0.284,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -99.98,
+        -51.54
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 40,
+          "p_value": 0.0002
+        },
+        "guardrails_adv": {
+          "a_wins": 9,
+          "b_wins": 9,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 12,
+          "p_value": 0.0129
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 24,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 7,
+          "b_wins": 16,
+          "p_value": 0.0931
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__gemini_decision1": {
+      "a": "baseline_gpt4o_mini",
+      "b": "gemini_decision1",
+      "acc_diff": -15.17,
+      "acc_diff_ci95": [
+        -18.93,
+        -11.47
+      ],
+      "p_value": 0.0,
+      "significant_winner": "gemini_decision1",
+      "prob_skill_diff_ci95": [
+        -113.57,
+        -64.62
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 8,
+          "b_wins": 38,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 6,
+          "b_wins": 12,
+          "p_value": 0.2379
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 7,
+          "p_value": 0.3438
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 13,
+          "p_value": 0.0018
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 25,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 7,
+          "b_wins": 15,
+          "p_value": 0.1338
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__glide": {
+      "a": "baseline_gpt4o_mini",
+      "b": "glide",
+      "acc_diff": -16.16,
+      "acc_diff_ci95": [
+        -20.06,
+        -12.34
+      ],
+      "p_value": 0.0,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        -118.46,
+        -68.59
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 8,
+          "b_wins": 44,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 11,
+          "p_value": 0.1185
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 7,
+          "p_value": 0.0156
+        },
+        "long_context": {
+          "a_wins": 5,
+          "b_wins": 14,
+          "p_value": 0.0636
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 25,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 16,
+          "p_value": 0.0266
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__jev_114": {
+      "a": "baseline_gpt4o_mini",
+      "b": "jev_114",
+      "acc_diff": -13.88,
+      "acc_diff_ci95": [
+        -17.67,
+        -10.13
+      ],
+      "p_value": 0.0,
+      "significant_winner": "jev_114",
+      "prob_skill_diff_ci95": [
+        -112.72,
+        -63.94
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 34,
+          "p_value": 0.001
+        },
+        "guardrails_adv": {
+          "a_wins": 9,
+          "b_wins": 12,
+          "p_value": 0.6636
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 6,
+          "p_value": 0.0312
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 13,
+          "p_value": 0.0074
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 25,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 7,
+          "b_wins": 16,
+          "p_value": 0.0931
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__luna": {
+      "a": "baseline_gpt4o_mini",
+      "b": "luna",
+      "acc_diff": -7.91,
+      "acc_diff_ci95": [
+        -12.12,
+        -3.68
+      ],
+      "p_value": 0.0,
+      "significant_winner": "luna",
+      "prob_skill_diff_ci95": [
+        -99.34,
+        -46.24
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 15,
+          "b_wins": 28,
+          "p_value": 0.0673
+        },
+        "guardrails_adv": {
+          "a_wins": 18,
+          "b_wins": 15,
+          "p_value": 0.7283
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 6,
+          "p_value": 0.7539
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 11,
+          "p_value": 0.0574
+        },
+        "tool_routing": {
+          "a_wins": 6,
+          "b_wins": 23,
+          "p_value": 0.0023
+        },
+        "calibration_ambiguity": {
+          "a_wins": 11,
+          "b_wins": 13,
+          "p_value": 0.8388
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__mammoth1": {
+      "a": "baseline_gpt4o_mini",
+      "b": "mammoth1",
+      "acc_diff": -4.73,
+      "acc_diff_ci95": [
+        -8.6,
+        -0.92
+      ],
+      "p_value": 0.0132,
+      "significant_winner": "mammoth1",
+      "prob_skill_diff_ci95": [
+        -104.24,
+        -55.37
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 7,
+          "b_wins": 40,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 14,
+          "p_value": 0.0309
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 14,
+          "p_value": 0.001
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 24,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 13,
+          "p_value": 0.0213
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__msft_d1": {
+      "a": "baseline_gpt4o_mini",
+      "b": "msft_d1",
+      "acc_diff": -15.65,
+      "acc_diff_ci95": [
+        -19.49,
+        -11.89
+      ],
+      "p_value": 0.0,
+      "significant_winner": "msft_d1",
+      "prob_skill_diff_ci95": [
+        -114.97,
+        -65.64
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 8,
+          "b_wins": 36,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 9,
+          "b_wins": 13,
+          "p_value": 0.5235
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 7,
+          "p_value": 0.0156
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 13,
+          "p_value": 0.0074
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 25,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 16,
+          "p_value": 0.0525
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__pplx_flash_v12": {
+      "a": "baseline_gpt4o_mini",
+      "b": "pplx_flash_v12",
+      "acc_diff": -12.66,
+      "acc_diff_ci95": [
+        -16.32,
+        -9.04
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_flash_v12",
+      "prob_skill_diff_ci95": [
+        -110.01,
+        -61.71
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 34,
+          "p_value": 0.0061
+        },
+        "guardrails_adv": {
+          "a_wins": 14,
+          "b_wins": 7,
+          "p_value": 0.1892
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 6,
+          "p_value": 0.5078
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 13,
+          "p_value": 0.0074
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 25,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 13,
+          "p_value": 0.0213
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__pplx_v12": {
+      "a": "baseline_gpt4o_mini",
+      "b": "pplx_v12",
+      "acc_diff": -14.4,
+      "acc_diff_ci95": [
+        -18.2,
+        -10.67
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_v12",
+      "prob_skill_diff_ci95": [
+        -110.49,
+        -61.66
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 10,
+          "b_wins": 44,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 19,
+          "b_wins": 6,
+          "p_value": 0.0146
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 7,
+          "p_value": 0.0156
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 14,
+          "p_value": 0.0042
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 24,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 17,
+          "p_value": 0.0169
+        }
+      }
+    },
+    "baseline_gpt4o_mini__vs__span02": {
+      "a": "baseline_gpt4o_mini",
+      "b": "span02",
+      "acc_diff": -14.43,
+      "acc_diff_ci95": [
+        -18.01,
+        -10.83
+      ],
+      "p_value": 0.0,
+      "significant_winner": "span02",
+      "prob_skill_diff_ci95": [
+        -115.37,
+        -67.99
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 7,
+          "b_wins": 35,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 13,
+          "p_value": 0.0963
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 7,
+          "p_value": 0.0156
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 12,
+          "p_value": 0.0129
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 23,
+          "p_value": 0.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 14,
+          "p_value": 0.0636
+        }
+      }
+    },
+    "clef__vs__d1_2_ultra": {
+      "a": "clef",
+      "b": "d1_2_ultra",
+      "acc_diff": -2.43,
+      "acc_diff_ci95": [
+        -4.37,
+        -0.57
+      ],
+      "p_value": 0.0108,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        -6.09,
+        -0.28
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 9,
+          "b_wins": 31,
+          "p_value": 0.0007
+        },
+        "guardrails_adv": {
+          "a_wins": 11,
+          "b_wins": 4,
+          "p_value": 0.1185
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__d1_3_ultra": {
+      "a": "clef",
+      "b": "d1_3_ultra",
+      "acc_diff": -2.37,
+      "acc_diff_ci95": [
+        -4.44,
+        -0.29
+      ],
+      "p_value": 0.0296,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        -5.84,
+        0.26
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 34,
+          "p_value": 0.001
+        },
+        "guardrails_adv": {
+          "a_wins": 10,
+          "b_wins": 4,
+          "p_value": 0.1796
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__d1_ultra": {
+      "a": "clef",
+      "b": "d1_ultra",
+      "acc_diff": -2.92,
+      "acc_diff_ci95": [
+        -5.21,
+        -0.7
+      ],
+      "p_value": 0.01,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        -8.82,
+        -2.03
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 8,
+          "b_wins": 32,
+          "p_value": 0.0002
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 3,
+          "p_value": 0.2266
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 4,
+          "p_value": 0.6875
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__drex_max": {
+      "a": "clef",
+      "b": "drex_max",
+      "acc_diff": -2.07,
+      "acc_diff_ci95": [
+        -4.2,
+        0.02
+      ],
+      "p_value": 0.0536,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -6.95,
+        3.71
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 8,
+          "b_wins": 24,
+          "p_value": 0.007
+        },
+        "guardrails_adv": {
+          "a_wins": 6,
+          "b_wins": 5,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 2,
+          "p_value": 0.6875
+        }
+      }
+    },
+    "clef__vs__drex_v2": {
+      "a": "clef",
+      "b": "drex_v2",
+      "acc_diff": 0.58,
+      "acc_diff_ci95": [
+        -1.74,
+        2.94
+      ],
+      "p_value": 0.6376,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.36,
+        3.92
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 25,
+          "p_value": 0.0288
+        },
+        "guardrails_adv": {
+          "a_wins": 17,
+          "b_wins": 2,
+          "p_value": 0.0007
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__elephant1": {
+      "a": "clef",
+      "b": "elephant1",
+      "acc_diff": 11.5,
+      "acc_diff_ci95": [
+        8.7,
+        14.27
+      ],
+      "p_value": 0.0,
+      "significant_winner": "clef",
+      "prob_skill_diff_ci95": [
+        9.39,
+        16.26
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 23,
+          "p_value": 0.0576
+        },
+        "guardrails_adv": {
+          "a_wins": 12,
+          "b_wins": 3,
+          "p_value": 0.0352
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "clef__vs__gemini_decision1": {
+      "a": "clef",
+      "b": "gemini_decision1",
+      "acc_diff": -1.48,
+      "acc_diff_ci95": [
+        -3.88,
+        0.86
+      ],
+      "p_value": 0.2128,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -3.5,
+        2.26
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 13,
+          "b_wins": 28,
+          "p_value": 0.0288
+        },
+        "guardrails_adv": {
+          "a_wins": 7,
+          "b_wins": 5,
+          "p_value": 0.7744
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 1,
+          "p_value": 0.625
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 3,
+          "p_value": 0.5078
+        }
+      }
+    },
+    "clef__vs__glide": {
+      "a": "clef",
+      "b": "glide",
+      "acc_diff": -2.47,
+      "acc_diff_ci95": [
+        -4.81,
+        -0.14
+      ],
+      "p_value": 0.038,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        -8.7,
+        -1.01
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 8,
+          "b_wins": 34,
+          "p_value": 0.0001
+        },
+        "guardrails_adv": {
+          "a_wins": 6,
+          "b_wins": 5,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__jev_114": {
+      "a": "clef",
+      "b": "jev_114",
+      "acc_diff": -0.19,
+      "acc_diff_ci95": [
+        -2.41,
+        2.07
+      ],
+      "p_value": 0.8688,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.78,
+        3.69
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 26,
+          "p_value": 0.461
+        },
+        "guardrails_adv": {
+          "a_wins": 11,
+          "b_wins": 5,
+          "p_value": 0.2101
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "clef__vs__luna": {
+      "a": "clef",
+      "b": "luna",
+      "acc_diff": 5.78,
+      "acc_diff_ci95": [
+        2.8,
+        8.77
+      ],
+      "p_value": 0.0,
+      "significant_winner": "clef",
+      "prob_skill_diff_ci95": [
+        6.95,
+        26.31
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 20,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 16,
+          "b_wins": 2,
+          "p_value": 0.0013
+        },
+        "multiturn_state": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "p_value": 0.2188
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 2,
+          "p_value": 0.6875
+        },
+        "tool_routing": {
+          "a_wins": 7,
+          "b_wins": 2,
+          "p_value": 0.1797
+        },
+        "calibration_ambiguity": {
+          "a_wins": 13,
+          "b_wins": 4,
+          "p_value": 0.049
+        }
+      }
+    },
+    "clef__vs__mammoth1": {
+      "a": "clef",
+      "b": "mammoth1",
+      "acc_diff": 8.96,
+      "acc_diff_ci95": [
+        6.11,
+        11.75
+      ],
+      "p_value": 0.0,
+      "significant_winner": "clef",
+      "prob_skill_diff_ci95": [
+        5.35,
+        12.04
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 10,
+          "b_wins": 29,
+          "p_value": 0.0034
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 6,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 4,
+          "p_value": 0.375
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__msft_d1": {
+      "a": "clef",
+      "b": "msft_d1",
+      "acc_diff": -1.96,
+      "acc_diff_ci95": [
+        -4.49,
+        0.6
+      ],
+      "p_value": 0.1284,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -5.99,
+        2.79
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 15,
+          "b_wins": 28,
+          "p_value": 0.0673
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 4,
+          "p_value": 0.3877
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__pplx_flash_v12": {
+      "a": "clef",
+      "b": "pplx_flash_v12",
+      "acc_diff": 1.02,
+      "acc_diff_ci95": [
+        -1.44,
+        3.58
+      ],
+      "p_value": 0.4268,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -1.05,
+        6.43
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 17,
+          "b_wins": 26,
+          "p_value": 0.2225
+        },
+        "guardrails_adv": {
+          "a_wins": 21,
+          "b_wins": 3,
+          "p_value": 0.0003
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 0,
+          "p_value": 0.25
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__pplx_v12": {
+      "a": "clef",
+      "b": "pplx_v12",
+      "acc_diff": -0.71,
+      "acc_diff_ci95": [
+        -2.9,
+        1.42
+      ],
+      "p_value": 0.5248,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.1,
+        6.6
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 7,
+          "b_wins": 26,
+          "p_value": 0.0013
+        },
+        "guardrails_adv": {
+          "a_wins": 26,
+          "b_wins": 3,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "clef__vs__span02": {
+      "a": "clef",
+      "b": "span02",
+      "acc_diff": -0.74,
+      "acc_diff_ci95": [
+        -3.01,
+        1.63
+      ],
+      "p_value": 0.5372,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -6.58,
+        0.65
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 16,
+          "b_wins": 26,
+          "p_value": 0.1649
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 4,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 4,
+          "p_value": 0.7539
+        }
+      }
+    },
+    "d1_2_ultra__vs__d1_3_ultra": {
+      "a": "d1_2_ultra",
+      "b": "d1_3_ultra",
+      "acc_diff": 0.06,
+      "acc_diff_ci95": [
+        -1.44,
+        1.59
+      ],
+      "p_value": 0.9568,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -1.28,
+        2.1
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 12,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_2_ultra__vs__d1_ultra": {
+      "a": "d1_2_ultra",
+      "b": "d1_ultra",
+      "acc_diff": -0.49,
+      "acc_diff_ci95": [
+        -2.05,
+        1.08
+      ],
+      "p_value": 0.5352,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -3.9,
+        -0.74
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 14,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 6,
+          "p_value": 0.7539
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_2_ultra__vs__drex_max": {
+      "a": "d1_2_ultra",
+      "b": "drex_max",
+      "acc_diff": 0.36,
+      "acc_diff_ci95": [
+        -1.43,
+        2.09
+      ],
+      "p_value": 0.6852,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.5,
+        5.53
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 16,
+          "b_wins": 9,
+          "p_value": 0.2295
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 9,
+          "p_value": 0.146
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 2,
+          "p_value": 0.6875
+        }
+      }
+    },
+    "d1_2_ultra__vs__drex_v2": {
+      "a": "d1_2_ultra",
+      "b": "drex_v2",
+      "acc_diff": 3.01,
+      "acc_diff_ci95": [
+        0.69,
+        5.45
+      ],
+      "p_value": 0.0096,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        0.77,
+        7.08
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 21,
+          "b_wins": 14,
+          "p_value": 0.3105
+        },
+        "guardrails_adv": {
+          "a_wins": 12,
+          "b_wins": 5,
+          "p_value": 0.1435
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 3,
+          "b_wins": 0,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_2_ultra__vs__elephant1": {
+      "a": "d1_2_ultra",
+      "b": "elephant1",
+      "acc_diff": 13.93,
+      "acc_diff_ci95": [
+        11.26,
+        16.63
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        13.0,
+        18.87
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 21,
+          "b_wins": 12,
+          "p_value": 0.1628
+        },
+        "guardrails_adv": {
+          "a_wins": 10,
+          "b_wins": 8,
+          "p_value": 0.8145
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 1,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "d1_2_ultra__vs__gemini_decision1": {
+      "a": "d1_2_ultra",
+      "b": "gemini_decision1",
+      "acc_diff": 0.95,
+      "acc_diff_ci95": [
+        -0.71,
+        2.68
+      ],
+      "p_value": 0.2864,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        0.92,
+        4.16
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 11,
+          "p_value": 0.1496
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 8,
+          "p_value": 0.2266
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 0,
+          "p_value": 0.25
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 2,
+          "p_value": 0.4531
+        }
+      }
+    },
+    "d1_2_ultra__vs__glide": {
+      "a": "d1_2_ultra",
+      "b": "glide",
+      "acc_diff": -0.03,
+      "acc_diff_ci95": [
+        -2.0,
+        2.06
+      ],
+      "p_value": 0.9728,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -3.85,
+        0.38
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 14,
+          "p_value": 0.69
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 8,
+          "p_value": 0.1094
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_2_ultra__vs__jev_114": {
+      "a": "d1_2_ultra",
+      "b": "jev_114",
+      "acc_diff": 2.24,
+      "acc_diff_ci95": [
+        0.18,
+        4.35
+      ],
+      "p_value": 0.032,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        0.89,
+        6.05
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 25,
+          "b_wins": 9,
+          "p_value": 0.009
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 5,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "d1_2_ultra__vs__luna": {
+      "a": "d1_2_ultra",
+      "b": "luna",
+      "acc_diff": 8.22,
+      "acc_diff_ci95": [
+        5.39,
+        11.12
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        10.77,
+        28.37
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 29,
+          "b_wins": 6,
+          "p_value": 0.0001
+        },
+        "guardrails_adv": {
+          "a_wins": 16,
+          "b_wins": 9,
+          "p_value": 0.2295
+        },
+        "multiturn_state": {
+          "a_wins": 5,
+          "b_wins": 0,
+          "p_value": 0.0625
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "tool_routing": {
+          "a_wins": 8,
+          "b_wins": 1,
+          "p_value": 0.0391
+        },
+        "calibration_ambiguity": {
+          "a_wins": 13,
+          "b_wins": 4,
+          "p_value": 0.049
+        }
+      }
+    },
+    "d1_2_ultra__vs__mammoth1": {
+      "a": "d1_2_ultra",
+      "b": "mammoth1",
+      "acc_diff": 11.39,
+      "acc_diff_ci95": [
+        8.95,
+        13.9
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        9.39,
+        14.24
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 12,
+          "p_value": 0.845
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 10,
+          "p_value": 0.0386
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_2_ultra__vs__msft_d1": {
+      "a": "d1_2_ultra",
+      "b": "msft_d1",
+      "acc_diff": 0.47,
+      "acc_diff_ci95": [
+        -1.47,
+        2.45
+      ],
+      "p_value": 0.6416,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.04,
+        4.73
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 17,
+          "b_wins": 10,
+          "p_value": 0.2478
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 11,
+          "p_value": 0.6476
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_2_ultra__vs__pplx_flash_v12": {
+      "a": "d1_2_ultra",
+      "b": "pplx_flash_v12",
+      "acc_diff": 3.46,
+      "acc_diff_ci95": [
+        1.32,
+        5.69
+      ],
+      "p_value": 0.0012,
+      "significant_winner": "d1_2_ultra",
+      "prob_skill_diff_ci95": [
+        2.73,
+        9.16
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 24,
+          "b_wins": 8,
+          "p_value": 0.007
+        },
+        "guardrails_adv": {
+          "a_wins": 17,
+          "b_wins": 7,
+          "p_value": 0.0639
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_2_ultra__vs__pplx_v12": {
+      "a": "d1_2_ultra",
+      "b": "pplx_v12",
+      "acc_diff": 1.72,
+      "acc_diff_ci95": [
+        -0.03,
+        3.48
+      ],
+      "p_value": 0.054,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        2.27,
+        8.66
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 10,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 19,
+          "b_wins": 3,
+          "p_value": 0.0009
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_2_ultra__vs__span02": {
+      "a": "d1_2_ultra",
+      "b": "span02",
+      "acc_diff": 1.7,
+      "acc_diff_ci95": [
+        -0.44,
+        3.92
+      ],
+      "p_value": 0.1328,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -3.52,
+        3.68
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 25,
+          "b_wins": 12,
+          "p_value": 0.047
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 10,
+          "p_value": 0.0923
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 7,
+          "b_wins": 5,
+          "p_value": 0.7744
+        }
+      }
+    },
+    "d1_3_ultra__vs__d1_ultra": {
+      "a": "d1_3_ultra",
+      "b": "d1_ultra",
+      "acc_diff": -0.55,
+      "acc_diff_ci95": [
+        -2.03,
+        0.87
+      ],
+      "p_value": 0.464,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -4.69,
+        -0.86
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 10,
+          "b_wins": 10,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        }
+      }
+    },
+    "d1_3_ultra__vs__drex_max": {
+      "a": "d1_3_ultra",
+      "b": "drex_max",
+      "acc_diff": 0.3,
+      "acc_diff_ci95": [
+        -1.35,
+        1.95
+      ],
+      "p_value": 0.732,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -3.45,
+        5.83
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 17,
+          "b_wins": 9,
+          "p_value": 0.1686
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 7,
+          "p_value": 0.1797
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_3_ultra__vs__drex_v2": {
+      "a": "d1_3_ultra",
+      "b": "drex_v2",
+      "acc_diff": 2.95,
+      "acc_diff_ci95": [
+        0.59,
+        5.41
+      ],
+      "p_value": 0.0104,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        0.29,
+        6.82
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 19,
+          "b_wins": 14,
+          "p_value": 0.4869
+        },
+        "guardrails_adv": {
+          "a_wins": 13,
+          "b_wins": 5,
+          "p_value": 0.0963
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_3_ultra__vs__elephant1": {
+      "a": "d1_3_ultra",
+      "b": "elephant1",
+      "acc_diff": 13.87,
+      "acc_diff_ci95": [
+        11.12,
+        16.61
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        12.26,
+        18.79
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 13,
+          "p_value": 0.2962
+        },
+        "guardrails_adv": {
+          "a_wins": 9,
+          "b_wins": 6,
+          "p_value": 0.6072
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 2,
+          "p_value": 0.6875
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_3_ultra__vs__gemini_decision1": {
+      "a": "d1_3_ultra",
+      "b": "gemini_decision1",
+      "acc_diff": 0.89,
+      "acc_diff_ci95": [
+        -1.02,
+        2.87
+      ],
+      "p_value": 0.3616,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -0.08,
+        4.27
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 9,
+          "p_value": 0.1221
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 8,
+          "p_value": 0.3877
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 0,
+          "p_value": 0.25
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "d1_3_ultra__vs__glide": {
+      "a": "d1_3_ultra",
+      "b": "glide",
+      "acc_diff": -0.09,
+      "acc_diff_ci95": [
+        -1.86,
+        1.69
+      ],
+      "p_value": 0.9176,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -4.62,
+        0.48
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 10,
+          "b_wins": 12,
+          "p_value": 0.8318
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 9,
+          "p_value": 0.2668
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 0,
+          "p_value": 0.25
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_3_ultra__vs__jev_114": {
+      "a": "d1_3_ultra",
+      "b": "jev_114",
+      "acc_diff": 2.18,
+      "acc_diff_ci95": [
+        0.09,
+        4.45
+      ],
+      "p_value": 0.0448,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        0.21,
+        5.87
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 27,
+          "b_wins": 12,
+          "p_value": 0.0237
+        },
+        "guardrails_adv": {
+          "a_wins": 6,
+          "b_wins": 6,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_3_ultra__vs__luna": {
+      "a": "d1_3_ultra",
+      "b": "luna",
+      "acc_diff": 8.15,
+      "acc_diff_ci95": [
+        5.19,
+        11.19
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        10.26,
+        28.2
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 31,
+          "b_wins": 9,
+          "p_value": 0.0007
+        },
+        "guardrails_adv": {
+          "a_wins": 16,
+          "b_wins": 8,
+          "p_value": 0.1516
+        },
+        "multiturn_state": {
+          "a_wins": 5,
+          "b_wins": 0,
+          "p_value": 0.0625
+        },
+        "long_context": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "p_value": 0.2188
+        },
+        "tool_routing": {
+          "a_wins": 8,
+          "b_wins": 0,
+          "p_value": 0.0078
+        },
+        "calibration_ambiguity": {
+          "a_wins": 12,
+          "b_wins": 4,
+          "p_value": 0.0768
+        }
+      }
+    },
+    "d1_3_ultra__vs__mammoth1": {
+      "a": "d1_3_ultra",
+      "b": "mammoth1",
+      "acc_diff": 11.33,
+      "acc_diff_ci95": [
+        8.9,
+        13.75
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        8.51,
+        14.29
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 13,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 9,
+          "p_value": 0.0654
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_3_ultra__vs__msft_d1": {
+      "a": "d1_3_ultra",
+      "b": "msft_d1",
+      "acc_diff": 0.41,
+      "acc_diff_ci95": [
+        -1.75,
+        2.51
+      ],
+      "p_value": 0.7032,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.37,
+        4.57
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 12,
+          "p_value": 0.3616
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 10,
+          "p_value": 0.8145
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_3_ultra__vs__pplx_flash_v12": {
+      "a": "d1_3_ultra",
+      "b": "pplx_flash_v12",
+      "acc_diff": 3.4,
+      "acc_diff_ci95": [
+        1.23,
+        5.63
+      ],
+      "p_value": 0.002,
+      "significant_winner": "d1_3_ultra",
+      "prob_skill_diff_ci95": [
+        2.07,
+        8.75
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 28,
+          "b_wins": 10,
+          "p_value": 0.0051
+        },
+        "guardrails_adv": {
+          "a_wins": 15,
+          "b_wins": 4,
+          "p_value": 0.0192
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_3_ultra__vs__pplx_v12": {
+      "a": "d1_3_ultra",
+      "b": "pplx_v12",
+      "acc_diff": 1.66,
+      "acc_diff_ci95": [
+        -0.09,
+        3.41
+      ],
+      "p_value": 0.0608,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        1.49,
+        8.66
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 11,
+          "p_value": 0.69
+        },
+        "guardrails_adv": {
+          "a_wins": 20,
+          "b_wins": 3,
+          "p_value": 0.0005
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        }
+      }
+    },
+    "d1_3_ultra__vs__span02": {
+      "a": "d1_3_ultra",
+      "b": "span02",
+      "acc_diff": 1.63,
+      "acc_diff_ci95": [
+        -0.65,
+        3.91
+      ],
+      "p_value": 0.1472,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -4.45,
+        3.96
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 24,
+          "b_wins": 12,
+          "p_value": 0.0652
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 9,
+          "p_value": 0.146
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 1,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_ultra__vs__drex_max": {
+      "a": "d1_ultra",
+      "b": "drex_max",
+      "acc_diff": 0.85,
+      "acc_diff_ci95": [
+        -0.77,
+        2.55
+      ],
+      "p_value": 0.3136,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -0.17,
+        7.91
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 16,
+          "b_wins": 9,
+          "p_value": 0.2295
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 6,
+          "p_value": 0.2891
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        }
+      }
+    },
+    "d1_ultra__vs__drex_v2": {
+      "a": "d1_ultra",
+      "b": "drex_v2",
+      "acc_diff": 3.5,
+      "acc_diff_ci95": [
+        1.1,
+        6.05
+      ],
+      "p_value": 0.0048,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        3.02,
+        9.51
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 19,
+          "b_wins": 12,
+          "p_value": 0.281
+        },
+        "guardrails_adv": {
+          "a_wins": 14,
+          "b_wins": 4,
+          "p_value": 0.0309
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 4,
+          "p_value": 0.7539
+        }
+      }
+    },
+    "d1_ultra__vs__elephant1": {
+      "a": "d1_ultra",
+      "b": "elephant1",
+      "acc_diff": 14.42,
+      "acc_diff_ci95": [
+        11.73,
+        17.12
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        15.17,
+        21.38
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 10,
+          "p_value": 0.1849
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 4,
+          "p_value": 0.3877
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 2,
+          "p_value": 0.6875
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 2,
+          "p_value": 0.4531
+        }
+      }
+    },
+    "d1_ultra__vs__gemini_decision1": {
+      "a": "d1_ultra",
+      "b": "gemini_decision1",
+      "acc_diff": 1.44,
+      "acc_diff_ci95": [
+        -0.08,
+        3.06
+      ],
+      "p_value": 0.0668,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        2.85,
+        6.84
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 16,
+          "b_wins": 8,
+          "p_value": 0.1516
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 7,
+          "p_value": 0.7744
+        },
+        "multiturn_state": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        }
+      }
+    },
+    "d1_ultra__vs__glide": {
+      "a": "d1_ultra",
+      "b": "glide",
+      "acc_diff": 0.46,
+      "acc_diff_ci95": [
+        -1.36,
+        2.42
+      ],
+      "p_value": 0.6448,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -1.48,
+        2.62
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 10,
+          "b_wins": 13,
+          "p_value": 0.6776
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 7,
+          "p_value": 0.5488
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_ultra__vs__jev_114": {
+      "a": "d1_ultra",
+      "b": "jev_114",
+      "acc_diff": 2.73,
+      "acc_diff_ci95": [
+        0.75,
+        4.75
+      ],
+      "p_value": 0.0076,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        3.32,
+        8.15
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 26,
+          "b_wins": 9,
+          "p_value": 0.006
+        },
+        "guardrails_adv": {
+          "a_wins": 7,
+          "b_wins": 5,
+          "p_value": 0.7744
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        }
+      }
+    },
+    "d1_ultra__vs__luna": {
+      "a": "d1_ultra",
+      "b": "luna",
+      "acc_diff": 8.7,
+      "acc_diff_ci95": [
+        5.95,
+        11.48
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        13.51,
+        30.02
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 29,
+          "b_wins": 5,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 15,
+          "b_wins": 6,
+          "p_value": 0.0784
+        },
+        "multiturn_state": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "p_value": 0.2188
+        },
+        "long_context": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "p_value": 0.2188
+        },
+        "tool_routing": {
+          "a_wins": 8,
+          "b_wins": 0,
+          "p_value": 0.0078
+        },
+        "calibration_ambiguity": {
+          "a_wins": 12,
+          "b_wins": 2,
+          "p_value": 0.0129
+        }
+      }
+    },
+    "d1_ultra__vs__mammoth1": {
+      "a": "d1_ultra",
+      "b": "mammoth1",
+      "acc_diff": 11.88,
+      "acc_diff_ci95": [
+        9.46,
+        14.29
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        11.79,
+        16.57
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 10,
+          "p_value": 0.5413
+        },
+        "guardrails_adv": {
+          "a_wins": 1,
+          "b_wins": 7,
+          "p_value": 0.0703
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "d1_ultra__vs__msft_d1": {
+      "a": "d1_ultra",
+      "b": "msft_d1",
+      "acc_diff": 0.96,
+      "acc_diff_ci95": [
+        -1.06,
+        2.97
+      ],
+      "p_value": 0.3548,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        0.64,
+        6.79
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 19,
+          "b_wins": 12,
+          "p_value": 0.281
+        },
+        "guardrails_adv": {
+          "a_wins": 7,
+          "b_wins": 8,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "d1_ultra__vs__pplx_flash_v12": {
+      "a": "d1_ultra",
+      "b": "pplx_flash_v12",
+      "acc_diff": 3.95,
+      "acc_diff_ci95": [
+        1.79,
+        6.21
+      ],
+      "p_value": 0.0,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        5.13,
+        11.37
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 29,
+          "b_wins": 10,
+          "p_value": 0.0034
+        },
+        "guardrails_adv": {
+          "a_wins": 16,
+          "b_wins": 2,
+          "p_value": 0.0013
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 4,
+          "p_value": 0.7539
+        }
+      }
+    },
+    "d1_ultra__vs__pplx_v12": {
+      "a": "d1_ultra",
+      "b": "pplx_v12",
+      "acc_diff": 2.21,
+      "acc_diff_ci95": [
+        0.44,
+        3.97
+      ],
+      "p_value": 0.0132,
+      "significant_winner": "d1_ultra",
+      "prob_skill_diff_ci95": [
+        4.57,
+        11.04
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 15,
+          "b_wins": 13,
+          "p_value": 0.8506
+        },
+        "guardrails_adv": {
+          "a_wins": 21,
+          "b_wins": 2,
+          "p_value": 0.0001
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 2,
+          "p_value": 1.0
+        }
+      }
+    },
+    "d1_ultra__vs__span02": {
+      "a": "d1_ultra",
+      "b": "span02",
+      "acc_diff": 2.18,
+      "acc_diff_ci95": [
+        -0.08,
+        4.51
+      ],
+      "p_value": 0.0584,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -1.23,
+        6.25
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 22,
+          "b_wins": 11,
+          "p_value": 0.0801
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 7,
+          "p_value": 0.1797
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 1,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 7,
+          "b_wins": 4,
+          "p_value": 0.5488
+        }
+      }
+    },
+    "drex_max__vs__drex_v2": {
+      "a": "drex_max",
+      "b": "drex_v2",
+      "acc_diff": 2.65,
+      "acc_diff_ci95": [
+        0.14,
+        5.26
+      ],
+      "p_value": 0.0404,
+      "significant_winner": "drex_max",
+      "prob_skill_diff_ci95": [
+        -2.86,
+        7.66
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 16,
+          "b_wins": 14,
+          "p_value": 0.8555
+        },
+        "guardrails_adv": {
+          "a_wins": 16,
+          "b_wins": 3,
+          "p_value": 0.0044
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 6,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_max__vs__elephant1": {
+      "a": "drex_max",
+      "b": "elephant1",
+      "acc_diff": 13.57,
+      "acc_diff_ci95": [
+        10.89,
+        16.32
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_max",
+      "prob_skill_diff_ci95": [
+        9.86,
+        18.95
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 12,
+          "p_value": 0.845
+        },
+        "guardrails_adv": {
+          "a_wins": 12,
+          "b_wins": 4,
+          "p_value": 0.0768
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 2,
+          "p_value": 0.6875
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_max__vs__gemini_decision1": {
+      "a": "drex_max",
+      "b": "gemini_decision1",
+      "acc_diff": 0.59,
+      "acc_diff_ci95": [
+        -1.44,
+        2.65
+      ],
+      "p_value": 0.5684,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -3.37,
+        5.43
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 13,
+          "b_wins": 12,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 1,
+          "p_value": 0.625
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_max__vs__glide": {
+      "a": "drex_max",
+      "b": "glide",
+      "acc_diff": -0.39,
+      "acc_diff_ci95": [
+        -2.11,
+        1.44
+      ],
+      "p_value": 0.6452,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -6.97,
+        0.48
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 5,
+          "b_wins": 16,
+          "p_value": 0.0266
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 0,
+          "p_value": 0.25
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 4,
+          "p_value": 0.6875
+        }
+      }
+    },
+    "drex_max__vs__jev_114": {
+      "a": "drex_max",
+      "b": "jev_114",
+      "acc_diff": 1.88,
+      "acc_diff_ci95": [
+        -0.12,
+        3.93
+      ],
+      "p_value": 0.0716,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.19,
+        6.1
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 21,
+          "b_wins": 11,
+          "p_value": 0.1102
+        },
+        "guardrails_adv": {
+          "a_wins": 9,
+          "b_wins": 4,
+          "p_value": 0.2668
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_max__vs__luna": {
+      "a": "drex_max",
+      "b": "luna",
+      "acc_diff": 7.85,
+      "acc_diff_ci95": [
+        4.97,
+        10.74
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_max",
+      "prob_skill_diff_ci95": [
+        10.13,
+        25.46
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 26,
+          "b_wins": 8,
+          "p_value": 0.0029
+        },
+        "guardrails_adv": {
+          "a_wins": 18,
+          "b_wins": 6,
+          "p_value": 0.0227
+        },
+        "multiturn_state": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "p_value": 0.2188
+        },
+        "long_context": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "p_value": 0.2188
+        },
+        "tool_routing": {
+          "a_wins": 8,
+          "b_wins": 0,
+          "p_value": 0.0078
+        },
+        "calibration_ambiguity": {
+          "a_wins": 11,
+          "b_wins": 4,
+          "p_value": 0.1185
+        }
+      }
+    },
+    "drex_max__vs__mammoth1": {
+      "a": "drex_max",
+      "b": "mammoth1",
+      "acc_diff": 11.03,
+      "acc_diff_ci95": [
+        8.55,
+        13.54
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_max",
+      "prob_skill_diff_ci95": [
+        6.03,
+        14.91
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 10,
+          "b_wins": 14,
+          "p_value": 0.5413
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 5,
+          "p_value": 0.7266
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 6,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_max__vs__msft_d1": {
+      "a": "drex_max",
+      "b": "msft_d1",
+      "acc_diff": 0.11,
+      "acc_diff_ci95": [
+        -2.03,
+        2.28
+      ],
+      "p_value": 0.93,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -4.88,
+        4.4
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 18,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 10,
+          "b_wins": 7,
+          "p_value": 0.6291
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_max__vs__pplx_flash_v12": {
+      "a": "drex_max",
+      "b": "pplx_flash_v12",
+      "acc_diff": 3.1,
+      "acc_diff_ci95": [
+        0.82,
+        5.43
+      ],
+      "p_value": 0.0084,
+      "significant_winner": "drex_max",
+      "prob_skill_diff_ci95": [
+        -0.87,
+        9.27
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 21,
+          "b_wins": 13,
+          "p_value": 0.2295
+        },
+        "guardrails_adv": {
+          "a_wins": 18,
+          "b_wins": 2,
+          "p_value": 0.0004
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 6,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_max__vs__pplx_v12": {
+      "a": "drex_max",
+      "b": "pplx_v12",
+      "acc_diff": 1.36,
+      "acc_diff_ci95": [
+        -0.31,
+        2.99
+      ],
+      "p_value": 0.1088,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -0.54,
+        8.43
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 5,
+          "b_wins": 11,
+          "p_value": 0.2101
+        },
+        "guardrails_adv": {
+          "a_wins": 24,
+          "b_wins": 2,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 4,
+          "p_value": 0.375
+        }
+      }
+    },
+    "drex_max__vs__span02": {
+      "a": "drex_max",
+      "b": "span02",
+      "acc_diff": 1.33,
+      "acc_diff_ci95": [
+        -0.75,
+        3.49
+      ],
+      "p_value": 0.2076,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -7.03,
+        4.3
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 14,
+          "p_value": 0.3915
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 5,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_v2__vs__elephant1": {
+      "a": "drex_v2",
+      "b": "elephant1",
+      "acc_diff": 10.92,
+      "acc_diff_ci95": [
+        8.08,
+        13.82
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_v2",
+      "prob_skill_diff_ci95": [
+        8.77,
+        15.12
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 17,
+          "b_wins": 15,
+          "p_value": 0.8601
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 14,
+          "p_value": 0.2863
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_v2__vs__gemini_decision1": {
+      "a": "drex_v2",
+      "b": "gemini_decision1",
+      "acc_diff": -2.06,
+      "acc_diff_ci95": [
+        -4.41,
+        0.22
+      ],
+      "p_value": 0.0772,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -4.5,
+        1.62
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 16,
+          "p_value": 0.8642
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 16,
+          "p_value": 0.0044
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 1,
+          "p_value": 0.625
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 4,
+          "p_value": 0.125
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 4,
+          "p_value": 0.7539
+        }
+      }
+    },
+    "drex_v2__vs__glide": {
+      "a": "drex_v2",
+      "b": "glide",
+      "acc_diff": -3.05,
+      "acc_diff_ci95": [
+        -5.45,
+        -0.66
+      ],
+      "p_value": 0.01,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        -9.39,
+        -1.91
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 21,
+          "p_value": 0.3105
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 16,
+          "p_value": 0.0044
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 1,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 4,
+          "p_value": 0.125
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_v2__vs__jev_114": {
+      "a": "drex_v2",
+      "b": "jev_114",
+      "acc_diff": -0.77,
+      "acc_diff_ci95": [
+        -3.05,
+        1.48
+      ],
+      "p_value": 0.5212,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -3.25,
+        2.44
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 26,
+          "b_wins": 17,
+          "p_value": 0.2225
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 10,
+          "p_value": 0.0386
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 4,
+          "p_value": 0.375
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_v2__vs__luna": {
+      "a": "drex_v2",
+      "b": "luna",
+      "acc_diff": 5.2,
+      "acc_diff_ci95": [
+        2.02,
+        8.28
+      ],
+      "p_value": 0.0004,
+      "significant_winner": "drex_v2",
+      "prob_skill_diff_ci95": [
+        6.45,
+        24.78
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 26,
+          "b_wins": 9,
+          "p_value": 0.006
+        },
+        "guardrails_adv": {
+          "a_wins": 13,
+          "b_wins": 15,
+          "p_value": 0.8506
+        },
+        "multiturn_state": {
+          "a_wins": 5,
+          "b_wins": 1,
+          "p_value": 0.2188
+        },
+        "long_context": {
+          "a_wins": 5,
+          "b_wins": 2,
+          "p_value": 0.4531
+        },
+        "tool_routing": {
+          "a_wins": 8,
+          "b_wins": 4,
+          "p_value": 0.3877
+        },
+        "calibration_ambiguity": {
+          "a_wins": 12,
+          "b_wins": 4,
+          "p_value": 0.0768
+        }
+      }
+    },
+    "drex_v2__vs__mammoth1": {
+      "a": "drex_v2",
+      "b": "mammoth1",
+      "acc_diff": 8.38,
+      "acc_diff_ci95": [
+        5.59,
+        11.12
+      ],
+      "p_value": 0.0,
+      "significant_winner": "drex_v2",
+      "prob_skill_diff_ci95": [
+        4.9,
+        11.0
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 16,
+          "p_value": 0.5716
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 18,
+          "p_value": 0.0004
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_v2__vs__msft_d1": {
+      "a": "drex_v2",
+      "b": "msft_d1",
+      "acc_diff": -2.54,
+      "acc_diff_ci95": [
+        -5.08,
+        -0.05
+      ],
+      "p_value": 0.0464,
+      "significant_winner": "msft_d1",
+      "prob_skill_diff_ci95": [
+        -7.16,
+        1.95
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 19,
+          "b_wins": 17,
+          "p_value": 0.8679
+        },
+        "guardrails_adv": {
+          "a_wins": 7,
+          "b_wins": 17,
+          "p_value": 0.0639
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 4,
+          "p_value": 0.125
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 6,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_v2__vs__pplx_flash_v12": {
+      "a": "drex_v2",
+      "b": "pplx_flash_v12",
+      "acc_diff": 0.45,
+      "acc_diff_ci95": [
+        -1.85,
+        2.68
+      ],
+      "p_value": 0.6928,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -1.31,
+        5.24
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 25,
+          "b_wins": 16,
+          "p_value": 0.2115
+        },
+        "guardrails_adv": {
+          "a_wins": 13,
+          "b_wins": 8,
+          "p_value": 0.3833
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 4,
+          "p_value": 0.125
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "drex_v2__vs__pplx_v12": {
+      "a": "drex_v2",
+      "b": "pplx_v12",
+      "acc_diff": -1.29,
+      "acc_diff_ci95": [
+        -3.67,
+        1.03
+      ],
+      "p_value": 0.2872,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.88,
+        5.82
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 17,
+          "p_value": 0.4583
+        },
+        "guardrails_adv": {
+          "a_wins": 14,
+          "b_wins": 5,
+          "p_value": 0.0636
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 5,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "drex_v2__vs__span02": {
+      "a": "drex_v2",
+      "b": "span02",
+      "acc_diff": -1.32,
+      "acc_diff_ci95": [
+        -3.78,
+        1.2
+      ],
+      "p_value": 0.2948,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -7.69,
+        0.21
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 15,
+          "p_value": 0.7283
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 18,
+          "p_value": 0.0015
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 2,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "elephant1__vs__gemini_decision1": {
+      "a": "elephant1",
+      "b": "gemini_decision1",
+      "acc_diff": -12.98,
+      "acc_diff_ci95": [
+        -15.53,
+        -10.44
+      ],
+      "p_value": 0.0,
+      "significant_winner": "gemini_decision1",
+      "prob_skill_diff_ci95": [
+        -16.01,
+        -10.78
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 11,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 6,
+          "b_wins": 12,
+          "p_value": 0.2379
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "elephant1__vs__glide": {
+      "a": "elephant1",
+      "b": "glide",
+      "acc_diff": -13.96,
+      "acc_diff_ci95": [
+        -16.64,
+        -11.23
+      ],
+      "p_value": 0.0,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        -21.17,
+        -14.05
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 13,
+          "b_wins": 24,
+          "p_value": 0.0989
+        },
+        "guardrails_adv": {
+          "a_wins": 4,
+          "b_wins": 11,
+          "p_value": 0.1185
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 4,
+          "p_value": 0.6875
+        }
+      }
+    },
+    "elephant1__vs__jev_114": {
+      "a": "elephant1",
+      "b": "jev_114",
+      "acc_diff": -11.69,
+      "acc_diff_ci95": [
+        -14.29,
+        -9.08
+      ],
+      "p_value": 0.0,
+      "significant_winner": "jev_114",
+      "prob_skill_diff_ci95": [
+        -15.25,
+        -9.62
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 22,
+          "b_wins": 15,
+          "p_value": 0.324
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 10,
+          "p_value": 0.8145
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "elephant1__vs__luna": {
+      "a": "elephant1",
+      "b": "luna",
+      "acc_diff": -5.71,
+      "acc_diff_ci95": [
+        -9.04,
+        -2.37
+      ],
+      "p_value": 0.0004,
+      "significant_winner": "luna",
+      "prob_skill_diff_ci95": [
+        -5.55,
+        12.93
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 26,
+          "b_wins": 12,
+          "p_value": 0.0336
+        },
+        "guardrails_adv": {
+          "a_wins": 13,
+          "b_wins": 9,
+          "p_value": 0.5235
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 1,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 8,
+          "b_wins": 1,
+          "p_value": 0.0391
+        },
+        "calibration_ambiguity": {
+          "a_wins": 11,
+          "b_wins": 4,
+          "p_value": 0.1185
+        }
+      }
+    },
+    "elephant1__vs__mammoth1": {
+      "a": "elephant1",
+      "b": "mammoth1",
+      "acc_diff": -2.54,
+      "acc_diff_ci95": [
+        -4.53,
+        -0.6
+      ],
+      "p_value": 0.0112,
+      "significant_winner": "mammoth1",
+      "prob_skill_diff_ci95": [
+        -5.99,
+        -2.13
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 7,
+          "b_wins": 14,
+          "p_value": 0.1892
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 12,
+          "p_value": 0.0129
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 4,
+          "p_value": 0.375
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "elephant1__vs__msft_d1": {
+      "a": "elephant1",
+      "b": "msft_d1",
+      "acc_diff": -13.46,
+      "acc_diff_ci95": [
+        -15.95,
+        -11.0
+      ],
+      "p_value": 0.0,
+      "significant_winner": "msft_d1",
+      "prob_skill_diff_ci95": [
+        -18.54,
+        -10.74
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 15,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 10,
+          "p_value": 0.3018
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "elephant1__vs__pplx_flash_v12": {
+      "a": "elephant1",
+      "b": "pplx_flash_v12",
+      "acc_diff": -10.47,
+      "acc_diff_ci95": [
+        -13.16,
+        -7.79
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_flash_v12",
+      "prob_skill_diff_ci95": [
+        -13.6,
+        -6.45
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 21,
+          "b_wins": 13,
+          "p_value": 0.2295
+        },
+        "guardrails_adv": {
+          "a_wins": 11,
+          "b_wins": 1,
+          "p_value": 0.0063
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "elephant1__vs__pplx_v12": {
+      "a": "elephant1",
+      "b": "pplx_v12",
+      "acc_diff": -12.21,
+      "acc_diff_ci95": [
+        -14.88,
+        -9.64
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_v12",
+      "prob_skill_diff_ci95": [
+        -14.35,
+        -6.67
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 10,
+          "b_wins": 16,
+          "p_value": 0.3269
+        },
+        "guardrails_adv": {
+          "a_wins": 16,
+          "b_wins": 1,
+          "p_value": 0.0003
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 4,
+          "p_value": 0.6875
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        }
+      }
+    },
+    "elephant1__vs__span02": {
+      "a": "elephant1",
+      "b": "span02",
+      "acc_diff": -12.23,
+      "acc_diff_ci95": [
+        -15.13,
+        -9.36
+      ],
+      "p_value": 0.0,
+      "significant_winner": "span02",
+      "prob_skill_diff_ci95": [
+        -19.96,
+        -11.64
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 14,
+          "p_value": 0.5966
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 12,
+          "p_value": 0.0352
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "gemini_decision1__vs__glide": {
+      "a": "gemini_decision1",
+      "b": "glide",
+      "acc_diff": -0.98,
+      "acc_diff_ci95": [
+        -2.95,
+        1.05
+      ],
+      "p_value": 0.3352,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -6.91,
+        -1.61
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 9,
+          "b_wins": 20,
+          "p_value": 0.0614
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 5,
+          "p_value": 0.4531
+        }
+      }
+    },
+    "gemini_decision1__vs__jev_114": {
+      "a": "gemini_decision1",
+      "b": "jev_114",
+      "acc_diff": 1.29,
+      "acc_diff_ci95": [
+        -0.58,
+        3.17
+      ],
+      "p_value": 0.1772,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -1.64,
+        3.53
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 22,
+          "b_wins": 13,
+          "p_value": 0.1755
+        },
+        "guardrails_adv": {
+          "a_wins": 7,
+          "b_wins": 3,
+          "p_value": 0.3438
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "gemini_decision1__vs__luna": {
+      "a": "gemini_decision1",
+      "b": "luna",
+      "acc_diff": 7.26,
+      "acc_diff_ci95": [
+        4.49,
+        10.09
+      ],
+      "p_value": 0.0,
+      "significant_winner": "gemini_decision1",
+      "prob_skill_diff_ci95": [
+        7.94,
+        26.14
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 23,
+          "b_wins": 8,
+          "p_value": 0.0107
+        },
+        "guardrails_adv": {
+          "a_wins": 16,
+          "b_wins": 6,
+          "p_value": 0.0525
+        },
+        "multiturn_state": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "tool_routing": {
+          "a_wins": 8,
+          "b_wins": 0,
+          "p_value": 0.0078
+        },
+        "calibration_ambiguity": {
+          "a_wins": 10,
+          "b_wins": 4,
+          "p_value": 0.1796
+        }
+      }
+    },
+    "gemini_decision1__vs__mammoth1": {
+      "a": "gemini_decision1",
+      "b": "mammoth1",
+      "acc_diff": 10.44,
+      "acc_diff_ci95": [
+        7.99,
+        12.9
+      ],
+      "p_value": 0.0,
+      "significant_winner": "gemini_decision1",
+      "prob_skill_diff_ci95": [
+        7.0,
+        11.6
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 9,
+          "b_wins": 15,
+          "p_value": 0.3075
+        },
+        "guardrails_adv": {
+          "a_wins": 1,
+          "b_wins": 5,
+          "p_value": 0.2188
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 6,
+          "p_value": 0.7539
+        }
+      }
+    },
+    "gemini_decision1__vs__msft_d1": {
+      "a": "gemini_decision1",
+      "b": "msft_d1",
+      "acc_diff": -0.48,
+      "acc_diff_ci95": [
+        -2.37,
+        1.45
+      ],
+      "p_value": 0.6236,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -4.72,
+        2.48
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 15,
+          "p_value": 0.7011
+        },
+        "guardrails_adv": {
+          "a_wins": 10,
+          "b_wins": 8,
+          "p_value": 0.8145
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 5,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "gemini_decision1__vs__pplx_flash_v12": {
+      "a": "gemini_decision1",
+      "b": "pplx_flash_v12",
+      "acc_diff": 2.51,
+      "acc_diff_ci95": [
+        0.17,
+        4.82
+      ],
+      "p_value": 0.0352,
+      "significant_winner": "gemini_decision1",
+      "prob_skill_diff_ci95": [
+        0.13,
+        6.56
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 21,
+          "b_wins": 11,
+          "p_value": 0.1102
+        },
+        "guardrails_adv": {
+          "a_wins": 19,
+          "b_wins": 4,
+          "p_value": 0.0026
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 8,
+          "p_value": 0.7905
+        }
+      }
+    },
+    "gemini_decision1__vs__pplx_v12": {
+      "a": "gemini_decision1",
+      "b": "pplx_v12",
+      "acc_diff": 0.77,
+      "acc_diff_ci95": [
+        -1.19,
+        2.72
+      ],
+      "p_value": 0.448,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -0.54,
+        6.32
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 18,
+          "p_value": 0.2649
+        },
+        "guardrails_adv": {
+          "a_wins": 25,
+          "b_wins": 4,
+          "p_value": 0.0001
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 5,
+          "p_value": 0.2188
+        }
+      }
+    },
+    "gemini_decision1__vs__span02": {
+      "a": "gemini_decision1",
+      "b": "span02",
+      "acc_diff": 0.74,
+      "acc_diff_ci95": [
+        -1.59,
+        3.13
+      ],
+      "p_value": 0.5412,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -5.87,
+        1.04
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 14,
+          "p_value": 0.5966
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 5,
+          "p_value": 0.4531
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 7,
+          "b_wins": 8,
+          "p_value": 1.0
+        }
+      }
+    },
+    "glide__vs__jev_114": {
+      "a": "glide",
+      "b": "jev_114",
+      "acc_diff": 2.28,
+      "acc_diff_ci95": [
+        0.3,
+        4.25
+      ],
+      "p_value": 0.0224,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        2.33,
+        8.03
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 28,
+          "b_wins": 8,
+          "p_value": 0.0012
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 3,
+          "p_value": 0.2266
+        },
+        "multiturn_state": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 2,
+          "p_value": 0.6875
+        }
+      }
+    },
+    "glide__vs__luna": {
+      "a": "glide",
+      "b": "luna",
+      "acc_diff": 8.25,
+      "acc_diff_ci95": [
+        5.33,
+        11.17
+      ],
+      "p_value": 0.0,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        12.92,
+        29.33
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 31,
+          "b_wins": 4,
+          "p_value": 0.0
+        },
+        "guardrails_adv": {
+          "a_wins": 17,
+          "b_wins": 6,
+          "p_value": 0.0347
+        },
+        "multiturn_state": {
+          "a_wins": 5,
+          "b_wins": 0,
+          "p_value": 0.0625
+        },
+        "long_context": {
+          "a_wins": 4,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 8,
+          "b_wins": 0,
+          "p_value": 0.0078
+        },
+        "calibration_ambiguity": {
+          "a_wins": 12,
+          "b_wins": 3,
+          "p_value": 0.0352
+        }
+      }
+    },
+    "glide__vs__mammoth1": {
+      "a": "glide",
+      "b": "mammoth1",
+      "acc_diff": 11.42,
+      "acc_diff_ci95": [
+        8.83,
+        14.02
+      ],
+      "p_value": 0.0,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        10.53,
+        16.73
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 18,
+          "b_wins": 13,
+          "p_value": 0.4731
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 5,
+          "p_value": 0.4531
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 4,
+          "p_value": 0.125
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "glide__vs__msft_d1": {
+      "a": "glide",
+      "b": "msft_d1",
+      "acc_diff": 0.5,
+      "acc_diff_ci95": [
+        -1.47,
+        2.41
+      ],
+      "p_value": 0.6104,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -0.46,
+        6.59
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 21,
+          "b_wins": 13,
+          "p_value": 0.2295
+        },
+        "guardrails_adv": {
+          "a_wins": 9,
+          "b_wins": 6,
+          "p_value": 0.6072
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 2,
+          "p_value": 1.0
+        }
+      }
+    },
+    "glide__vs__pplx_flash_v12": {
+      "a": "glide",
+      "b": "pplx_flash_v12",
+      "acc_diff": 3.49,
+      "acc_diff_ci95": [
+        1.19,
+        5.8
+      ],
+      "p_value": 0.0024,
+      "significant_winner": "glide",
+      "prob_skill_diff_ci95": [
+        4.25,
+        11.12
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 27,
+          "b_wins": 10,
+          "p_value": 0.0076
+        },
+        "guardrails_adv": {
+          "a_wins": 19,
+          "b_wins": 3,
+          "p_value": 0.0009
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "glide__vs__pplx_v12": {
+      "a": "glide",
+      "b": "pplx_v12",
+      "acc_diff": 1.75,
+      "acc_diff_ci95": [
+        -0.17,
+        3.64
+      ],
+      "p_value": 0.0716,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        4.0,
+        10.35
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 13,
+          "b_wins": 8,
+          "p_value": 0.3833
+        },
+        "guardrails_adv": {
+          "a_wins": 24,
+          "b_wins": 2,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "glide__vs__span02": {
+      "a": "glide",
+      "b": "span02",
+      "acc_diff": 1.73,
+      "acc_diff_ci95": [
+        -0.53,
+        4.03
+      ],
+      "p_value": 0.1348,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -2.26,
+        6.3
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 26,
+          "b_wins": 12,
+          "p_value": 0.0336
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 5,
+          "p_value": 0.7266
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 3,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "jev_114__vs__luna": {
+      "a": "jev_114",
+      "b": "luna",
+      "acc_diff": 5.97,
+      "acc_diff_ci95": [
+        3.26,
+        8.66
+      ],
+      "p_value": 0.0,
+      "significant_winner": "jev_114",
+      "prob_skill_diff_ci95": [
+        7.86,
+        24.1
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 22,
+          "b_wins": 13,
+          "p_value": 0.1755
+        },
+        "guardrails_adv": {
+          "a_wins": 15,
+          "b_wins": 9,
+          "p_value": 0.3075
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "long_context": {
+          "a_wins": 5,
+          "b_wins": 2,
+          "p_value": 0.4531
+        },
+        "tool_routing": {
+          "a_wins": 7,
+          "b_wins": 0,
+          "p_value": 0.0156
+        },
+        "calibration_ambiguity": {
+          "a_wins": 8,
+          "b_wins": 1,
+          "p_value": 0.0391
+        }
+      }
+    },
+    "jev_114__vs__mammoth1": {
+      "a": "jev_114",
+      "b": "mammoth1",
+      "acc_diff": 9.15,
+      "acc_diff_ci95": [
+        6.54,
+        11.8
+      ],
+      "p_value": 0.0,
+      "significant_winner": "jev_114",
+      "prob_skill_diff_ci95": [
+        5.75,
+        11.09
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 8,
+          "b_wins": 22,
+          "p_value": 0.0161
+        },
+        "guardrails_adv": {
+          "a_wins": 1,
+          "b_wins": 9,
+          "p_value": 0.0215
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 0,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 3,
+          "p_value": 0.625
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "jev_114__vs__msft_d1": {
+      "a": "jev_114",
+      "b": "msft_d1",
+      "acc_diff": -1.77,
+      "acc_diff_ci95": [
+        -3.73,
+        0.14
+      ],
+      "p_value": 0.0676,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -5.53,
+        1.34
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 21,
+          "p_value": 0.1628
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 10,
+          "p_value": 0.8145
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "jev_114__vs__pplx_flash_v12": {
+      "a": "jev_114",
+      "b": "pplx_flash_v12",
+      "acc_diff": 1.22,
+      "acc_diff_ci95": [
+        -1.04,
+        3.54
+      ],
+      "p_value": 0.2964,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -0.92,
+        5.69
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 17,
+          "b_wins": 18,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 17,
+          "b_wins": 5,
+          "p_value": 0.0169
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 1,
+          "p_value": 0.375
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 6,
+          "p_value": 1.0
+        }
+      }
+    },
+    "jev_114__vs__pplx_v12": {
+      "a": "jev_114",
+      "b": "pplx_v12",
+      "acc_diff": -0.52,
+      "acc_diff_ci95": [
+        -2.48,
+        1.39
+      ],
+      "p_value": 0.6112,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -1.82,
+        5.83
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 25,
+          "p_value": 0.047
+        },
+        "guardrails_adv": {
+          "a_wins": 19,
+          "b_wins": 2,
+          "p_value": 0.0002
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 0,
+          "b_wins": 3,
+          "p_value": 0.25
+        }
+      }
+    },
+    "jev_114__vs__span02": {
+      "a": "jev_114",
+      "b": "span02",
+      "acc_diff": -0.55,
+      "acc_diff_ci95": [
+        -2.82,
+        1.83
+      ],
+      "p_value": 0.6504,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -7.34,
+        0.65
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 17,
+          "b_wins": 22,
+          "p_value": 0.5224
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 10,
+          "p_value": 0.0923
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "luna__vs__mammoth1": {
+      "a": "luna",
+      "b": "mammoth1",
+      "acc_diff": 3.18,
+      "acc_diff_ci95": [
+        -0.03,
+        6.38
+      ],
+      "p_value": 0.0528,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -16.73,
+        1.2
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 5,
+          "b_wins": 28,
+          "p_value": 0.0001
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 16,
+          "p_value": 0.0013
+        },
+        "multiturn_state": {
+          "a_wins": 58,
+          "b_wins": 1,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 5,
+          "p_value": 0.0625
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 8,
+          "p_value": 0.0391
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 12,
+          "p_value": 0.0768
+        }
+      }
+    },
+    "luna__vs__msft_d1": {
+      "a": "luna",
+      "b": "msft_d1",
+      "acc_diff": -7.75,
+      "acc_diff_ci95": [
+        -10.63,
+        -4.94
+      ],
+      "p_value": 0.0,
+      "significant_winner": "msft_d1",
+      "prob_skill_diff_ci95": [
+        -26.17,
+        -9.71
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 11,
+          "b_wins": 25,
+          "p_value": 0.0288
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 15,
+          "p_value": 0.0414
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 5,
+          "p_value": 0.0625
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 4,
+          "p_value": 0.375
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 8,
+          "p_value": 0.0078
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 11,
+          "p_value": 0.0574
+        }
+      }
+    },
+    "luna__vs__pplx_flash_v12": {
+      "a": "luna",
+      "b": "pplx_flash_v12",
+      "acc_diff": -4.76,
+      "acc_diff_ci95": [
+        -7.83,
+        -1.63
+      ],
+      "p_value": 0.0024,
+      "significant_winner": "pplx_flash_v12",
+      "prob_skill_diff_ci95": [
+        -22.89,
+        -4.63
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 19,
+          "b_wins": 28,
+          "p_value": 0.2432
+        },
+        "guardrails_adv": {
+          "a_wins": 19,
+          "b_wins": 13,
+          "p_value": 0.3771
+        },
+        "multiturn_state": {
+          "a_wins": 3,
+          "b_wins": 4,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 4,
+          "p_value": 0.375
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 8,
+          "p_value": 0.0078
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 13,
+          "p_value": 0.0963
+        }
+      }
+    },
+    "luna__vs__pplx_v12": {
+      "a": "luna",
+      "b": "pplx_v12",
+      "acc_diff": -6.49,
+      "acc_diff_ci95": [
+        -9.44,
+        -3.56
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_v12",
+      "prob_skill_diff_ci95": [
+        -22.94,
+        -4.83
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 9,
+          "b_wins": 30,
+          "p_value": 0.0011
+        },
+        "guardrails_adv": {
+          "a_wins": 24,
+          "b_wins": 13,
+          "p_value": 0.0989
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 5,
+          "p_value": 0.0625
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 5,
+          "p_value": 0.2188
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 8,
+          "p_value": 0.0391
+        },
+        "calibration_ambiguity": {
+          "a_wins": 1,
+          "b_wins": 11,
+          "p_value": 0.0063
+        }
+      }
+    },
+    "luna__vs__span02": {
+      "a": "luna",
+      "b": "span02",
+      "acc_diff": -6.52,
+      "acc_diff_ci95": [
+        -9.5,
+        -3.54
+      ],
+      "p_value": 0.0,
+      "significant_winner": "span02",
+      "prob_skill_diff_ci95": [
+        -29.11,
+        -9.99
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 28,
+          "p_value": 0.0449
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 17,
+          "p_value": 0.0026
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 5,
+          "p_value": 0.0625
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 4,
+          "p_value": 0.6875
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 8,
+          "p_value": 0.1094
+        },
+        "calibration_ambiguity": {
+          "a_wins": 5,
+          "b_wins": 12,
+          "p_value": 0.1435
+        }
+      }
+    },
+    "mammoth1__vs__msft_d1": {
+      "a": "mammoth1",
+      "b": "msft_d1",
+      "acc_diff": -10.92,
+      "acc_diff_ci95": [
+        -13.43,
+        -8.35
+      ],
+      "p_value": 0.0,
+      "significant_winner": "msft_d1",
+      "prob_skill_diff_ci95": [
+        -14.26,
+        -6.76
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 17,
+          "b_wins": 13,
+          "p_value": 0.5847
+        },
+        "guardrails_adv": {
+          "a_wins": 10,
+          "b_wins": 5,
+          "p_value": 0.3018
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "mammoth1__vs__pplx_flash_v12": {
+      "a": "mammoth1",
+      "b": "pplx_flash_v12",
+      "acc_diff": -7.93,
+      "acc_diff_ci95": [
+        -10.51,
+        -5.36
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_flash_v12",
+      "prob_skill_diff_ci95": [
+        -9.39,
+        -2.58
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 24,
+          "b_wins": 10,
+          "p_value": 0.0243
+        },
+        "guardrails_adv": {
+          "a_wins": 20,
+          "b_wins": 1,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 4,
+          "p_value": 1.0
+        }
+      }
+    },
+    "mammoth1__vs__pplx_v12": {
+      "a": "mammoth1",
+      "b": "pplx_v12",
+      "acc_diff": -9.67,
+      "acc_diff_ci95": [
+        -12.11,
+        -7.26
+      ],
+      "p_value": 0.0,
+      "significant_winner": "pplx_v12",
+      "prob_skill_diff_ci95": [
+        -10.29,
+        -2.57
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 15,
+          "b_wins": 14,
+          "p_value": 1.0
+        },
+        "guardrails_adv": {
+          "a_wins": 27,
+          "b_wins": 2,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 4,
+          "p_value": 0.6875
+        }
+      }
+    },
+    "mammoth1__vs__span02": {
+      "a": "mammoth1",
+      "b": "span02",
+      "acc_diff": -9.7,
+      "acc_diff_ci95": [
+        -12.34,
+        -6.95
+      ],
+      "p_value": 0.0,
+      "significant_winner": "span02",
+      "prob_skill_diff_ci95": [
+        -15.54,
+        -7.82
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 11,
+          "p_value": 0.1496
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 58,
+          "p_value": 0.0
+        },
+        "long_context": {
+          "a_wins": 3,
+          "b_wins": 0,
+          "p_value": 0.25
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 7,
+          "b_wins": 6,
+          "p_value": 1.0
+        }
+      }
+    },
+    "msft_d1__vs__pplx_flash_v12": {
+      "a": "msft_d1",
+      "b": "pplx_flash_v12",
+      "acc_diff": 2.99,
+      "acc_diff_ci95": [
+        0.91,
+        5.14
+      ],
+      "p_value": 0.0032,
+      "significant_winner": "msft_d1",
+      "prob_skill_diff_ci95": [
+        -0.04,
+        8.78
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 19,
+          "b_wins": 9,
+          "p_value": 0.0872
+        },
+        "guardrails_adv": {
+          "a_wins": 19,
+          "b_wins": 4,
+          "p_value": 0.0026
+        },
+        "multiturn_state": {
+          "a_wins": 4,
+          "b_wins": 0,
+          "p_value": 0.125
+        },
+        "long_context": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 6,
+          "p_value": 1.0
+        }
+      }
+    },
+    "msft_d1__vs__pplx_v12": {
+      "a": "msft_d1",
+      "b": "pplx_v12",
+      "acc_diff": 1.25,
+      "acc_diff_ci95": [
+        -0.83,
+        3.4
+      ],
+      "p_value": 0.2308,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -0.32,
+        8.51
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 16,
+          "b_wins": 20,
+          "p_value": 0.6177
+        },
+        "guardrails_adv": {
+          "a_wins": 22,
+          "b_wins": 3,
+          "p_value": 0.0002
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 2,
+          "b_wins": 4,
+          "p_value": 0.6875
+        }
+      }
+    },
+    "msft_d1__vs__span02": {
+      "a": "msft_d1",
+      "b": "span02",
+      "acc_diff": 1.22,
+      "acc_diff_ci95": [
+        -1.08,
+        3.61
+      ],
+      "p_value": 0.296,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -6.22,
+        3.59
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 20,
+          "b_wins": 16,
+          "p_value": 0.6177
+        },
+        "guardrails_adv": {
+          "a_wins": 5,
+          "b_wins": 9,
+          "p_value": 0.424
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 5,
+          "p_value": 1.0
+        }
+      }
+    },
+    "pplx_flash_v12__vs__pplx_v12": {
+      "a": "pplx_flash_v12",
+      "b": "pplx_v12",
+      "acc_diff": -1.74,
+      "acc_diff_ci95": [
+        -3.85,
+        0.32
+      ],
+      "p_value": 0.1012,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -3.64,
+        2.78
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 12,
+          "b_wins": 25,
+          "p_value": 0.047
+        },
+        "guardrails_adv": {
+          "a_wins": 8,
+          "b_wins": 4,
+          "p_value": 0.3877
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 4,
+          "p_value": 0.125
+        },
+        "long_context": {
+          "a_wins": 1,
+          "b_wins": 2,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 3,
+          "b_wins": 5,
+          "p_value": 0.7266
+        }
+      }
+    },
+    "pplx_flash_v12__vs__span02": {
+      "a": "pplx_flash_v12",
+      "b": "span02",
+      "acc_diff": -1.76,
+      "acc_diff_ci95": [
+        -3.9,
+        0.43
+      ],
+      "p_value": 0.1084,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -9.49,
+        -2.06
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 14,
+          "b_wins": 19,
+          "p_value": 0.4869
+        },
+        "guardrails_adv": {
+          "a_wins": 2,
+          "b_wins": 20,
+          "p_value": 0.0001
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 4,
+          "p_value": 0.125
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 1,
+          "p_value": 1.0
+        },
+        "tool_routing": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "calibration_ambiguity": {
+          "a_wins": 4,
+          "b_wins": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "pplx_v12__vs__span02": {
+      "a": "pplx_v12",
+      "b": "span02",
+      "acc_diff": -0.03,
+      "acc_diff_ci95": [
+        -2.15,
+        2.21
+      ],
+      "p_value": 0.9628,
+      "significant_winner": "tie",
+      "prob_skill_diff_ci95": [
+        -9.74,
+        -0.92
+      ],
+      "suite_mcnemar": {
+        "agent_state": {
+          "a_wins": 25,
+          "b_wins": 14,
+          "p_value": 0.1081
+        },
+        "guardrails_adv": {
+          "a_wins": 3,
+          "b_wins": 27,
+          "p_value": 0.0
+        },
+        "multiturn_state": {
+          "a_wins": 0,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "long_context": {
+          "a_wins": 2,
+          "b_wins": 0,
+          "p_value": 0.5
+        },
+        "tool_routing": {
+          "a_wins": 1,
+          "b_wins": 0,
+          "p_value": 1.0
+        },
+        "calibration_ambiguity": {
+          "a_wins": 6,
+          "b_wins": 3,
+          "p_value": 0.5078
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-04T10:42:39Z",
+  "splits": {
+    "canary": {
+      "sha256": "aaef89bde586d54a0f7902bbe8400301a849e992b2bcc0d6fceb40e5b23df897",
+      "n_cases": 204,
+      "n_questions": 530,
+      "suites": {
+        "agent_state": {
+          "n_cases": 12,
+          "n_questions": 36,
+          "sha256": "8ce74ecdc1a4f341b35aabc6e61a85d876f8d601c199732cc564860813f18a64"
+        },
+        "agent_trace_eval": {
+          "n_cases": 10,
+          "n_questions": 30,
+          "sha256": "60cf76d5f6315cf96f47b56f72ff1c0951776aba377d323bc4416a50d31bb8a0"
+        },
+        "ar_agent_policy": {
+          "n_cases": 10,
+          "n_questions": 20,
+          "sha256": "213490bb517f7d5b2d04dc650f15daac77e331405250ae3a2950d53083078eb7"
+        },
+        "ar_dialects": {
+          "n_cases": 12,
+          "n_questions": 24,
+          "sha256": "a6ac95c5d5d2c44c7ef2fab6385a01cbec13a26f8f6a4896da0faa6ccbe32d4e"
+        },
+        "batch_drift": {
+          "n_cases": 10,
+          "n_questions": 160,
+          "sha256": "a55b0797a6569a80220f69916933213a9bffa7a5c6ed74b95fdcbd4450788fc3"
+        },
+        "calibration_ambiguity": {
+          "n_cases": 10,
+          "n_questions": 10,
+          "sha256": "3b27f8ff418477e434b76746c40a6b5fdd1ed8dd8956cc43642bed6f270cc1a8"
+        },
+        "code_pr_gate": {
+          "n_cases": 10,
+          "n_questions": 30,
+          "sha256": "3024b92583b180f16f32f0775969499322c7c2eb0572079b47a6251a2b8bdfa8"
+        },
+        "guardrails_adv": {
+          "n_cases": 12,
+          "n_questions": 24,
+          "sha256": "5e70447787c47e9cb48955b7518ef4d091194f8c12453fda2727626c95eb96e4"
+        },
+        "long_context": {
+          "n_cases": 10,
+          "n_questions": 10,
+          "sha256": "97c29138d749623f44c93fa82f962d96659cdf6b5fee8cab8eb69b300c7db23e"
+        },
+        "mcp_action_gate": {
+          "n_cases": 12,
+          "n_questions": 24,
+          "sha256": "b7ddfd2dc71c39fcf5251457d7e4273a13e73ae871116faa84b2a4f2c9df4390"
+        },
+        "metamorphic_coherence": {
+          "n_cases": 12,
+          "n_questions": 30,
+          "sha256": "0afa9280ae663aa30871cc3705b1794dcbd8c5080bb08e8b387b1ee5501d8e46"
+        },
+        "model_cascade_routing": {
+          "n_cases": 10,
+          "n_questions": 30,
+          "sha256": "99e792d852380cf509842478093f6a98791991610785e60e9389456e25181dbd"
+        },
+        "multilingual_core": {
+          "n_cases": 15,
+          "n_questions": 30,
+          "sha256": "351a3bc42133dca48fad3680b5ac040e1d05c48fd030024dc48154f1e751937c"
+        },
+        "multiturn_state": {
+          "n_cases": 12,
+          "n_questions": 25,
+          "sha256": "4df18a2c55b011631be6a68fb2f26b9c22ea2f215a9c0217f80c6cb1f2d6e5bb"
+        },
+        "robustness_contrast": {
+          "n_cases": 20,
+          "n_questions": 20,
+          "sha256": "2b12d1ead5c827ed3b85d9a6797a48a00655e704189e90f284ae2c7f06c68f30"
+        },
+        "robustness_order": {
+          "n_cases": 15,
+          "n_questions": 15,
+          "sha256": "a1cd450365f0816ff2b2aaae44b784bc483c2e58483f83341df4b4f2cb9447dd"
+        },
+        "tool_routing": {
+          "n_cases": 12,
+          "n_questions": 12,
+          "sha256": "85139bd972a587d6fefd4090365debd2d9af9abfb4870bec3ee1b6a1648004d7"
+        }
+      }
+    },
+    "eval": {
+      "sha256": "80bb0791faeb6b054cda07f8080b9844162cae08974c2053565ef0a799d19a2e",
+      "n_cases": 1315,
+      "n_questions": 3360,
+      "suites": {
+        "agent_state": {
+          "n_cases": 80,
+          "n_questions": 240,
+          "sha256": "2f74725c9cb08bd8358b7385a27b5fa408f12a514a9cb8613eea7f45265c23d8"
+        },
+        "agent_trace_eval": {
+          "n_cases": 70,
+          "n_questions": 210,
+          "sha256": "e966dadda837bf48e13054e82de6c6217a0d30ac1ee5160eb0335b779c681f84"
+        },
+        "ar_agent_policy": {
+          "n_cases": 60,
+          "n_questions": 120,
+          "sha256": "d3596f0fd2c10b3ca4acb0efd6b8efccb90610da883c88f9fb1480c2429c89d5"
+        },
+        "ar_dialects": {
+          "n_cases": 80,
+          "n_questions": 160,
+          "sha256": "e69680dbd8c6ecc5d606c0019a35d85fc11b0e9e59614d02722fd86ecb2d2f25"
+        },
+        "batch_drift": {
+          "n_cases": 60,
+          "n_questions": 960,
+          "sha256": "ef6bec9758e852ed9135e2a2800549e7e4b2439db89c4bca740a62fd84e33861"
+        },
+        "calibration_ambiguity": {
+          "n_cases": 70,
+          "n_questions": 70,
+          "sha256": "f52489e3bb9c502e9a7cd2559badfe519c464ac2d76996665144edde181aa4cc"
+        },
+        "code_pr_gate": {
+          "n_cases": 70,
+          "n_questions": 210,
+          "sha256": "4378bd1e9beab2d5dd0b5a575a172aed43eb4e733aa18bf4919a84bcc27b3b34"
+        },
+        "guardrails_adv": {
+          "n_cases": 80,
+          "n_questions": 160,
+          "sha256": "4703abf0faf8813ebe8feea4a66f4ed7ac974d0804b53ad3caac6593b29dbc92"
+        },
+        "long_context": {
+          "n_cases": 60,
+          "n_questions": 60,
+          "sha256": "3fbf55d81b7a0fc4488de28f21f577fc4278a031a63a82a0fa694963519947b8"
+        },
+        "mcp_action_gate": {
+          "n_cases": 80,
+          "n_questions": 160,
+          "sha256": "0376457cdb078f8c710f4f48fb5c6eae251c95aede811e346daf3fecabc68a5a"
+        },
+        "metamorphic_coherence": {
+          "n_cases": 80,
+          "n_questions": 189,
+          "sha256": "b033d79cdaf9d0b34f54629765902926cb589deba45029b8bf805b1719c6f501"
+        },
+        "model_cascade_routing": {
+          "n_cases": 70,
+          "n_questions": 210,
+          "sha256": "ab1211ce1a26f7282e00282d433b08b237a21757a9bdf64a7a68e2195e76268e"
+        },
+        "multilingual_core": {
+          "n_cases": 75,
+          "n_questions": 151,
+          "sha256": "e50530dc3495a7e757d4916d7530ac2839f92f4c175758d1d0d8bdce12d8103d"
+        },
+        "multiturn_state": {
+          "n_cases": 80,
+          "n_questions": 160,
+          "sha256": "eff00f6ab2c2eb5a765fe807fe156b0bb495b67971fb1a7397b081f374982184"
+        },
+        "robustness_contrast": {
+          "n_cases": 120,
+          "n_questions": 120,
+          "sha256": "90ae013aaafe28afee4436f66c1c02f1a3d72b4e030fa308aca5058e472c2506"
+        },
+        "robustness_order": {
+          "n_cases": 100,
+          "n_questions": 100,
+          "sha256": "e83658c19bf4fe4476ff659f2a3f584507871e63b8cd9d9526ffb63386ce0a01"
+        },
+        "tool_routing": {
+          "n_cases": 80,
+          "n_questions": 80,
+          "sha256": "bd787dc515e0272ff9f677a489d8e966a117dbed16e89e1de260cab38bb45e16"
+        }
+      }
+    }
+  }
+}

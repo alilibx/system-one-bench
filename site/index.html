@@ -3,574 +3,713 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>System One Bench</title>
+<title>System One Bench: decision model benchmark</title>
 <link rel="canonical" href="https://systemonebench.dev/">
-<meta name="description" content="Independent accuracy, calibration, latency and cost results for System One decision models on 16 labelled datasets in English, French and Arabic, plus a vision track on 6 image datasets.">
+<meta name="description" content="Accuracy, calibration, latency and cost for System One decision models, measured on frozen data with identical requests.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#090c10">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="System One Bench">
 <meta property="og:title" content="System One Bench: every decision model, measured the same way">
-<meta property="og:description" content="Independent accuracy, calibration, latency and cost results for decision models on 16 text datasets in English, French and Arabic, and 6 image datasets.">
+<meta property="og:description" content="Accuracy, calibration, latency and cost on frozen data, with identical requests.">
 <meta property="og:url" content="https://systemonebench.dev/">
 <meta property="og:image" content="https://systemonebench.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="System One Bench: every decision model, measured the same way. 16 text datasets, 6 image datasets, English, French and Arabic.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="System One Bench: every decision model, measured the same way">
-<meta name="twitter:description" content="Independent accuracy, calibration, latency and cost results for decision models, text and vision.">
+<meta name="twitter:title" content="System One Bench: decision model benchmark">
+<meta name="twitter:description" content="Accuracy, calibration, latency and cost for System One decision models.">
 <meta name="twitter:image" content="https://systemonebench.dev/og.png">
 <!-- Page views only, with PostHog's cookieless mode: no cookies, no browser storage, IP addresses dropped. -->
 <script async src="https://us-assets.i.posthog.com/static/array.js" onload="posthog.init('phc_yCVgdaCDPPpPV77usF3Ar7FmwDY23xfCJaDN7hHSQprt', {api_host: 'https://us.i.posthog.com', cookieless_mode: 'always', person_profiles: 'identified_only', autocapture: false, disable_session_recording: true, capture_pageleave: true})"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
 <script>
-  // Apply a saved theme before the first paint, so the page never flashes the wrong one.
-  try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
 </script>
 <style>
 :root {
   color-scheme: light;
-  --page: #f5f6f8; --surface: #ffffff; --side: #eceef2; --chrome: #e6e9ee; --ink: #161b24; --ink-2: #4b5462; --muted: #737d8c;
-  --rule: #dcdfe5; --grid: #e8ebef; --axis: #c2c8d1; --hover: #e9ecf1; --good: rgba(27, 175, 122, 0.08);
-  --accent: #2a78d6; --accent-soft: rgba(42, 120, 214, 0.1); --mark: rgba(237, 161, 0, 0.28); --warn: #b45309;
-  --comment: #3f8f5e; --kw: #8a3fd1; --num: #b35c00; --status: #2a78d6; --status-ink: #ffffff;
-  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #4a3aa7; --s8: #e34948; --s9: #8a93a3; --s10: #0b6e75;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --display: var(--mono);
-  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --side-w: 248px; --top-h: 48px; --status-h: 26px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page: #0b0e13; --surface: #10141b; --side: #0d1117; --chrome: #090c10; --ink: #e5eaf1; --ink-2: #a9b3c1; --muted: #6f7a89;
-    --rule: #1f2631; --grid: #19202a; --axis: #333d4c; --hover: #161c25; --good: rgba(25, 158, 112, 0.12);
-    --accent: #5ea6ff; --accent-soft: rgba(94, 166, 255, 0.13); --mark: rgba(201, 133, 0, 0.35); --warn: #fbbf24;
-    --comment: #6a9e7a; --kw: #c49bff; --num: #f0a35e; --status: #1b5fae; --status-ink: #eaf2ff;
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767; --s9: #6f7889; --s10: #2fb3b5;
-  }
+  --bg: #ffffff;
+  --wash: #f6f6f4;
+  --ink: #161616;
+  --ink-2: #55575c;
+  --muted: #84868b;
+  --rule: #e5e5e2;
+  --rule-2: #c8c8c4;
+  --bar: #2a2a2a;
+  --hl: #ffe45e;
+  --hl-ink: #161616;
+  --fail: #b3261a;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+  --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647; --s9: #9a9da3; --s10: #4a5568;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0b0e13; --surface: #10141b; --side: #0d1117; --chrome: #090c10; --ink: #e5eaf1; --ink-2: #a9b3c1; --muted: #6f7a89;
-  --rule: #1f2631; --grid: #19202a; --axis: #333d4c; --hover: #161c25; --good: rgba(25, 158, 112, 0.12);
-  --accent: #5ea6ff; --accent-soft: rgba(94, 166, 255, 0.13); --mark: rgba(201, 133, 0, 0.35); --warn: #fbbf24;
-  --comment: #6a9e7a; --kw: #c49bff; --num: #f0a35e; --status: #1b5fae; --status-ink: #eaf2ff;
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767; --s9: #6f7889; --s10: #2fb3b5;
+  --bg: #131313;
+  --wash: #1b1b1b;
+  --ink: #ecebe8;
+  --ink-2: #aaa9a5;
+  --muted: #7f7e7a;
+  --rule: #2a2a2a;
+  --rule-2: #424242;
+  --bar: #d9d7d2;
+  --hl: #f0d43a;
+  --hl-ink: #131313;
+  --fail: #ff7b6b;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  --s6: #0aac23; --s7: #9887ef; --s8: #eb6263; --s9: #77797e; --s10: #b4bcc8;
 }
+
 * { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--top-h) + 16px); }
-body { margin: 0; background: var(--page); color: var(--ink); font: 15.5px/1.6 var(--body); -webkit-font-smoothing: antialiased; padding-bottom: var(--status-h); }
-a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
-code { font: 0.88em var(--mono); }
+html { scroll-padding-top: 68px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.55 var(--sans); font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration-color: var(--rule-2); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
 button { font: inherit; color: inherit; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+code, pre { font-family: var(--mono); }
+code { font-size: 0.88em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+mark { background: var(--hl); color: var(--hl-ink); padding: 0 1px; }
+h1, h2, h3, h4, p { margin: 0; }
 
-/* ---------- IDE shell: title bar, explorer, editor, status bar ---------- */
-.top { position: sticky; top: 0; z-index: 20; background: var(--chrome); border-bottom: 1px solid var(--rule); }
-.top .bar { display: flex; align-items: center; gap: 14px; height: var(--top-h); padding: 0 14px; }
-.lights { display: flex; gap: 7px; flex: none; }
-.lights i { width: 11px; height: 11px; border-radius: 50%; background: var(--axis); }
-.lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
-.mark { display: flex; align-items: center; gap: 9px; font: 600 14px/1 var(--mono); text-decoration: none; white-space: nowrap; }
-.mark .crumb { color: var(--muted); font-weight: 400; }
-.search { position: relative; display: flex; align-items: center; margin: 0 auto; }
-.search svg { position: absolute; left: 10px; color: var(--muted); pointer-events: none; }
-.search input { width: min(440px, 42vw); font: 13px var(--mono); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 34px 6px 32px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Navigation ---------- */
+.nav { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.nav-in { max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 52px; display: flex; align-items: center; gap: 28px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.nav-links { display: flex; gap: 20px; font-size: 14px; }
+.nav-links a { color: var(--ink-2); text-decoration: none; padding: 15px 0; }
+.nav-links a:hover { color: var(--ink); }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.search { position: relative; display: flex; align-items: center; }
+.search input {
+  width: 210px; height: 32px; font: 14px var(--sans); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--rule-2); border-radius: 2px; padding: 0 30px 0 10px;
+}
+.search input:focus { outline: none; border-color: var(--ink); }
 .search input::placeholder { color: var(--muted); }
-.search input:focus { outline: 1px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
-.search kbd { position: absolute; right: 8px; font: 11px var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; pointer-events: none; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search kbd { position: absolute; right: 8px; font: 12px var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 2px; padding: 0 5px; pointer-events: none; }
 .search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
-.icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid transparent; border-radius: 6px; background: none; cursor: pointer; color: var(--ink-2); flex: none; text-decoration: none; }
-.icon-btn:hover { color: var(--ink); background: var(--hover); border-color: var(--rule); }
+.nav-right > a { font-size: 14px; color: var(--ink-2); text-decoration: none; }
+.nav-right > a:hover { color: var(--ink); }
+.theme { display: inline-grid; place-items: center; width: 32px; height: 32px; background: none; border: 1px solid var(--rule-2); border-radius: 2px; cursor: pointer; color: var(--ink-2); }
+.theme:hover { color: var(--ink); border-color: var(--ink); }
 
-/* Open-editor tabs: one per section, shown when the explorer is hidden. */
-.top nav { display: none; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--rule); background: var(--side); }
-.top nav::-webkit-scrollbar { display: none; }
-.top nav a { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 12.5px var(--mono); color: var(--muted); text-decoration: none; padding: 8px 14px; border-right: 1px solid var(--rule); border-top: 2px solid transparent; }
-.top nav a:hover { color: var(--ink); background: var(--hover); }
-.top nav a[aria-current="true"] { color: var(--ink); background: var(--page); border-top-color: var(--accent); }
+/* ---------- Opening ---------- */
+.open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: end; padding: 56px 0 40px; }
+h1 { font: 400 clamp(32px, 4.3vw, 52px)/1.06 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
+.lede { color: var(--ink-2); font-size: 17px; line-height: 1.5; margin-top: 18px; max-width: 34em; }
+.facts { margin: 28px 0 0; display: grid; grid-template-columns: max-content 1fr; font-size: 14px; border-top: 1px solid var(--rule); max-width: 30em; }
+.facts dt, .facts dd { margin: 0; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { color: var(--muted); padding-right: 28px; }
+.facts dd code { font-size: 13px; }
 
-.side { position: fixed; z-index: 15; top: var(--top-h); bottom: var(--status-h); left: 0; width: var(--side-w); background: var(--side); border-right: 1px solid var(--rule); overflow-y: auto; padding: 10px 0 18px; font: 13px/1.5 var(--mono); }
-.side-h { font: 600 11px var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 6px 0 4px; padding: 0 16px; display: flex; justify-content: space-between; }
-.tree { list-style: none; margin: 0 0 14px; padding: 0; }
-.tree li { padding: 0; }
-.tree .dir { display: flex; align-items: center; gap: 6px; padding: 3px 16px; color: var(--ink-2); }
-.tree .dir::before { content: "▾"; color: var(--muted); font-size: 10px; width: 10px; }
-.tree a { display: flex; align-items: center; gap: 8px; padding: 3px 16px 3px 32px; color: var(--ink-2); text-decoration: none; border-left: 2px solid transparent; }
-.tree a.lvl0 { padding-left: 16px; }
-.tree a:hover { background: var(--hover); color: var(--ink); }
-.tree a[aria-current="true"] { background: var(--accent-soft); color: var(--ink); border-left-color: var(--accent); }
-.tree a .ft { font: 600 9.5px/1 var(--mono); width: 18px; text-align: center; flex: none; }
-.ft.tsv { color: var(--s3); } .ft.chart { color: var(--s4); } .ft.md { color: var(--accent); } .ft.json { color: var(--num); } .ft.folder { color: var(--muted); } .ft.web { color: var(--kw); }
-.side-makers { list-style: none; margin: 0; padding: 0; }
-.side-makers button { display: flex; align-items: center; gap: 9px; width: 100%; background: none; border: 0; border-left: 2px solid transparent; padding: 3px 16px; cursor: pointer; text-align: left; color: var(--ink-2); font: 12.5px var(--mono); }
-.side-makers button:hover { background: var(--hover); color: var(--ink); }
-.side-makers button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); border-left-color: var(--accent); }
-.side-makers button > span:not(.logo) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.side-makers button em { font-style: normal; color: var(--muted); font-size: 11.5px; }
+.reel { margin: 0; }
+.reel video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fff; border: 1px solid var(--rule-2); }
+:root[data-theme="dark"] .reel video { filter: invert(0.926) hue-rotate(180deg); border-color: #bdbdbd; }
+.reel-bar { height: 2px; background: var(--rule); margin-top: -1px; position: relative; }
+.reel-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); }
+.reel-ctl { display: flex; align-items: baseline; gap: 18px; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.reel-ctl button { background: none; border: 0; padding: 2px 0; cursor: pointer; color: var(--ink-2); border-bottom: 1px solid transparent; }
+.reel-ctl button:hover { color: var(--ink); }
+.reel-ctl button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.reel-ctl button span { color: var(--muted); margin-right: 5px; }
+#v-toggle { margin-right: auto; min-width: 3.2em; text-align: left; color: var(--ink); }
 
-.status { position: fixed; z-index: 21; left: 0; right: 0; bottom: 0; height: var(--status-h); display: flex; align-items: center; gap: 2px; background: var(--status); color: var(--status-ink); font: 11.5px/1 var(--mono); padding: 0 6px; overflow: hidden; white-space: nowrap; }
-.status > * { padding: 0 9px; display: inline-flex; align-items: center; gap: 6px; height: 100%; }
-.status a { text-decoration: none; } .status a:hover { background: rgba(255, 255, 255, 0.12); }
-.status .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3ee08f; box-shadow: 0 0 0 3px rgba(62, 224, 143, 0.25); }
-.status .right { margin-left: auto; }
+/* ---------- Leaders ---------- */
+.leaders { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.leaders a { display: block; text-decoration: none; padding: 16px 20px 18px; border-left: 1px solid var(--rule); min-width: 0; }
+.leaders a:first-child { border-left: 0; padding-left: 0; }
+.leaders a:hover .who span { text-decoration: underline; text-underline-offset: 3px; }
+.leaders .k { font-size: 13px; color: var(--muted); }
+.leaders .v { font: 500 34px/1.15 var(--sans); letter-spacing: -0.02em; margin-top: 6px; }
+.leaders .v small { font: 400 13px var(--sans); color: var(--muted); letter-spacing: 0; margin-left: 6px; white-space: nowrap; }
+.leaders .who { display: flex; align-items: center; gap: 8px; font-weight: 500; margin-top: 8px; min-width: 0; }
+.leaders .who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leaders .ctx { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
 
-main.wrap { padding-bottom: 8px; }
-@media (min-width: 1100px) {
-  main.wrap, .filter-pill-host { margin-left: calc(var(--side-w) + max(0px, (100vw - var(--side-w) - 1240px) / 2)); margin-right: auto; padding: 0 32px; }
-}
+/* ---------- Maker logos ---------- */
+.logo { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
+.logo img { width: 14px; height: 14px; object-fit: contain; display: block; }
+.logo.mono { background: var(--wash); color: var(--ink-2); font: 500 9px/1 var(--cond); letter-spacing: 0.02em; }
+.logo.sm { width: 16px; height: 16px; border-radius: 2px; }
+.logo.sm img { width: 11px; height: 11px; }
+.logo.sm.mono { font-size: 7.5px; }
 
-.filter-pill { position: fixed; z-index: 19; left: 50%; transform: translateX(-50%); bottom: calc(var(--status-h) + 14px); display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--page); border-radius: 6px; padding: 6px 8px 6px 14px; font: 12.5px var(--mono); box-shadow: 0 6px 24px rgba(10, 16, 30, 0.25); }
-.filter-pill[hidden] { display: none; }
-.filter-pill button { background: color-mix(in srgb, var(--page) 18%, transparent); border: 0; color: inherit; border-radius: 4px; padding: 3px 10px; cursor: pointer; font: inherit; }
-
-/* ---------- Hero: a terminal prompt and its answer ---------- */
-.hero { padding: 34px 0 4px; }
-.prompt { font: 13px var(--mono); color: var(--muted); margin: 0 0 12px; }
-.prompt b { color: var(--s3); font-weight: 500; } .prompt span { color: var(--ink-2); }
-.eyebrow { font: 500 12.5px var(--mono); color: var(--comment); margin: 0 0 8px; }
-.eyebrow::before { content: "// "; }
-.hero h1 { font: 600 clamp(22px, 2.5vw, 31px)/1.3 var(--mono); letter-spacing: -0.03em; margin: 0 0 14px; max-width: 44ch; text-wrap: balance; }
-.hero h1::after { content: ""; display: inline-block; width: 0.5em; height: 0.95em; margin-left: 0.18em; vertical-align: -0.12em; background: var(--accent); animation: blink 1.1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .hero h1::after { animation: none; } }
-.lede { max-width: 72ch; color: var(--ink-2); margin: 0 0 6px; font-size: 16px; }
-.stamp { color: var(--muted); font: 12.5px var(--mono); margin: 0 0 22px; }
-
-/* Leader tiles: one claim each, with the margin and the context that keeps it honest. */
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-.tile { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 13px 15px 14px; min-width: 0; transition: border-color 0.15s, transform 0.15s; position: relative; overflow: hidden; }
-.tile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--accent); opacity: 0.8; }
-.tile:hover { border-color: var(--axis); }
-.tile .k { font: 500 11.5px var(--mono); color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; }
-.tile .who { display: flex; align-items: center; gap: 9px; font-weight: 600; margin: 10px 0 4px; min-width: 0; }
-.tile .who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tile .v { font: 600 30px/1.1 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
-.tile .v small { font: 500 12px var(--mono); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
-.tile .ctx { color: var(--ink-2); font-size: 13px; margin-top: 6px; line-height: 1.45; }
-.living { max-width: 76ch; margin: 0 0 28px; padding: 10px 14px; border: 1px solid var(--rule); border-left: 3px solid var(--comment); background: var(--surface); border-radius: 0 6px 6px 0; color: var(--ink-2); font-size: 14px; }
-
-/* Maker logos: a white tile so dark marks stay visible in both themes, with the chart color as a corner dot. */
-.logo { position: relative; flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
-.logo img { width: 16px; height: 16px; object-fit: contain; display: block; }
-.logo.mono { background: var(--c, var(--muted)); color: #fff; font: 700 9.5px/1 var(--mono); letter-spacing: -0.02em; box-shadow: none; }
-.logo::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)); box-shadow: 0 0 0 2px var(--surface); }
-.logo.mono::after { display: none; }
-.logo.lg { width: 30px; height: 30px; border-radius: 7px; } .logo.lg img { width: 22px; height: 22px; } .logo.lg.mono { font-size: 12px; }
-.logo.sm { width: 18px; height: 18px; border-radius: 4px; } .logo.sm img { width: 13px; height: 13px; } .logo.sm::after { width: 6px; height: 6px; right: -2px; bottom: -2px; } .logo.sm.mono { font-size: 8px; }
-
-/* Cards are editor panes: a mono title, what is measured and which way is better, then the chart. */
-.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px 14px; min-width: 0; }
-.card h3 { font: 600 14.5px/1.3 var(--mono); letter-spacing: -0.01em; margin: 0; display: flex; align-items: center; gap: 8px; }
-.card h3::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex: none; opacity: 0.85; }
-.card .sub { color: var(--muted); font-size: 13px; margin: 5px 0 12px; }
-.card.stack { margin-top: 16px; }
-.latency-note { color: var(--muted); font-size: 12px; margin: 12px 0 0; padding-left: 10px; border-left: 2px solid var(--rule); }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-
-.section { padding: 52px 0 0; }
-.section > h2 { font: 600 24px/1.2 var(--mono); letter-spacing: -0.02em; margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px; }
-.section > h2::before { content: "#"; color: var(--accent); font-weight: 500; }
-.section > p.note { color: var(--ink-2); margin: 0 0 18px; max-width: 78ch; font-size: 15px; }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-
-.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.tabs { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; padding: 2px; background: var(--page); flex-wrap: wrap; }
-.tabs button { font: 500 12.5px var(--mono); color: var(--muted); background: none; border: 0; border-radius: 4px; padding: 4px 11px; cursor: pointer; }
-.tabs button:hover { color: var(--ink); }
-.tabs button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--rule), inset 0 -2px 0 var(--accent); }
-
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 12.5px var(--mono); color: var(--ink-2); list-style: none; margin: 0; padding: 0; }
-.legend li { display: inline-flex; align-items: center; gap: 7px; }
-.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-
-svg.chart { display: block; width: 100%; overflow: visible; font-family: var(--body); }
-svg.chart text { font-variant-numeric: tabular-nums; }
-svg.chart .bar:hover path, svg.chart .pt:hover circle { opacity: 0.85; }
-
-.multiples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.multiples .card { padding: 14px 14px 10px; }
-.multiples .card h3 { font-size: 13px; }
-.card h3 a { color: inherit; text-decoration: none; }
-.card h3 a:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--accent); }
-.multiples .card .sub { font-size: 12px; margin-bottom: 6px; }
-.group-title { font: 500 12.5px var(--mono); color: var(--comment); margin: 26px 0 10px; }
-.group-title::before { content: "// "; }
-
-.tip { position: absolute; z-index: 30; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis);
-  border-radius: 6px; padding: 8px 11px; font-size: 12.5px; box-shadow: 0 8px 28px rgba(5, 8, 14, 0.28); max-width: 280px; font-variant-numeric: tabular-nums; }
-.tip[hidden] { display: none; }
-.tip b { display: block; font: 600 12.5px var(--mono); }
-.tip span { color: var(--ink-2); display: block; }
-
-/* Filters above the leaderboard: maker chips, and how many models the search leaves. */
-.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 12px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips button { display: inline-flex; align-items: center; gap: 7px; font: 12.5px var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 10px 3px 4px; cursor: pointer; color: var(--ink-2); }
-.chips button:hover { border-color: var(--axis); color: var(--ink); }
-.chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
-.filter-status { color: var(--muted); font: 12.5px var(--mono); margin: 0; }
-.filter-status button { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: inherit; }
-
-/* Leaderboard: a data grid. */
-.board-card { padding: 0; overflow: hidden; }
-.board-card .table-wrap { padding: 0 16px 4px; }
-.pane-tabs { display: flex; align-items: stretch; background: var(--side); border-bottom: 1px solid var(--rule); font: 12.5px var(--mono); }
-.pane-tabs > span { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-right: 1px solid var(--rule); color: var(--muted); }
-.pane-tabs > span.on { background: var(--surface); color: var(--ink); box-shadow: inset 0 2px 0 var(--accent); margin-bottom: -1px; }
-.pane-tabs .meta { margin-left: auto; border: 0; border-left: 1px solid var(--rule); }
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th { font: 500 11.5px var(--mono); color: var(--muted); text-align: right; padding: 0 12px 9px; white-space: nowrap; vertical-align: bottom; text-transform: uppercase; letter-spacing: 0.03em; }
-th:first-child, td:first-child { text-align: left; padding-left: 0; }
-td { padding: 11px 12px; border-top: 1px solid var(--rule); text-align: right; white-space: nowrap; vertical-align: middle; font-size: 14px; }
-td:last-child, th:last-child { padding-right: 0; }
-#board td:not(:nth-child(2)) { font-family: var(--mono); font-size: 13px; }
-#board th { padding-top: 14px; }
-#board th button { font: inherit; color: inherit; background: none; border: 0; padding: 2px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-transform: inherit; letter-spacing: inherit; }
-#board th button:hover { color: var(--ink); }
-#board th[aria-sort] button { color: var(--ink); }
-#board th button::after { content: "↕"; opacity: 0.35; font-size: 11px; }
-#board th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; color: var(--accent); }
-#board th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; color: var(--accent); }
-#board th small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; }
-#board .rank { width: 34px; color: var(--muted); font-size: 12px; padding-right: 0; }
-#board tbody tr.row { cursor: pointer; }
-#board tbody tr.row:hover td { background: var(--hover); }
-#board tbody tr.row:nth-child(-n+4 of .row) .rank { color: var(--num); font-weight: 600; }
-.model { display: flex; align-items: center; gap: 11px; }
-.model b { font-weight: 600; display: block; }
-.model small { color: var(--muted); font-size: 12.5px; display: block; }
-.model small .fail { display: block; color: var(--s8); font-family: var(--mono); font-size: 11.5px; }
-#board th:nth-child(2), #board td:nth-child(2) { text-align: left; }
-.model .more { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 11px; }
-.model .more::after { content: "›"; color: var(--muted); font-size: 18px; line-height: 1; transition: transform 0.15s; margin-left: 2px; }
-.model .more[aria-expanded="true"]::after { transform: rotate(90deg); }
-.idx { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
-.idx span { display: inline-block; width: 56px; height: 5px; border-radius: 1px; background: var(--grid); position: relative; overflow: hidden; }
-.idx span::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c, var(--accent)); border-radius: 1px; }
-.top1 { font-weight: 700; color: var(--num); }
-.tag.flag { color: var(--warn); border-color: currentColor; }
-.tag { display: inline-block; font: 500 10.5px var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
-mark { background: var(--mark); color: inherit; border-radius: 2px; }
-.dim td { color: var(--muted); }
-tr.group td { border-top: 0; padding: 22px 0 6px; font: 500 12.5px var(--mono); color: var(--comment); text-align: left; white-space: normal; }
-tr.group td::before { content: "// "; }
-tr.empty td { text-align: left; color: var(--muted); white-space: normal; }
-tr.detail td { padding: 4px 0 20px; text-align: left; white-space: normal; border-top: 0; }
-.detail-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px 28px; background: var(--page); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; font-family: var(--body); }
-.detail-grid h4 { font: 600 11px var(--mono); color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.08em; }
-.detail-grid dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
-.detail-grid dt { color: var(--muted); }
-.detail-grid dd { margin: 0; overflow-wrap: anywhere; }
-.detail-grid ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 18px; font-size: 13px; }
-.detail-grid li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--rule); padding: 2px 0; }
-.detail-grid li b { font-family: var(--mono); font-weight: 500; }
-.detail-grid li em { font-style: normal; color: var(--muted); font-size: 11.5px; margin-left: 6px; font-family: var(--mono); }
-.detail-grid li.best b { color: var(--s3); }
-.detail-grid p { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
-.vision-only ul { grid-template-columns: 1fr; }
+/* ---------- Sections ---------- */
+section { padding-top: 72px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+h2 { font: 400 28px/1.15 var(--serif); letter-spacing: -0.015em; }
+.note { color: var(--ink-2); margin-top: 6px; max-width: 62ch; }
+.fine { color: var(--muted); font-size: 13px; margin-top: 14px; max-width: 80ch; }
+h3 { font: 600 15px/1.3 var(--sans); }
+h3 a { text-decoration: none; }
+h3 a:hover { text-decoration: underline; }
+.sub { color: var(--muted); font-size: 13px; margin: 2px 0 14px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+.pair > div { min-width: 0; }
+.block { margin-top: 44px; }
 .na { color: var(--muted); }
-details { margin: 16px 0 0; }
-summary { cursor: pointer; color: var(--ink-2); font: 13px var(--mono); }
-details table { margin-top: 12px; font-size: 13.5px; }
-details td, details th { padding: 7px 10px; }
-details td { font-family: var(--mono); font-size: 12.5px; }
-details td.win { font-weight: 600; color: var(--num); }
 
-.road { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
-.road ul { list-style: none; margin: 0; padding: 0; }
-.road li { padding: 12px 0; border-top: 1px solid var(--rule); }
-.road li:first-child { border-top: 0; padding-top: 4px; }
-.road li b { display: block; font-weight: 600; }
-.road li code { display: block; color: var(--kw); font-size: 12px; margin: 2px 0 4px; overflow-wrap: anywhere; }
-.road li span { color: var(--ink-2); font-size: 13.5px; }
-.road .count { color: var(--muted); font: 12px var(--mono); margin: 4px 0 10px; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.cols > *, .road > * { min-width: 0; }  /* let long code lines scroll instead of widening the page */
-.cols h3 { font: 600 15px var(--mono); margin: 0 0 8px; }
-.cols p, .cols li { color: var(--ink-2); font-size: 14.5px; }
-.cols ul { padding-left: 18px; margin: 0; }
-.cols li { margin-bottom: 6px; }
-pre { position: relative; background: var(--chrome); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; padding: 34px 16px 14px; overflow-x: auto; font: 12.5px/1.7 var(--mono); }
-pre::before { content: "bash"; position: absolute; top: 0; left: 0; right: 0; padding: 5px 14px; font: 11px var(--mono); color: var(--muted); border-bottom: 1px solid var(--rule); background: var(--side); }
-footer { border-top: 1px solid var(--rule); margin-top: 56px; padding: 20px 0 28px; color: var(--muted); font: 12.5px var(--mono); display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.error { border: 1px solid var(--rule); border-radius: 6px; padding: 16px; background: var(--surface); }
+.seg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 2px; }
+.seg button { font-size: 13px; color: var(--ink-2); background: none; border: 0; border-left: 1px solid var(--rule-2); padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+.seg button:first-child { border-left: 0; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
-@media (max-width: 1099px) {
-  .side { display: none; }
-  .top nav { display: flex; }
-  html { scroll-padding-top: calc(var(--top-h) + 52px); }
-}
+/* ---------- Filters ---------- */
+.filters { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; background: none; border: 1px solid var(--rule); border-radius: 2px; padding: 3px 9px 3px 4px; cursor: pointer; color: var(--ink-2); }
+.chips button:hover { border-color: var(--rule-2); color: var(--ink); }
+.chips button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: var(--wash); }
+.status { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.status button, .link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; font: inherit; }
+.pill { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: 18px; display: flex; align-items: center; gap: 14px; background: var(--ink); color: var(--bg); border-radius: 2px; padding: 7px 8px 7px 14px; font-size: 13px; }
+.pill[hidden] { display: none; }
+.pill button { background: none; border: 1px solid color-mix(in srgb, var(--bg) 40%, transparent); color: inherit; border-radius: 2px; padding: 2px 9px; cursor: pointer; }
+
+/* ---------- Tables ---------- */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th { font: 500 13px/1.3 var(--sans); color: var(--ink-2); text-align: right; padding: 10px 12px 8px; white-space: nowrap; vertical-align: bottom; border-bottom: 1px solid var(--ink); }
+td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; vertical-align: middle; font-size: 14px; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+th small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+
+.narrow { max-width: 820px; }
+th.grp-h { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 5px; color: var(--ink); }
+th.sub-h { font-weight: 400; color: var(--muted); padding-top: 5px; }
+#board th:nth-child(2), #board td:nth-child(2) { text-align: left; }
+#board th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+#board th button:hover, #board th[aria-sort] button { color: var(--ink); }
+#board th button::after { content: " ↕"; color: var(--rule-2); }
+#board th[aria-sort="descending"] button::after { content: " ↓"; color: var(--ink); }
+#board th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--ink); }
+#board .rank { width: 30px; color: var(--muted); font-size: 13px; padding-right: 0; }
+#board tr.row { cursor: pointer; }
+#board tr.row:hover td { background: var(--wash); }
+.model { display: flex; align-items: center; gap: 10px; }
+.model b { font-weight: 500; display: block; }
+.model small { color: var(--muted); font-size: 13px; display: block; }
+.model .fail, .fail { color: var(--fail); }
+.model { min-width: 250px; }
+.more { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; width: 100%; }
+.more::after { content: "+"; color: var(--muted); font: 400 16px/1 var(--mono); margin-left: auto; padding-left: 12px; }
+.more[aria-expanded="true"]::after { content: "−"; color: var(--ink); }
+.idx { display: inline-flex; align-items: center; gap: 9px; }
+.idx i { display: block; width: 46px; height: 3px; background: var(--rule); position: relative; }
+.idx i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--bar); }
+.top { font-weight: 600; }
+.tag { display: inline-block; font: 400 11.5px/1.5 var(--sans); color: var(--ink-2); border: 1px solid var(--rule-2); border-radius: 2px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+.tag.flag { background: var(--hl); color: var(--hl-ink); border-color: var(--hl); }
+.dim td, .dim .model b { color: var(--muted); }
+tr.group td { border-bottom: 1px solid var(--ink); padding: 26px 0 8px; font-size: 13px; font-weight: 500; color: var(--ink-2); text-align: left; }
+tr.empty td { text-align: left; color: var(--muted); white-space: normal; padding: 18px 0; }
+tr.detail td { padding: 0; text-align: left; white-space: normal; background: var(--wash); border-bottom: 1px solid var(--rule-2); }
+.drawer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 0.9fr); }
+.drawer > div { padding: 18px 20px 20px; border-left: 1px solid var(--rule); min-width: 0; }
+.drawer > div:first-child { border-left: 0; }
+.drawer h4 { font: 500 13px var(--sans); color: var(--muted); margin-bottom: 8px; }
+.drawer dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 13px; }
+.drawer dt { color: var(--muted); }
+.drawer dd { margin: 0; overflow-wrap: anywhere; }
+.drawer ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; font-size: 13px; }
+.drawer .one ul { columns: 1; }
+.drawer li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--rule); padding: 3px 0; break-inside: avoid; }
+.drawer li b { font-weight: 400; }
+.drawer li.best b { font-weight: 600; }
+.drawer sup { color: var(--muted); font-size: 10px; margin-left: 2px; line-height: 0; vertical-align: 0.45em; }
+.drawer li em { font-style: normal; color: var(--muted); margin-left: 8px; display: inline-block; min-width: 3.4em; text-align: right; }
+.drawer p { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+.board-foot { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+/* ---------- Charts ---------- */
+svg.chart { display: block; width: 100%; overflow: visible; font-family: var(--sans); }
+svg.chart text { font-variant-numeric: tabular-nums; }
+svg.chart .nm { font-family: var(--cond); }
+svg.chart .hit { fill: transparent; }
+svg.chart g:hover > .hit, svg.chart g:focus-visible > .hit { fill: var(--wash); }
+svg.chart g:focus { outline: none; }
+.more-rows { margin-top: 8px; font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); list-style: none; margin: 0 0 18px; padding: 0; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; display: inline-block; }
+.legend .base i { width: 0; height: 12px; border-left: 1px dashed var(--ink-2); }
+.tip { position: absolute; z-index: 60; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 2px; padding: 7px 10px; font-size: 13px; line-height: 1.4; max-width: 280px; }
+.tip[hidden] { display: none; }
+.tip b { display: block; font-weight: 600; }
+.tip span { display: block; opacity: 0.78; }
+
+/* Dataset strips: one row per dataset, one tick per model, shared axis */
+.grp { font: 500 13px var(--sans); color: var(--ink-2); padding: 22px 0 6px; border-bottom: 1px solid var(--ink); display: grid; grid-template-columns: 300px minmax(0, 1fr) 170px; gap: 0 20px; align-items: end; }
+.grp:first-child { padding-top: 0; }
+.grp .ax { position: relative; height: 14px; font-size: 12px; color: var(--muted); }
+.grp .ax span { position: absolute; bottom: 0; transform: translateX(-50%); }
+.grp .ax span:first-child { transform: none; }
+.grp .ax span:last-child { transform: translateX(-100%); }
+.grp > :last-child { text-align: right; font-weight: 400; color: var(--muted); }
+.strip { display: grid; grid-template-columns: 300px minmax(0, 1fr) 170px; gap: 0 20px; align-items: center; border-bottom: 1px solid var(--rule); }
+.strip .nm { padding: 7px 0; min-width: 0; }
+.strip .nm a, .strip .nm b { font-weight: 500; text-decoration: none; }
+.strip .nm a:hover { text-decoration: underline; }
+.strip .nm small { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip svg { display: block; width: 100%; height: 34px; cursor: crosshair; }
+.strip svg:focus { outline: none; }
+.strip .best { text-align: right; font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip .best b { font-size: 14px; font-weight: 600; color: var(--ink); margin-right: 6px; }
+
+details.matrix { margin-top: 18px; }
+summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+summary:hover { color: var(--ink); }
+#matrix { margin-top: 10px; }
+#matrix th { font-family: var(--cond); font-size: 12px; padding: 6px 6px; }
+#matrix td { font-size: 12.5px; padding: 5px 6px; color: var(--ink-2); }
+#matrix td:first-child { color: var(--ink); position: sticky; left: 0; background: var(--bg); }
+#matrix th:first-child { position: sticky; left: 0; background: var(--bg); }
+#matrix td.win { font-weight: 600; color: var(--ink); }
+
+/* ---------- v2 ---------- */
+.vault { display: grid; grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); align-items: stretch; margin-bottom: 44px; }
+.vault .box { border: 1px solid var(--ink); padding: 16px 18px 12px; min-width: 0; }
+.vault .sealed { background-image: repeating-linear-gradient(135deg, transparent 0 7px, var(--rule) 7px 8px); }
+.vault .sealed ul { background: var(--bg); }
+.vault h3 small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.vault ul { list-style: none; margin: 10px 0 0; padding: 0; font-size: 13px; }
+.vault li { display: grid; grid-template-columns: 11.5em 1fr; gap: 12px; padding: 5px 0; border-top: 1px solid var(--rule); color: var(--ink-2); }
+.vault .sealed li { padding-left: 8px; padding-right: 8px; }
+.vault li code { color: var(--ink); font-size: 12.5px; }
+.vault .gate { display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+.vault .wire { position: relative; text-align: center; font-size: 12.5px; color: var(--ink-2); padding: 0 10px; }
+.vault .wire::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; border-top: 1px solid var(--ink); }
+.vault .wire b { position: relative; display: inline-block; background: var(--bg); padding: 0 8px; font: 500 12.5px var(--mono); color: var(--ink); }
+.vault .wire span { display: block; margin-top: 2px; }
+
+#suites td { white-space: normal; padding-top: 7px; padding-bottom: 7px; vertical-align: baseline; }
+#suites th:nth-child(2), #suites td:nth-child(2) { text-align: left; }
+#suites td:first-child { width: 230px; padding-right: 20px; }
+#suites td:nth-child(2) { color: var(--ink-2); font-size: 13px; }
+#suites td:nth-child(3), #suites td:nth-child(4) { white-space: nowrap; }
+#suites td b { font-weight: 500; }
+#suites td code { font-size: 12.5px; color: var(--ink-2); }
+#suites tfoot td { border-bottom: 0; border-top: 1px solid var(--ink); font-weight: 600; }
+#suites tr.trk td { border-bottom: 1px solid var(--rule-2); padding-top: 20px; font-size: 13px; font-weight: 500; color: var(--ink); width: auto; }
+#suites tr.trk td:last-child, #suites tfoot td:last-child { text-align: right; color: var(--ink); }
+#suites tfoot td:last-child { font-size: inherit; }
+
+.inspect { display: grid; grid-template-columns: 240px minmax(0, 1fr); border: 1px solid var(--rule-2); }
+.inspect-list { display: flex; flex-direction: column; border-right: 1px solid var(--rule-2); max-height: 420px; overflow-y: auto; }
+.inspect-list button { text-align: left; padding: 7px 12px; border: 0; border-bottom: 1px solid var(--rule); background: none; cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.inspect-list button:hover { color: var(--ink); }
+.inspect-list button code { display: block; color: var(--muted); font-size: 12px; }
+.inspect-list button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.inspect-list button[aria-pressed="true"] code { color: inherit; opacity: 0.7; }
+.inspect pre { margin: 0; padding: 14px 16px; overflow: auto; font-size: 12.5px; line-height: 1.6; max-height: 420px; background: var(--wash); }
+
+/* ---------- Roadmap, method, footer ---------- */
+.road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; align-items: start; }
+.road > div { border-top: 1px solid var(--ink); padding-top: 10px; min-width: 0; }
+.road h3 { font-size: 14px; margin-bottom: 6px; }
+.road details { border-top: 1px solid var(--rule); padding: 7px 0; }
+.road summary { color: var(--ink); font-size: 14px; list-style: none; }
+.road summary::-webkit-details-marker { display: none; }
+.road summary code { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.road details p { color: var(--ink-2); font-size: 13px; margin-top: 6px; }
+
+.method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; }
+.method ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.method li { padding: 9px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); font-size: 14px; }
+.method li b { color: var(--ink); font-weight: 500; }
+pre.cli { margin: 0; border: 1px solid var(--rule-2); background: var(--wash); padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.65; }
+pre.cli i { font-style: normal; color: var(--muted); }
+
+footer { border-top: 1px solid var(--ink); margin-top: 88px; padding: 18px 0 48px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+footer a { color: var(--ink-2); text-decoration: none; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
+footer span:last-child { margin-left: auto; }
+
+/* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
-  .multiples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .detail-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .detail-grid > :first-child { grid-column: 1 / -1; }
+  .nav-links { display: none; }
+  .open { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 40px; }
+  .reel { max-width: 560px; }
+  .leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leaders a:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .leaders a:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .vault { grid-template-columns: minmax(0, 1fr); }
+  .vault .gate { flex-direction: row; gap: 0; padding: 14px 0; }
+  .vault .wire { flex: 1; }
+  .vault .wire::before { display: none; }
+  .road { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+  .method, .pair { grid-template-columns: minmax(0, 1fr); }
+  .drawer { grid-template-columns: minmax(0, 1fr); }
+  .drawer > div { border-left: 0; border-top: 1px solid var(--rule); }
+  .drawer > div:first-child { border-top: 0; }
 }
-@media (max-width: 860px) {
-  .trio, .pair, .road { grid-template-columns: 1fr; }
-  .cols { grid-template-columns: minmax(0, 1fr); }  /* a plain 1fr column grows to fit the longest code line */
-  .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lights, .mark .crumb { display: none; }
-  .status .opt { display: none; }
+@media (max-width: 760px) {
+  .grp, .strip { grid-template-columns: minmax(0, 1fr) auto; }
+  .grp .ax, .strip svg { grid-column: 1 / -1; grid-row: 2; }
+  .grp > :last-child { grid-column: 2; grid-row: 1; }
+  .strip .best { grid-column: 2; grid-row: 1; max-width: 46vw; }
+  .strip .nm { padding-bottom: 0; }
+  .inspect { grid-template-columns: minmax(0, 1fr); }
+  .inspect-list { flex-direction: row; border-right: 0; border-bottom: 1px solid var(--rule-2); overflow-x: auto; max-height: none; }
+  .inspect-list button { flex: none; border-bottom: 0; border-right: 1px solid var(--rule); }
 }
-@media (max-width: 640px) {
-  .top .bar { gap: 8px; padding: 0 10px; }
-  .mark span { display: none; }
-  .search { flex: 1; margin: 0; }
-  .search input { width: 100%; }
-  .tiles { grid-template-columns: 1fr; }
-  .multiples { grid-template-columns: 1fr; }
-  .detail-grid, .detail-grid ul { grid-template-columns: 1fr; }
-  .board-card .table-wrap { padding: 0 14px; }
-  .pane-tabs .meta { display: none; }
+@media (max-width: 620px) {
+  .wrap, .nav-in { padding: 0 16px; }
+  .nav-in { gap: 12px; }
+  .search input { width: 132px; }
+  .nav-right > a { display: none; }
+  section { padding-top: 56px; }
+  .leaders .v { font-size: 28px; }
+  .leaders a { padding: 14px 14px 16px; }
+  .road { grid-template-columns: minmax(0, 1fr); }
+  .drawer ul { columns: 1; }
+  .reel-ctl { gap: 14px; }
+  .reel-ctl button span { display: none; }
+  .leaders .v small { display: block; margin: 2px 0 0; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; }
+  .filters { display: block; }
+  .status { margin-top: 8px; }
+  .vault li { grid-template-columns: 1fr; gap: 0; }
+  .vault .gate { flex-direction: column; gap: 10px; }
+  footer span:last-child { margin-left: 0; }
+  #suites thead { display: none; }
+  #suites tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; border-bottom: 1px solid var(--rule); padding: 7px 0; }
+  #suites td { display: block; border: 0; padding: 0; text-align: left; }
+  #suites td:first-child { width: auto; padding: 0; }
+  #suites td:nth-child(2) { grid-column: 1; grid-row: 2; }
+  #suites td:nth-child(3), #suites td:nth-child(4) { display: none; }
+  #suites td:last-child { grid-column: 2; grid-row: 1; text-align: right; }
+  #suites tr.trk { border-bottom-color: var(--rule-2); padding-top: 18px; }
+  #suites tr.trk td { padding: 0; border: 0; }
+  #suites tfoot tr { border-bottom: 0; border-top: 1px solid var(--ink); }
+  #suites tfoot td { border: 0; }
   #board thead { display: none; }
-  #board tr.row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
-  #board td { border: 0; padding: 0; text-align: left; white-space: normal; }
+  #board tr.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  #board tr.row td { border: 0; padding: 0; text-align: left; white-space: normal; }
+  #board tr.row:hover td { background: none; }
   #board td.rank { display: none; }
   #board tr.row td:nth-child(2) { grid-column: 1 / -1; }
-  #board td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font: 11px var(--mono); text-transform: uppercase; }
-  #board .idx { justify-content: flex-start; flex-direction: row-reverse; }
-  #board tbody tr.row:hover td { background: none; }
-  .status .opt2 { display: none; }
+  #board td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; }
+  #board .idx i { display: none; }
+  #board tr.group, #board tr.detail, #board tr.empty { display: block; }
+  #board tr.group td, #board tr.detail td, #board tr.empty td { display: block; }
 }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="bar">
-    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-    <a class="mark" href="./" aria-label="System One Bench home">
-      <svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true">
-        <rect x="1" y="7" width="24" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
-        <rect x="4" y="10" width="13" height="6" rx="3" fill="currentColor"/>
-      </svg>
-      <span>system-one-bench <span class="crumb">— main</span></span>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="./" aria-label="System One Bench home">
+      <svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="7" width="24" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="10" width="13" height="6" rx="3" fill="currentColor"/></svg>
+      System One Bench
     </a>
-    <label class="search">
-      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="Search models or makers" autocomplete="off" spellcheck="false" aria-label="Search models or makers. Filters every chart and table.">
-      <kbd>/</kbd>
-    </label>
-    <a class="icon-btn" href="https://github.com/alilibx/system-one-bench" aria-label="GitHub repository"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-    <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark">
-      <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg>
-    </button>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#index">Index</a>
+      <a href="#tradeoffs">Trade-offs</a>
+      <a href="#datasets">Datasets</a>
+      <a href="#vision">Vision</a>
+      <a href="#v2-private">v2</a>
+      <a href="benchmarks/">Benchmarks</a>
+    </nav>
+    <div class="nav-right">
+      <label class="search">
+        <input id="q" type="search" placeholder="Search models" autocomplete="off" spellcheck="false" aria-label="Search models or makers">
+        <kbd>/</kbd>
+      </label>
+      <a href="https://github.com/alilibx/system-one-bench">GitHub</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+        <svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg>
+      </button>
+    </div>
   </div>
-  <nav aria-label="Sections"><a href="#leaderboard"><span class="ft tsv" aria-hidden="true">TSV</span>leaderboard.tsv</a><a href="#index"><span class="ft chart" aria-hidden="true">▤</span>index.chart</a><a href="#tradeoffs"><span class="ft chart" aria-hidden="true">▤</span>tradeoffs.chart</a><a href="#calibration"><span class="ft chart" aria-hidden="true">▤</span>calibration.chart</a><a href="#datasets"><span class="ft folder" aria-hidden="true">▸</span>datasets/</a><a href="#vision"><span class="ft folder" aria-hidden="true">▸</span>vision/</a><a href="benchmarks/"><span class="ft web" aria-hidden="true">◆</span>benchmarks/</a><a href="#roadmap"><span class="ft md" aria-hidden="true">M↓</span>ROADMAP.md</a><a href="#method"><span class="ft md" aria-hidden="true">M↓</span>METHOD.md</a></nav>
 </header>
-<aside class="side" aria-label="Explorer">
-  <p class="side-h">Explorer</p>
-  <ul class="tree">
-    <li class="dir">system-one-bench</li>
-    <li><a href="#leaderboard"><span class="ft tsv" aria-hidden="true">TSV</span>leaderboard.tsv</a></li>
-    <li class="dir" style="padding-left:28px">text</li>
-    <li><a href="#index" style="padding-left:46px"><span class="ft chart" aria-hidden="true">▤</span>index.chart</a></li>
-    <li><a href="#tradeoffs" style="padding-left:46px"><span class="ft chart" aria-hidden="true">▤</span>tradeoffs.chart</a></li>
-    <li><a href="#calibration" style="padding-left:46px"><span class="ft chart" aria-hidden="true">▤</span>calibration.chart</a></li>
-    <li><a href="#datasets" style="padding-left:46px"><span class="ft folder" aria-hidden="true">▸</span>datasets/</a></li>
-    <li><a href="#vision"><span class="ft folder" aria-hidden="true">▸</span>vision/</a></li>
-    <li><a href="benchmarks/"><span class="ft web" aria-hidden="true">◆</span>benchmarks/</a></li>
-    <li><a href="#roadmap"><span class="ft md" aria-hidden="true">M↓</span>ROADMAP.md</a></li>
-    <li><a href="#method"><span class="ft md" aria-hidden="true">M↓</span>METHOD.md</a></li>
-    <li><a href="results.json"><span class="ft json" aria-hidden="true">{}</span>results.json</a></li>
-    <li><a href="results_vision.json"><span class="ft json" aria-hidden="true">{}</span>results_vision.json</a></li>
-  </ul>
-  <p class="side-h"><span>Makers</span><span id="side-count"></span></p>
-  <ul class="side-makers" id="side-makers"></ul>
-</aside>
-<div class="filter-pill" id="filter-pill" role="status" hidden><span id="filter-pill-text"></span><button type="button" data-clear>Clear</button></div>
+
+<div class="pill" id="filter-pill" role="status" hidden><span id="filter-pill-text"></span><button type="button" data-clear>Clear</button></div>
 
 <main class="wrap">
-  <section class="hero" aria-live="polite">
-    <p class="prompt"><b>~/system-one-bench</b> <span>$ s1bench leaders --tracks text,vision</span></p>
-    <h1 id="headline">Loading the latest results.</h1>
-    <p class="lede">System One models read a situation and answer typed questions in one fast call: yes or no, pick one option, or score a level, each with probabilities. Every model gets the same cases and the same request body, scored against each dataset's labels. Text and images are scored as two separate tracks.</p>
-    <p class="stamp" id="stamp"></p>
-    <div class="tiles" id="tiles"></div>
-    <p class="living">System One Bench is a living benchmark: we keep adding models as they're released, and every new model runs the same cases. See the <a href="#roadmap">roadmap</a> for what's next.</p>
-  </section>
-
-  <p class="eyebrow">Text track highlights</p>
-  <div class="trio">
-    <div class="card"><h3>System One Index</h3><p class="sub">Mean accuracy across all 16 text datasets, top 5. Higher is better.</p><div id="mini-index"></div></div>
-    <div class="card"><h3>Latency</h3><p class="sub">Median time per call in milliseconds, fastest 5 API models. Lower is better.</p><div id="mini-latency"></div><p class="latency-note"></p></div>
-    <div class="card"><h3>Cost</h3><p class="sub">USD per 1,000 calls, as billed by the API, cheapest 5. Lower is better.</p><div id="mini-cost"></div></div>
+  <div class="open">
+    <div>
+      <h1>Every decision model, measured the same way.</h1>
+      <p class="lede">Accuracy, calibration, latency and cost for System One models. Frozen data, identical requests, and a failed call counts as wrong.</p>
+      <dl class="facts" id="facts" aria-live="polite"><dt>Status</dt><dd>Loading results</dd></dl>
+    </div>
+    <figure class="reel">
+      <video id="reel" src="media/system-one-v2.mp4" poster="media/system-one-v2-poster.png" muted loop playsinline preload="metadata" aria-label="A 16-second overview of the v2 private benchmark"></video>
+      <div class="reel-bar" aria-hidden="true"><i id="v-bar"></i></div>
+      <div class="reel-ctl">
+        <button type="button" id="v-toggle">Play</button>
+        <button type="button" data-seek="0" aria-pressed="true"><span>0:00</span>v2</button>
+        <button type="button" data-seek="4" aria-pressed="false"><span>0:04</span>Vault</button>
+        <button type="button" data-seek="8" aria-pressed="false"><span>0:08</span>Calibration</button>
+        <button type="button" data-seek="12" aria-pressed="false"><span>0:12</span>Tracks</button>
+      </div>
+    </figure>
   </div>
 
-  <section class="section" id="leaderboard">
-    <p class="eyebrow">Both tracks</p>
-    <h2>Leaderboard</h2>
-    <p class="note">Every model run, with its text and vision results side by side. Failed calls count as wrong and are flagged under the model's name. Click a column to sort, and a model to see every dataset score. The search box and the maker filter apply to every chart and table on this page.</p>
+  <div class="leaders" id="leaders"></div>
+
+  <section id="leaderboard">
+    <div class="head">
+      <h2>Leaderboard</h2>
+      <div class="seg" role="group" aria-label="Leaderboard view" id="board-lens">
+        <button type="button" data-lens="overview" aria-pressed="true">Overview</button>
+        <button type="button" data-lens="prob" aria-pressed="false">Probabilistic</button>
+      </div>
+    </div>
     <div class="filters">
       <div class="chips" id="maker-chips" role="group" aria-label="Filter by maker"></div>
-      <p class="filter-status" id="filter-status" aria-live="polite"></p>
+      <p class="status" id="filter-status" aria-live="polite"></p>
     </div>
-    <div class="card board-card"><div class="pane-tabs"><span class="on"><span class="ft tsv" aria-hidden="true">TSV</span>leaderboard.tsv</span><span class="meta" id="board-meta"></span></div><div class="table-wrap"><table id="board"><thead></thead><tbody></tbody></table></div></div>
+    <div class="scroll"><table id="board"><thead></thead><tbody></tbody></table></div>
+    <p class="board-foot"><span>Sort by any column. Open a row for per-dataset ranks.</span><span id="board-lock"></span></p>
   </section>
 
-  <section class="section" id="index">
-    <p class="eyebrow">Text track</p>
-    <h2>System One Index</h2>
-    <p class="note">The index is the mean accuracy across datasets, with every dataset weighted equally, on a 0 to 100 scale. A model gets an index only if it ran every dataset in the set, so the Arabic fine-tunes appear in the Arabic index alone.</p>
-    <div class="card">
-      <div class="card-head">
-        <div><h3 id="index-title">All datasets</h3><p class="sub" id="index-sub"></p></div>
-        <div class="tabs" role="group" aria-label="Index" id="index-tabs">
-          <button type="button" data-set="all" aria-pressed="true">All datasets</button>
-          <button type="button" data-set="English" aria-pressed="false">English</button>
-          <button type="button" data-set="Arabic" aria-pressed="false">Arabic</button>
-        </div>
+  <section id="index">
+    <div class="head">
+      <div>
+        <h2>System One Index</h2>
+        <p class="note" id="index-sub"></p>
       </div>
-      <div id="chart-index"></div>
+      <div class="seg" role="group" aria-label="Index datasets" id="index-tabs">
+        <button type="button" data-set="all" aria-pressed="true">All</button>
+        <button type="button" data-set="English" aria-pressed="false">English</button>
+        <button type="button" data-set="Arabic" aria-pressed="false">Arabic</button>
+      </div>
     </div>
+    <div id="chart-index"></div>
   </section>
 
-  <section class="section" id="tradeoffs">
-    <p class="eyebrow">Text track</p>
-    <h2>Accuracy against speed and cost</h2>
-    <p class="note">The shaded corner is the most attractive: more accurate, and faster or cheaper. The line joins the models that nothing else beats on both measures.</p>
+  <section id="tradeoffs">
+    <div class="head"><div><h2>Accuracy against latency and cost</h2><p class="note">Up and to the left is better. The line joins the models no other model beats on both axes.</p></div></div>
     <div class="pair">
-      <div class="card"><h3>Index against latency</h3><p class="sub">System One Index (all datasets) against median latency per call, API models.</p><div id="chart-vs-latency"></div><p class="latency-note"></p></div>
-      <div class="card"><h3>Index against cost</h3><p class="sub">System One Index (all datasets) against USD per 1,000 calls. Local models have no per-call price.</p><div id="chart-vs-cost"></div></div>
+      <div><h3>Index against median latency</h3><p class="sub">Timed API models only.</p><div id="chart-vs-latency"></div></div>
+      <div><h3>Index against cost per 1,000 calls</h3><p class="sub">As billed, or at list price where the API reports none.</p><div id="chart-vs-cost"></div></div>
     </div>
+    <p class="fine" id="latency-note"></p>
   </section>
 
-  <section class="section" id="calibration">
-    <p class="eyebrow">Text track</p>
-    <h2>Calibration, speed and cost</h2>
-    <p class="note">Calibration error is the average gap between a model's stated confidence and how often it's right, in percentage points. A well-calibrated model's 80% answers are right about 80% of the time.</p>
+  <section id="calibration">
+    <div class="head">
+      <div><h2>Probabilities, latency and cost</h2><p class="note">Lower is better in all four. Text track, every question.</p></div>
+      <div class="seg" role="group" aria-label="Rows shown" id="rows-tabs">
+        <button type="button" data-rows="12" aria-pressed="true">Top 12</button>
+        <button type="button" data-rows="0" aria-pressed="false">All</button>
+      </div>
+    </div>
     <div class="pair">
-      <div class="card"><h3>Calibration error</h3><p class="sub">Top-label ECE over every question, all datasets. Lower is better.</p><div id="chart-ece"></div></div>
-      <div class="card"><h3>Latency, median and 95th percentile</h3><p class="sub">Milliseconds per call, API models. The bar is the median; the tick marks the 95th percentile, shown on hover. Lower is better.</p><div id="chart-latency"></div><p class="latency-note"></p></div>
-      <div class="card"><h3>Cost to run System One Bench</h3><p class="sub">USD for all 3,250 cases, as billed. Lower is better.</p><div id="chart-run-cost"></div></div>
-      <div class="card"><h3>Input tokens per call</h3><p class="sub">Mean billed input tokens. Each tokenizer counts differently, so this explains cost rather than ranks models.</p><div id="chart-tokens"></div></div>
+      <div><h3>Log loss</h3><p class="sub">Negative log-likelihood of the right answer.</p><div id="chart-nll"></div></div>
+      <div><h3>Calibration error</h3><p class="sub">Top-label ECE, 10 bins.</p><div id="chart-ece"></div></div>
+      <div><h3>Latency</h3><p class="sub">Median per call; the line runs to the 95th percentile. Timed API models.</p><div id="chart-latency"></div></div>
+      <div><h3>Cost of one full run</h3><p class="sub" id="run-cost-sub">USD for every text case.</p><div id="chart-run-cost"></div></div>
     </div>
   </section>
 
-  <section class="section" id="datasets">
-    <p class="eyebrow">Text track</p>
-    <h2>By dataset</h2>
-    <p class="note">One chart per dataset. Bars are colored by who makes the model. Click a dataset's name for its full leaderboard, with intervals and ties, or see <a href="benchmarks/">every benchmark's leader</a>.</p>
-    <div class="card-head" style="margin-bottom:14px">
-      <ul class="legend" id="legend"></ul>
-      <div class="tabs" role="group" aria-label="Metric" id="metric-tabs">
+  <section id="datasets">
+    <div class="head">
+      <div><h2>Datasets</h2><p class="note">One row per dataset, one tick per model. Each name opens that dataset's leaderboard; <a href="benchmarks/">all benchmarks</a> lists every leader.</p></div>
+      <div class="seg" role="group" aria-label="Dataset metric" id="metric-tabs">
         <button type="button" data-metric="acc" aria-pressed="true">Accuracy</button>
         <button type="button" data-metric="ece" aria-pressed="false">Calibration error</button>
       </div>
     </div>
-    <div id="multiples"></div>
-    <details><summary>Show every dataset as a table</summary><div class="table-wrap"><table id="matrix"></table></div></details>
+    <ul class="legend" id="legend"></ul>
+    <div id="strips"></div>
+    <details class="matrix"><summary>Full table, every model on every dataset</summary><div class="scroll"><table id="matrix"></table></div></details>
   </section>
 
-  <section class="section" id="vision" hidden>
-    <p class="eyebrow">Vision track</p>
-    <h2>Vision Index</h2>
-    <p class="note" id="vision-note"></p>
-    <div class="card"><h3>Vision Index</h3><p class="sub" id="vision-index-sub"></p><div id="chart-vision-index"></div></div>
-    <div class="card stack"><h3>Text against image</h3><p class="sub">Accuracy on the same 200 SST-2 reviews and 200 Arabic tweets, sent once as text and once as a picture of that text. The gap is what reading from pixels costs.</p><div class="table-wrap"><table id="vision-gap"></table></div></div>
-    <p class="group-title">By image dataset</p>
-    <div class="multiples" id="vision-multiples"></div>
-    <div class="card stack"><h3>Box questions</h3><p class="sub" id="box-sub"></p><div class="table-wrap"><table id="vision-box"></table></div></div>
-    <div class="card stack"><h3>Calibration, speed and cost with images</h3><p class="sub">Calibration error covers the 5 image datasets above. Latency, cost and tokens cover every image call, including Jev 1.14's 200 Box calls. Latency includes uploading the image through OpenRouter, with 8 calls in flight.</p><div class="table-wrap"><table id="vision-cost"></table></div></div>
+  <section id="vision" hidden>
+    <div class="head"><div><h2>Vision</h2><p class="note" id="vision-note"></p></div></div>
+    <h3>Vision Index</h3><p class="sub" id="vision-index-sub"></p>
+    <div id="chart-vision-index"></div>
+    <div class="block"><h3>Text against image</h3><p class="sub">The same 200 SST-2 reviews and 200 Arabic tweets, sent as text and as a picture of that text. The gap is what reading pixels costs.</p><div class="scroll narrow"><table id="vision-gap"></table></div></div>
+    <div class="block" id="vision-strips"></div>
+    <div class="block"><h3>Box questions</h3><p class="sub" id="box-sub"></p><div class="scroll narrow"><table id="vision-box"></table></div></div>
+    <div class="block"><h3>Calibration, latency and cost with images</h3><p class="sub">Calibration covers the Vision Index datasets. Latency, cost and tokens cover every image call on each model's API.</p><div class="scroll narrow"><table id="vision-cost"></table></div></div>
   </section>
 
-  <section class="section" id="roadmap">
-    <h2>Roadmap</h2>
-    <p class="note">Models we plan to add. Vendors publish their own scores for several of these; none appear on this page until they've run on System One Bench like every other model.</p>
+  <section id="v2-private">
+    <div class="head">
+      <div><h2>v2 Private</h2><p class="note">Sealed private vault evaluated under ZDR (<code>data_collection: "deny"</code>). Open spec, open scorer, public pre-run SHA-256 lock, zero public HF splits. <a href="https://github.com/alilibx/system-one-bench/blob/main/docs/v2/architecture.md">Read the spec</a>.</p></div>
+      <div class="seg" role="group" aria-label="v2 leaderboard view" id="v2-lens">
+        <button type="button" data-v2lens="core" aria-pressed="true">Indexes &amp; escalation</button>
+        <button type="button" data-v2lens="rob" aria-pressed="false">Robustness &amp; coherence</button>
+      </div>
+    </div>
+
+    <div class="block" id="v2-board-block" hidden>
+      <h3 id="v2-board-title">v2.0 Private Core launch board</h3>
+      <p class="sub" id="v2-board-sub"></p>
+      <div class="scroll"><table id="v2-board"><thead></thead><tbody></tbody></table></div>
+      <p class="note" style="margin-top:10px;font-size:13px">Rank ranges come from 5,000 cluster-paired bootstrap resamples (95% CI). Failed calls always score 0: Baseten (Mammoth 1, Elephant 1) rejected <code>role: "tool"</code> messages in <code>multiturn_state</code> (HTTP 422), and Google Gemini Decision 1 rejected question keys over 64 characters (HTTP 400). Chat baselines ran on identical cases via JSON-mode chat completions.</p>
+    </div>
+
+    <div class="vault">
+      <div class="box">
+        <h3>Open <small>public repository</small></h3>
+        <ul>
+          <li><code>v2/schema.py</code><span>Case format and leak checks</li>
+          <li><code>v2/scorer.py</code><span>Every metric, paired bootstrap</li>
+          <li><code>v2/dev_samples/</code><span>Public dev cases, same rubric</li>
+          <li><code>v2/data.lock.json</code><span>SHA-256 of every sealed file</li>
+          <li><code>significance.json</code><span>Paired intervals, rank ranges</li>
+        </ul>
+      </div>
+      <div class="gate">
+        <div class="wire"><b>sha256</b><span>Hashes are published before any model runs</span></div>
+        <div class="wire"><b>runner</b><span>Refuses <code>:free</code> slugs, sends <code>data_collection: "deny"</code>, needs a no-training attestation on direct APIs</span></div>
+      </div>
+      <div class="box sealed">
+        <h3>Sealed <small>private vault</small></h3>
+        <ul>
+          <li><code>splits/eval/</code><span id="v2-eval-n">Scored cases</li>
+          <li><code>splits/canary/</code><span>Held out, run quarterly to catch leaks</li>
+          <li><code>images/</code><span>Screenshots, documents, receipts</li>
+          <li><code>annotations/</code><span>Two blind labellers, κ ≥ 0.80</li>
+          <li><code>runs/</code><span>Raw predictions, <code>age</code>-encrypted backup</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 id="suites-title">Private suites</h3><p class="sub">Target sizes for the sealed <code>eval</code> split. The omnimodal track is opt-in.</p>
+    <div class="scroll"><table id="suites"></table></div>
+
+    <div class="block">
+      <h3>Public dev sample</h3>
+      <p class="sub" id="v2-dev-sub">Same schema and rubric as the vault. Never scored on the board.</p>
+      <div class="inspect">
+        <div class="inspect-list" id="v2-dev-list"></div>
+        <pre id="v2-dev-code">Loading v2_dev.json</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="head"><div><h2>Roadmap</h2><p class="note">Queued for a run. A vendor's own numbers stay off the board until we run the model under the same rules. Open an entry for detail.</p></div></div>
     <div class="road" id="road"></div>
   </section>
 
-  <section class="section" id="method">
-    <h2>Method</h2>
-    <div class="cols">
+  <section id="method">
+    <div class="head"><div><h2>Method</h2></div></div>
+    <div class="method">
+      <ul>
+        <li><b>Same request.</b> Each case is a <code>state</code> and one to five typed questions, sent unchanged to every model.</li>
+        <li><b>Frozen data.</b> <a href="https://github.com/alilibx/system-one-bench/blob/main/data.lock.json">data.lock.json</a> holds a SHA-256 for every dataset and image. A run on data that doesn't match is refused.</li>
+        <li><b>Failures count.</b> A failed or refused call is scored as wrong.</li>
+        <li><b>Two tracks.</b> Text and images have separate indexes, each the equal-weight mean accuracy of its datasets.</li>
+        <li><b>In-domain.</b> The model trained on another split of a dataset tested here, by its maker's account. Its index still counts every dataset.</li>
+        <li><b>Unusually high.</b> A score at least 10 points and 3.5 spreads above what the model's other datasets predict. Not proof of anything, and it still counts.</li>
+        <li><b>Local.</b> Open-weight models run on our hardware. Their timings stay out of the latency charts.</li>
+      </ul>
       <div>
-        <h3>What's measured</h3>
-        <ul>
-          <li>Each case is a <code>state</code> plus one to five named questions, sent unchanged to every model.</li>
-          <li>Accuracy compares the most likely answer with the dataset's label. A failed call counts as wrong.</li>
-          <li>Text and images are two tracks with two indexes: the System One Index over 16 text datasets, and the Vision Index over 5 image datasets. They rank models separately, so a model can lead one and not the other.</li>
-          <li>Calibration error is top-label ECE over 10 bins. Log loss, Brier score and more are in <a href="results.json">results.json</a>.</li>
-          <li>Cost is the summed <code>usage.cost</code> the API reports.</li>
-          <li>Latency depends on the network between caller and API, so every API model was timed again on 15 October from one cloud server, all 3,250 cases through OpenRouter with 8 requests in flight. Only latency comes from that run; accuracy, calibration and cost come from each model's original run. The models added on 25 October were timed in their own runs from a similar cloud server, also 8 in flight; Jev 1.14, run again alongside them as a control, measured 122 ms there against 136 ms on 15 October. The models added on 30 October ran from a machine where the same Jev 1.14 control took 492 ms, so they have no latency on the board. GLiDE, added on 2 November, ran on Fastino's own API from that machine, where the control took 521 ms, so it has none either; nor do Celeris-1 Decision and meraGPT's Decider 1, added on 8 November from another machine on their own APIs, or Gemini Decision 1, added on 11 November on Google's own API. Open-weight models ran locally, one call at a time: Laya on an Apple M5 GPU, the open-weight d1, d3, Kev and Naluri sizes on a 4-vCPU cloud CPU, and Dexy-Decision-9B, added on 11 November, on a cloud A100 GPU. Their timings aren't comparable with API round trips, so they stay out of the latency charts.</li>
-          <li>The vision track ran on 15 October from a cloud server, 8 requests in flight per model, and on 25 October, 30 October, 2 November and 11 November for the models added then (the last three from different machines, which doesn't change accuracy). It sends each image once, as a base64 PNG or JPEG in <code>state</code>, resized to fit every model's limits. Box answers count as right when they overlap the labelled box by at least half (IoU of 0.5 or more).</li>
-          <li>The data is frozen: <a href="https://github.com/alilibx/system-one-bench/blob/main/data.lock.json">data.lock.json</a> holds a SHA-256 for every dataset and image, every source is pinned to a fixed version, and runs are refused on data that doesn't match.</li>
-          <li>Nothing was tuned on test data. A model marked <b>in-domain</b> trained on another split of some of the datasets tested here, as its maker disclosed: open a row to see which datasets, and its index without them, ranked against every model on those same datasets. Its index still counts all 16, like every other model's. Models whose training data isn't published may overlap too; we can't tell.</li>
-          <li>A score marked <b>unusually high</b> is far above what that model's other datasets, and every other model's score on that dataset, predict: at least 10 points, and 3.5 times the usual spread once sampling noise is counted. It often means the model trained on that dataset or one like it, disclosed or not. It isn't proof, no flag isn't proof of the opposite, and the score still counts. The <a href="benchmarks/">benchmark pages</a> give the numbers.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Run it yourself</h3>
-        <pre>export OPENROUTER_API_KEY=&lt;your key&gt;
-python run_decisions.py --model openai/gpt-6-luna-decisions --name luna
-python run_decisions.py --model typesafe/jev-1.13 --name or_jev
-python score.py preds_or_jev.jsonl preds_luna.jsonl</pre>
-        <p>To race two models live on the same cases, run <code>python server.py</code> and open <code>localhost:8061</code>. The race needs API keys, so it runs on your machine rather than on this page.</p>
+        <pre class="cli"><i># check the public dev cases against their lock</i>
+python3 -m v2.vault validate --vault v2/dev_samples
+python3 -m v2.vault verify --vault v2/dev_samples \
+  --lock v2/dev_samples/dev.lock.json
+
+<i># run a model on the sealed split (OpenRouter, no retention)</i>
+OPENROUTER_API_KEY=&lt;key&gt; python3 -m v2.runner \
+  --vault /path/to/s1bench-private --split eval \
+  --lock v2/data.lock.json --provider openrouter \
+  --model perplexity/pplx-decider-v1.2 --name pplx_v12
+
+<i># score, with paired bootstrap significance</i>
+python3 -m v2.scorer --vault /path/to/s1bench-private \
+  --split eval --lock v2/data.lock.json --runs runs/eval/*</pre>
+        <p class="fine">The v1 board on this page is built by <code>run_decisions.py</code> and <code>score.py</code>; see the <a href="https://github.com/alilibx/system-one-bench/blob/main/CONTRIBUTING.md">rules</a>.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <span id="foot-updated"></span>
-    <a href="results.json">Raw results (JSON)</a>
-    <a href="results_vision.json">Vision results (JSON)</a>
+    <a href="results.json">results.json</a>
+    <a href="results_vision.json">results_vision.json</a>
+    <a href="results_v2.json">results_v2.json</a>
+    <a href="significance.json">significance.json</a>
+    <a href="v2_dev.json">v2_dev.json</a>
+    <a href="https://github.com/alilibx/system-one-bench/blob/main/CONTRIBUTING.md">Rules</a>
     <a href="https://github.com/alilibx/system-one-bench/releases">Releases</a>
+    <a href="https://github.com/alilibx/system-one-bench">GitHub</a>
     <a href="https://www.linkedin.com/company/system-one-bench/">LinkedIn</a>
-    <a href="https://github.com/alilibx/system-one-bench/blob/main/CONTRIBUTING.md">Benchmark rules</a>
-    <a href="https://github.com/alilibx/system-one-bench">github.com/alilibx/system-one-bench</a>
-    <span>We count page views without cookies and keep no personal data.</span>
+    <span>Results CC BY 4.0, code Apache-2.0. Cookieless page views only.</span>
   </footer>
 </main>
 <div class="tip" id="tip" hidden></div>
-<div class="status" aria-label="Benchmark status">
-  <span class="live">live</span>
-  <a href="https://github.com/alilibx/system-one-bench/releases" class="opt">⎇ main</a>
-  <span id="st-runs"></span>
-  <span id="st-data" class="opt2"></span>
-  <span id="st-updated" class="opt"></span>
-  <a class="right opt" href="https://github.com/alilibx/system-one-bench/blob/main/CONTRIBUTING.md">rules</a>
-  <span class="opt">CC BY 4.0</span>
-</div>
 
 <script>
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const date = s => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th");
-let R, M, V, PAGES = {}, BENCH = {}, FLAGS = {}, indexSet = "all", metric = "acc";
 
-// The vision results are optional: without them the page shows the text benchmark alone.
-const vision = fetch("results_vision.json").then(r => r.ok ? r.json() : null).catch(() => null);
-// Per-model pages are generated at deploy time; a local preview without them just leaves the links out.
+let R, M, V, V2DEV = null, V2RES = null, V2SIG = null, PAGES = {}, BENCH = {}, FLAGS = {};
+let indexSet = "all", metric = "acc", boardLens = "overview", v2Lens = "core", topRows = 12;
+
+// ---------- Video ----------
+const vid = $("reel");
+if (vid) {
+  const toggle = $("v-toggle"), chapters = [...document.querySelectorAll(".reel-ctl [data-seek]")];
+  const sync = () => { toggle.textContent = vid.paused ? "Play" : "Pause"; };
+  toggle.onclick = () => { vid.paused ? vid.play() : vid.pause(); };
+  chapters.forEach(b => b.onclick = () => { vid.currentTime = Number(b.dataset.seek); vid.play(); });
+  vid.addEventListener("play", sync);
+  vid.addEventListener("pause", sync);
+  vid.addEventListener("timeupdate", () => {
+    const i = Math.min(chapters.length - 1, Math.floor(vid.currentTime / 4));
+    chapters.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    $("v-bar").style.width = (100 * vid.currentTime / (vid.duration || 16)).toFixed(2) + "%";
+  });
+  if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) vid.play().catch(() => {});
+}
+
+// ---------- Data ----------
+const visionP = fetch("results_vision.json").then(r => r.ok ? r.json() : null).catch(() => null);
 fetch("pages.json").then(r => r.ok ? r.json() : {}).then(p => { PAGES = p; if (R) renderBoard(); }).catch(() => {});
-// So are the per-benchmark pages: each dataset chart's title links to its full leaderboard when they exist.
 fetch("benchmarks.json").then(r => r.ok ? r.json() : {}).then(b => { BENCH = b; if (R) draw(); }).catch(() => {});
-// Unusually high scores, found at deploy time: {model: {dataset: expected accuracy}}.
 fetch("flags.json").then(r => r.ok ? r.json() : {}).then(f => { FLAGS = f; if (R) renderBoard(); }).catch(() => {});
-const benchTitle = (s, label) => BENCH[s] ? `<a href="${esc(BENCH[s])}">${esc(label)}</a>` : esc(label);
-Promise.all([fetch("results.json").then(r => r.json()), fetch("meta.json").then(r => r.json()), vision])
+fetch("v2_dev.json").then(r => r.ok ? r.json() : null).then(d => { V2DEV = d; renderV2(); }).catch(() => renderV2());
+Promise.all([
+  fetch("results_v2.json").then(r => r.ok ? r.json() : null).catch(() => null),
+  fetch("significance.json").then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([rv2, sv2]) => { V2RES = rv2; V2SIG = sv2; renderV2Board(); });
+
+Promise.all([fetch("results.json").then(r => r.json()), fetch("meta.json").then(r => r.json()), visionP])
   .then(([results, meta, vis]) => { R = results; M = meta; V = vis; render(); })
   .catch(err => {
     console.error(err);
-    $("headline").textContent = "The results didn't load.";
-    $("index").insertAdjacentHTML("afterbegin", '<p class="error">This page reads results.json and meta.json from the same folder. Serve the folder over HTTP (for example <code>python -m http.server</code>) instead of opening the file directly.</p>');
+    $("facts").innerHTML = '<dt>Status</dt><dd class="fail">Could not load results.json. Serve this folder over HTTP.</dd>';
   });
 
-// Shown under every latency chart: what the numbers include, and why yours will differ.
-const LATENCY_NOTE = "About these numbers: latency is the full round trip from our test machine, a cloud server, through OpenRouter to the model and back, so it includes the network as well as the model. Every API model was timed from that machine on 15 October 2026 with 8 calls in flight, and the models added on 25 October from a similar cloud server, where a control run of Jev 1.14 was within 10% of its 15 October time, so they compare fairly with each other (the models added on 30 October, 2 November, 8 November and 11 November ran from machines that don't compare, so they have no latency here), but your own latency depends on where you call from: from the machine behind our earlier runs, the same calls took 1.5 to 3.5 times as long. Open-weight models run locally with no network (Laya on an Apple M5 GPU, Dexy-Decision-9B on a cloud A100 GPU, the others on a 4-vCPU cloud CPU), so they aren't comparable and stay out of the latency charts; their local timings are in the leaderboard.";
-document.querySelectorAll(".latency-note").forEach(el => { el.textContent = LATENCY_NOTE; });
+$("latency-note").textContent = "Latency is the full round trip from one cloud server to each API, 8 requests in flight, timed on 15 and 25 October 2026. Models run on a maker's own API from another machine, or locally, are not timed against these; local timings appear on the board tagged local.";
 
-// ---------- data ----------
+// ---------- Helpers ----------
 const runs = () => Object.keys(M.models).filter(k => R[k]);
-const unlisted = () => Object.keys(R).filter(k => !M.models[k]);
-// The newest run date stands for the whole page, so a new run only needs its meta.json entry updated.
 const updated = () => runs().map(k => M.models[k].run).sort().at(-1);
 const charted = () => runs().filter(k => M.models[k].chart !== false);
 const local = k => M.models[k].access.startsWith("Open weights");
@@ -581,8 +720,6 @@ function index(k, set = "all") {
   if (ss.some(s => val(k, s) == null)) return null;
   return 100 * ss.reduce((a, s) => a + val(k, s), 0) / ss.length;
 }
-// Datasets a model trained on another split of (its maker's disclosure), and its index without them, ranked against
-// every charted model on that same set of datasets.
 const inDomain = k => M.models[k].in_domain || [];
 function indexWithout(k) {
   const drop = new Set(inDomain(k)), ss = suites("all").filter(s => !drop.has(s));
@@ -590,16 +727,15 @@ function indexWithout(k) {
   const me = mean(k), vs = charted().filter(x => index(x) != null).map(mean).filter(v => v != null);
   return { v: me, n: ss.length, r: me == null ? null : 1 + vs.filter(v => v > me).length, of: vs.length };
 }
-const flagTag = k => FLAGS[k] ? `<span class="tag flag" title="${esc(Object.entries(FLAGS[k]).map(([s, x]) => `${M.suites[s].label}: ${(100 * val(k, s)).toFixed(1)}%, against the ${Math.round(100 * x)}% its other datasets predict`).join("; "))}">unusually high</span>` : "";
-const idTag = k => inDomain(k).length ? `<span class="tag" title="Trained on other splits of ${inDomain(k).length} of the datasets tested here: ${esc(inDomain(k).map(s => M.suites[s].label).join(", "))}">in-domain</span>` : "";
+const flagTag = k => FLAGS[k] ? `<span class="tag flag" title="${esc(Object.entries(FLAGS[k]).map(([s, x]) => `${M.suites[s].label}: ${(100 * val(k, s)).toFixed(1)}% against ${Math.round(100 * x)}% predicted`).join("; "))}">unusually high</span>` : "";
+const idTag = k => inDomain(k).length ? `<span class="tag" title="Trained on another split of: ${esc(inDomain(k).map(s => M.suites[s].label).join(", "))}">in-domain</span>` : "";
 const per1k = k => R[k].cost && R[k].cost.usd != null ? 1000 * R[k].cost.usd / R[k].cost.calls : null;
-const color = k => `var(--s${M.models[k].series}, var(--muted))`;
-// A maker's logo on a white tile, with the model's chart color as a corner dot; a monogram when there's no logo.
+const color = k => `var(--s${M.models[k].series}, var(--s9))`;
 const initials = m => { const w = m.split(/\s+/); return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase(); };
-const makerLogo = (m, c, size = "") => M.logos?.[m]
-  ? `<span class="logo ${size}" style="--c:${c}" title="${esc(m)}"><img src="${esc(M.logos[m])}" alt="" loading="lazy"></span>`
-  : `<span class="logo mono ${size}" style="--c:${c}" title="${esc(m)}" aria-hidden="true">${esc(initials(m))}</span>`;
-const logo = (k, size) => makerLogo(M.models[k].maker, color(k), size);
+const makerLogo = (m, size = "") => M.logos?.[m]
+  ? `<span class="logo ${size}" title="${esc(m)}"><img src="${esc(M.logos[m])}" alt="" loading="lazy"></span>`
+  : `<span class="logo mono ${size}" title="${esc(m)}" aria-hidden="true">${esc(initials(m))}</span>`;
+const logo = (k, size) => makerLogo(M.models[k].maker, size);
 const vsuites = () => Object.keys(M.vision?.suites || {});
 const vval = (k, s, key = "acc") => V?.[k]?.["suite:" + s]?.[key];
 const vruns = () => V ? Object.keys(M.models).filter(k => V[k] && M.models[k].chart !== false) : [];
@@ -610,10 +746,10 @@ function vindex(k) {
 }
 const vper1k = k => V?.[k]?.cost && V[k].cost.usd != null ? 1000 * V[k].cost.usd / V[k].cost.calls : null;
 const byDesc = f => (a, b) => f(b) - f(a);
+const benchTitle = (s, label) => BENCH[s] ? `<a href="${esc(BENCH[s])}">${esc(label)}</a>` : `<b>${esc(label)}</b>`;
+const fmtIdx = v => v.toFixed(1), fmtMs = v => Math.round(v).toLocaleString("en") + " ms", fmtUsd = v => v === 0 ? "Free" : "$" + (v < 1 ? v.toFixed(3) : v.toFixed(2)), fmtPct = v => v.toFixed(1) + "%", fmtDec3 = v => v.toFixed(3);
 
-// ---------- search and filters ----------
-// One filter for the whole page: the search words (all must match) and the selected makers (any may match).
-// Headlines and leader tiles always describe the whole board, never the filtered view.
+// ---------- Search and filters ----------
 let query = "", makers = new Set();
 const words = () => query.toLowerCase().split(/\s+/).filter(Boolean);
 const hay = k => { const m = M.models[k]; return [m.label, m.maker, m.slug, m.short, m.access, m.tag || ""].join(" ").toLowerCase(); };
@@ -623,7 +759,6 @@ const highlight = t => {
   const ws = words().map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   return ws.length ? esc(t).replace(new RegExp(`(${ws.join("|")})`, "gi"), "<mark>$1</mark>") : esc(t);
 };
-
 function readUrl() {
   const p = new URLSearchParams(location.search);
   query = p.get("q") || "";
@@ -638,13 +773,13 @@ function writeUrl() {
   history.replaceState(null, "", (s ? "?" + s : location.pathname) + location.hash);
 }
 function clearFilters() { query = ""; makers.clear(); $("q").value = ""; applyFilter(); }
-
 function applyFilter() {
   writeUrl();
-  document.querySelectorAll("#maker-chips button, #side-makers button").forEach(b => b.setAttribute("aria-pressed", String(makers.has(b.dataset.maker))));
+  document.querySelectorAll("#maker-chips button").forEach(b => b.setAttribute("aria-pressed", String(makers.has(b.dataset.maker))));
   const all = runs(), n = all.filter(shown).length;
-  const what = [words().length ? `matching “${esc(query.trim())}”` : "", makers.size ? `from ${[...makers].map(esc).join(" or ")}` : ""].filter(Boolean).join(" ");
-  $("filter-status").innerHTML = filtering() ? `Showing ${n} of ${all.length} runs ${what}. <button type="button" data-clear>Clear</button>` : `${all.length} runs. Type in the search box or pick makers to narrow every chart.`;
+  $("filter-status").innerHTML = filtering()
+    ? `${n} of ${all.length} runs. <button type="button" data-clear>Clear</button>`
+    : `${all.length} runs, ${new Set(all.map(k => M.models[k].maker)).size} makers`;
   $("filter-pill").hidden = !filtering();
   $("filter-pill-text").textContent = `${n} of ${all.length} runs shown`;
   draw(); renderBoard(); renderMatrix(); renderVisionTables();
@@ -654,26 +789,25 @@ let qt;
 $("q").addEventListener("input", e => { query = e.target.value; clearTimeout(qt); qt = setTimeout(() => R && applyFilter(), 120); });
 $("q").addEventListener("keydown", e => {
   if (e.key === "Escape") { clearFilters(); e.target.blur(); }
-  if (e.key === "Enter") document.getElementById("leaderboard").scrollIntoView({ behavior: "smooth" });
+  if (e.key === "Enter") $("leaderboard").scrollIntoView();
 });
 document.addEventListener("keydown", e => {
   if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
 });
 
-// ---------- theme ----------
+// ---------- Theme ----------
 $("theme").addEventListener("click", () => {
   const root = document.documentElement;
-  const now = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  root.dataset.theme = now === "dark" ? "light" : "dark";
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
 });
 
-// ---------- tooltip ----------
+// ---------- Tooltips ----------
 const tip = $("tip");
 function showTip(e, html) {
   tip.innerHTML = html; tip.hidden = false;
-  const x = Math.min(e.pageX + 14, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8);
-  tip.style.left = Math.max(8, x) + "px"; tip.style.top = (e.pageY + 14) + "px";
+  const x = Math.min(e.pageX + 14, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 10);
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = (e.pageY + 16) + "px";
 }
 const hideTip = () => { tip.hidden = true; };
 document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(); });
@@ -681,13 +815,15 @@ function wireTips(root) {
   root.querySelectorAll("[data-tip]").forEach(el => {
     el.addEventListener("mousemove", e => showTip(e, el.dataset.tip));
     el.addEventListener("mouseleave", hideTip);
-    el.addEventListener("focus", () => { const b = el.getBoundingClientRect(); showTip({ pageX: window.scrollX + b.right, pageY: window.scrollY + b.top }, el.dataset.tip); });
+    el.addEventListener("focus", () => { const b = el.getBoundingClientRect(); showTip({ pageX: window.scrollX + b.left + 40, pageY: window.scrollY + b.bottom - 12 }, el.dataset.tip); });
     el.addEventListener("blur", hideTip);
   });
 }
+const tipOf = (k, lines) => `<b>${esc(M.models[k].label)}</b><span>${esc(M.models[k].maker)}, ${esc(M.models[k].access)}</span>${lines.map(l => `<span>${l}</span>`).join("")}`;
 
-// ---------- charts ----------
+// ---------- Charts ----------
 function niceTicks(hi, n) {
+  if (!hi || hi <= 0) return [];
   const step = Math.pow(10, Math.floor(Math.log10(hi / n)));
   const unit = [1, 2, 2.5, 5, 10].map(f => f * step).find(u => hi / u <= n) || step * 10;
   const out = [];
@@ -695,245 +831,201 @@ function niceTicks(hi, n) {
   return out;
 }
 
-// Vertical bars, best first, value above each bar, name under it. Bars are 4px-rounded at the data end only.
-function bars(el, items, opts = {}) {
-  const { fmt, lower = false, height = 230, max, labelKey = "short", note, limit } = opts;
-  if (!items.length) { el.innerHTML = `<p class="na">${note || (filtering() ? "No model in this chart matches the filter." : "No data for these models.")}</p>`; return; }
-  items = items.slice().sort((a, b) => lower ? a.v - b.v : b.v - a.v).slice(0, limit ?? items.length);
-  const w = Math.max(el.clientWidth, 200), top = 22, bottom = 40, plotH = height - top - bottom;
-  if (w / items.length < 64) return hbars(el, items, opts);
-  const hi = max ?? Math.max(...items.map(d => Math.max(d.v, d.w ?? 0))) * 1.12;
-  const slot = w / items.length, bw = Math.min(64, slot * 0.62), y = v => top + plotH * (1 - v / hi);
-  // Full names only when every one fits its slot (about 7px per character at 12.5px); otherwise short names.
-  const key = labelKey === "label" && items.some(d => M.models[d.k].label.length * 7 + 12 > slot) ? "short" : labelKey;
-  let s = `<svg class="chart" viewBox="0 0 ${w} ${height}" role="img" aria-label="${esc(items.map(d => `${M.models[d.k].label} ${fmt(d.v)}`).join(", "))}">`;
-  s += niceTicks(hi, 4).map(t => `<line x1="0" x2="${w}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/>`).join("");
-  s += `<line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)"/>`;
+// Ranked bars. One neutral series: the maker's color is the small key before each name.
+function ranked(el, items, { fmt, lower = false, max, limit = 0, maxCols = 3, note }) {
+  if (!items.length) { el.innerHTML = `<p class="na">${note || (filtering() ? "No model matches the filter." : "No data yet.")}</p>`; return; }
+  items = items.slice().sort((a, b) => lower ? a.v - b.v : b.v - a.v);
+  const total = items.length;
+  if (limit && total > limit) items = items.slice(0, limit);
+  const w = Math.max(el.clientWidth, 240), gap = 40, rh = 24;
+  const cols = Math.max(1, Math.min(maxCols, Math.floor((w + gap) / 340), Math.ceil(items.length / 6)));
+  const cw = (w - gap * (cols - 1)) / cols, per = Math.ceil(items.length / cols);
+  const nameW = Math.min(cw * 0.48, 42 + 6.6 * Math.max(...items.map(d => M.models[d.k].short.length)));
+  const valW = 10 + 7.2 * Math.max(...items.map(d => fmt(d.v).length));
+  const vmax = Math.max(...items.map(d => d.v));
+  const hi = (max ?? Math.min(Math.max(...items.map(d => d.w ?? d.v)), vmax * 2.4)) || 1;
+  const x0 = nameW, x1 = cw - valW, X = v => x0 + (x1 - x0) * Math.min(v, hi) / hi;
+  let s = `<svg class="chart" viewBox="0 0 ${w} ${per * rh}" height="${per * rh}" role="img" aria-label="Ranked bar chart">`;
+  for (let c = 0; c < cols; c++) s += `<line x1="${c * (cw + gap) + x0}" x2="${c * (cw + gap) + x0}" y1="0" y2="${Math.min(per, items.length - c * per) * rh}" stroke="var(--rule-2)"/>`;
   items.forEach((d, i) => {
-    const cx = slot * i + slot / 2, x0 = cx - bw / 2, yt = y(d.v), r = Math.min(4, (y(0) - yt) / 2);
-    const m = M.models[d.k];
-    const tipHtml = `<b>${esc(m.label)}</b><span>${esc(m.maker)}, ${esc(m.access)}</span><span>${fmt(d.v)}${d.w != null ? `, 95th percentile ${fmt(d.w)}` : ""}</span>`;
-    s += `<g class="bar" tabindex="0" data-tip="${esc(tipHtml)}">
-      <rect x="${x0 - 6}" y="${top}" width="${bw + 12}" height="${plotH}" fill="transparent"/>
-      <path d="M${x0} ${y(0)}V${yt + r}Q${x0} ${yt} ${x0 + r} ${yt}H${x0 + bw - r}Q${x0 + bw} ${yt} ${x0 + bw} ${yt + r}V${y(0)}Z" fill="${color(d.k)}"/>
-      ${d.w != null ? `<line x1="${cx}" x2="${cx}" y1="${yt}" y2="${y(d.w)}" stroke="var(--muted)" stroke-width="1"/><line x1="${cx - bw / 4}" x2="${cx + bw / 4}" y1="${y(d.w)}" y2="${y(d.w)}" stroke="var(--muted)" stroke-width="2"/>
-` : ""}
-      ${d.w != null ? `<text x="${x0 + bw + 6}" y="${yt + 4}" font-size="13" font-weight="600" fill="var(--ink)">${fmt(d.v)}</text>`
-        : `<text x="${cx}" y="${yt - 7}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${fmt(d.v)}</text>`}
-      <text x="${cx}" y="${y(0) + 18}" text-anchor="middle" font-size="12.5" fill="var(--ink-2)">${esc(m[key])}</text>
+    const c = Math.floor(i / per), ox = c * (cw + gap), y = (i % per) * rh, m = M.models[d.k], mid = y + rh / 2;
+    const whisk = d.w != null ? `<line x1="${ox + X(d.v)}" x2="${ox + X(d.w)}" y1="${mid}" y2="${mid}" stroke="var(--bar)"/>${d.w <= hi ? `<line x1="${ox + X(d.w)}" x2="${ox + X(d.w)}" y1="${mid - 3.5}" y2="${mid + 3.5}" stroke="var(--bar)"/>` : ""}` : "";
+    s += `<g tabindex="0" data-tip="${esc(tipOf(d.k, [fmt(d.v) + (d.w != null ? `, 95th percentile ${fmt(d.w)}` : "")]))}">
+      <rect class="hit" x="${ox - 4}" y="${y}" width="${cw + 8}" height="${rh}"/>
+      <text x="${ox + 15}" y="${mid + 4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${i + 1}</text>
+      <rect x="${ox + 22}" y="${mid - 4}" width="8" height="8" fill="${color(d.k)}"/>
+      <text class="nm" x="${ox + 36}" y="${mid + 4}" font-size="13" fill="var(--ink)">${esc(m.short)}</text>
+      <rect x="${ox + x0}" y="${mid - 3}" width="${Math.max(1, X(d.v) - x0)}" height="6" fill="var(--bar)"/>${whisk}
+      <text x="${ox + cw}" y="${mid + 4}" text-anchor="end" font-size="13" font-weight="${i === 0 ? 600 : 400}" fill="var(--ink)">${fmt(d.v)}</text>
     </g>`;
   });
-  el.innerHTML = s + "</svg>";
+  el.innerHTML = s + "</svg>" + (limit && total > limit ? `<p class="more-rows na">${limit} of ${total} shown.</p>` : "");
   wireTips(el);
 }
 
-// Horizontal bars for charts with more models than vertical slots can label: name, bar, value. Items arrive sorted.
-function hbars(el, items, { fmt, max }) {
-  const w = Math.max(el.clientWidth, 200), rowH = 22, gap = 7, valW = 64;
-  const nameW = Math.min(150, Math.max(...items.map(d => M.models[d.k].short.length)) * 7.4 + 10);
-  const h = items.length * (rowH + gap), x0 = nameW, x1 = w - valW;
-  const hi = max ?? Math.max(...items.map(d => Math.max(d.v, d.w ?? 0))) * 1.05;
-  const X = v => x0 + (x1 - x0) * Math.min(v, hi) / hi;
-  let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(items.map(d => `${M.models[d.k].label} ${fmt(d.v)}`).join(", "))}">`;
-  items.forEach((d, i) => {
-    const m = M.models[d.k], y = i * (rowH + gap), xe = X(d.v), r = Math.min(4, (xe - x0) / 2);
-    const tipHtml = `<b>${esc(m.label)}</b><span>${esc(m.maker)}, ${esc(m.access)}</span><span>${fmt(d.v)}${d.w != null ? `, 95th percentile ${fmt(d.w)}` : ""}</span>`;
-    s += `<g class="bar" tabindex="0" data-tip="${esc(tipHtml)}">
-      <rect x="0" y="${y - 2}" width="${w}" height="${rowH + 4}" fill="transparent"/>
-      <text x="${nameW - 10}" y="${y + rowH / 2 + 4.5}" text-anchor="end" font-size="12.5" fill="var(--ink-2)">${esc(m.short)}</text>
-      <rect x="${x0}" y="${y + 3}" width="${x1 - x0}" height="${rowH - 6}" rx="3" fill="var(--grid)"/>
-      <path d="M${x0} ${y + 3}H${xe - r}Q${xe} ${y + 3} ${xe} ${y + 3 + r}V${y + rowH - 3 - r}Q${xe} ${y + rowH - 3} ${xe - r} ${y + rowH - 3}H${x0}Z" fill="${color(d.k)}"/>
-      ${d.w != null ? `<line x1="${xe}" x2="${X(d.w)}" y1="${y + rowH / 2}" y2="${y + rowH / 2}" stroke="var(--muted)"/><line x1="${X(d.w)}" x2="${X(d.w)}" y1="${y + 5}" y2="${y + rowH - 5}" stroke="var(--muted)" stroke-width="2"/>` : ""}
-      <text x="${w}" y="${y + rowH / 2 + 4.5}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">${fmt(d.v)}</text>
-    </g>`;
-  });
-  el.innerHTML = s + "</svg>";
-  wireTips(el);
-}
-
-// Index (y) against a cost-like measure (x, lower is better), with the attractive quadrant and the Pareto line.
 function scatter(el, pts, { xFmt, xLabel, note }) {
-  if (pts.length < 2) { el.innerHTML = `<p class="na">${note}</p>`; return; }
-  const w = Math.max(el.clientWidth, 260), h = 300, L = 44, Rt = 16, T = 14, B = 44;
-  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-  const xHi = Math.max(...xs) * 1.15, yLo = Math.max(0, Math.floor((Math.min(...ys) - 5) / 10) * 10), yHi = Math.min(100, Math.ceil((Math.max(...ys) + 5) / 10) * 10);
-  const X = v => L + (w - L - Rt) * v / xHi, Y = v => T + (h - T - B) * (1 - (v - yLo) / (yHi - yLo));
-  const mid = a => (Math.min(...a) + Math.max(...a)) / 2;
-  const mx = mid(xs), my = mid(ys);
-  // Pareto front: walking from cheapest to dearest, keep each point that beats every cheaper one on the index.
+  if (pts.length < 2) { el.innerHTML = `<p class="na">${filtering() ? "No model matches the filter." : note}</p>`; return; }
+  const w = Math.max(el.clientWidth, 260), h = 320, L = 30, Rt = 12, T = 10, B = 40;
   let best = -Infinity;
-  const front = pts.slice().sort((a, b) => a.x - b.x).filter(p => p.y > best && (best = p.y, true));
-  let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(pts.map(p => `${M.models[p.k].label}: index ${p.y.toFixed(1)}, ${xFmt(p.x)}`).join("; "))}">`;
-  s += `<rect x="${L}" y="${T}" width="${X(mx) - L}" height="${Y(my) - T}" fill="var(--good)"/>`;
-  for (let t = yLo; t <= yHi; t += 10) s += `<line x1="${L}" x2="${w - Rt}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${t}</text>`;
-  niceTicks(xHi, 4).forEach(t => { s += `<text x="${X(t)}" y="${h - B + 18}" text-anchor="middle" font-size="12" fill="var(--muted)">${xFmt(t)}</text>`; });
-  s += `<line x1="${L}" x2="${w - Rt}" y1="${h - B}" y2="${h - B}" stroke="var(--axis)"/><line x1="${L}" x2="${L}" y1="${T}" y2="${h - B}" stroke="var(--axis)"/>`;
-  s += `<text x="${(L + w - Rt) / 2}" y="${h - 6}" text-anchor="middle" font-size="12.5" fill="var(--ink-2)">${xLabel}</text>`;
-  s += `<text x="${L + 8}" y="${T + 16}" font-size="12" fill="var(--ink-2)">Most attractive</text>`;
-  if (front.length > 1) s += `<polyline points="${front.map(p => `${X(p.x)},${Y(p.y)}`).join(" ")}" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="5 4"/>`;
-  const placed = pts.map(p => ({ x0: X(p.x) - 9, x1: X(p.x) + 9, y0: Y(p.y) - 9, y1: Y(p.y) + 9 }));  // dots block labels too
+  const front = pts.slice().sort((a, b) => a.x - b.x || b.y - a.y).filter(p => p.y > best && (best = p.y, true));
+  const low = pts.filter(p => p.y < 60 && !front.includes(p)), cut = low.length > 0 && low.length <= pts.length * 0.2;
+  if (cut) pts = pts.filter(p => !low.includes(p));
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const xHi = Math.max(...xs) * 1.12 || 1, yLo = cut ? 60 : Math.max(0, Math.floor((Math.min(...ys) - 1) / 10) * 10), yHi = Math.min(100, Math.ceil((Math.max(...ys) + 2) / 10) * 10);
+  const X = v => L + (w - L - Rt) * v / xHi, Y = v => T + (h - T - B) * (1 - (v - yLo) / (yHi - yLo));
+  const named = new Set([...front, ...pts.slice().sort((a, b) => b.y - a.y).slice(0, 4)].map(p => p.k));
+  let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Scatter plot: ${esc(xLabel)}">`;
+  for (let t = yLo; t <= yHi; t += (yHi - yLo > 40 ? 10 : 5)) s += `<line x1="${L}" x2="${w - Rt}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${t}</text>`;
+  s += `<line x1="${L}" x2="${w - Rt}" y1="${h - B}" y2="${h - B}" stroke="var(--rule-2)"/>`;
+  [0, ...niceTicks(xHi, 5)].forEach(t => { s += `<line x1="${X(t)}" x2="${X(t)}" y1="${h - B}" y2="${h - B + 4}" stroke="var(--rule-2)"/><text x="${X(t)}" y="${h - B + 17}" text-anchor="${t === 0 ? "start" : "middle"}" font-size="12" fill="var(--muted)">${t === 0 ? "0" : xFmt(t)}</text>`; });
+  s += `<text x="${w - Rt}" y="${h - 4}" text-anchor="end" font-size="12" fill="var(--ink-2)">${xLabel}</text><text x="${L}" y="${h - 4}" font-size="12" fill="var(--ink-2)">Index</text>`;
+  if (front.length > 1) s += `<polyline points="${front.map(p => `${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1"/>`;
+  const placed = pts.map(p => ({ x0: X(p.x) - 7, x1: X(p.x) + 7, y0: Y(p.y) - 7, y1: Y(p.y) + 7 }));
   const hit = b => placed.some(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
-  const leads = [];  // leader lines already drawn; later labels must not cover them
-  const crosses = (l, b) => Array.from({ length: 9 }, (_, i) => [l.x1 + (l.x2 - l.x1) * i / 8, l.y1 + (l.y2 - l.y1) * i / 8]).some(([x, y]) => x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1);
+  let marks = "";
   pts.slice().sort((a, b) => b.y - a.y).forEach(p => {
-    const m = M.models[p.k], cx = X(p.x), cy = Y(p.y), tw = m.short.length * 7.6 + 4;
-    const spots = [[cx + 12, cy + 4, "start"], [cx - 12, cy + 4, "end"], [cx - tw / 2, cy - 13, "start"], [cx - tw / 2, cy + 22, "start"]]
-      .map(([x, y, a]) => ({ x, y, a }));
-    // Crowded dots get a label farther out, joined to the dot by a leader line.
-    for (const r of [30, 46, 62, 80, 100]) for (const deg of [-30, 30, -150, 150, -60, 60, -120, 120, -90, 90]) {
-      const t = deg * Math.PI / 180, lx = cx + r * Math.cos(t), ly = cy + r * Math.sin(t), right = Math.cos(t) > 0;
-      spots.push({ x: lx + (right ? 3 : -3), y: ly + 4, a: right ? "start" : "end", lead: { x1: cx + 8 * Math.cos(t), y1: cy + 8 * Math.sin(t), x2: lx, y2: ly } });
+    const m = M.models[p.k], cx = X(p.x), cy = Y(p.y), tw = m.short.length * 6.3 + 4;
+    let spot = null;
+    if (named.has(p.k)) {
+      spot = [[cx + 9, cy + 4, "start"], [cx - 9, cy + 4, "end"], [cx - tw / 2, cy - 10, "start"], [cx - tw / 2, cy + 19, "start"]]
+        .map(([x, y, a]) => ({ x, y, a, b: a === "end" ? { x0: x - tw, x1: x, y0: y - 11, y1: y + 3 } : { x0: x, x1: x + tw, y0: y - 11, y1: y + 3 } }))
+        .find(o => o.b.x0 >= L && o.b.x1 <= w - 2 && o.b.y0 >= T - 4 && o.b.y1 <= h - B && !hit(o.b));
+      if (spot) placed.push(spot.b);
     }
-    // A leader must not pass over another dot, and its label keeps clear of other dots, so it can't be misread.
-    // Dots drawn on top of this one (same cost, near-equal index) don't count: every leader would start over them.
-    const others = pts.filter(q => q !== p).map(q => [X(q.x), Y(q.y)]).filter(([qx, qy]) => Math.hypot(qx - cx, qy - cy) > 6);
-    const nearSeg = ({ x1, y1, x2, y2 }, [qx, qy]) => { const dx = x2 - x1, dy = y2 - y1, t = Math.max(0, Math.min(1, ((qx - x1) * dx + (qy - y1) * dy) / (dx * dx + dy * dy))); return Math.hypot(x1 + t * dx - qx, y1 + t * dy - qy) < 10; };
-    const clear = o => !o.lead || (!others.some(q => nearSeg(o.lead, q)) && !others.some(([qx, qy]) => qx > o.b.x0 - 9 && qx < o.b.x1 + 9 && qy > o.b.y0 - 9 && qy < o.b.y1 + 9));
-    const spot = spots.map(o => ({ ...o, b: o.a === "end" ? { x0: o.x - tw, x1: o.x, y0: o.y - 12, y1: o.y + 3 } : { x0: o.x, x1: o.x + tw, y0: o.y - 12, y1: o.y + 3 } }))
-      .find(o => o.b.x0 >= L && o.b.x1 <= w - 2 && o.b.y0 >= T && (!o.lead || o.b.y1 <= h - B) && !hit(o.b) && !leads.some(l => crosses(l, o.b)) && clear(o));
-    if (spot) placed.push(spot.b);
-    if (spot && spot.lead) leads.push(spot.lead);
-    const lead = spot && spot.lead ? `<line x1="${spot.lead.x1}" y1="${spot.lead.y1}" x2="${spot.lead.x2}" y2="${spot.lead.y2}" stroke="var(--muted)" stroke-width="1"/>` : "";
-    const tipHtml = `<b>${esc(m.label)}</b><span>Index ${p.y.toFixed(1)}</span><span>${xFmt(p.x)}</span>`;
-    s += `<g class="pt" tabindex="0" data-tip="${esc(tipHtml)}"><circle cx="${cx}" cy="${cy}" r="14" fill="transparent"/>${lead}
-      <circle cx="${cx}" cy="${cy}" r="7" fill="${color(p.k)}" stroke="var(--surface)" stroke-width="2"/>
-      ${spot ? `<text x="${spot.x}" y="${spot.y}" text-anchor="${spot.a}" font-size="13" font-weight="600" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" style="paint-order:stroke">${esc(m.short)}</text>` : ""}</g>`;
+    marks += `<g tabindex="0" data-tip="${esc(tipOf(p.k, [`Index ${p.y.toFixed(1)}`, xFmt(p.x)]))}"><circle cx="${cx}" cy="${cy}" r="12" fill="transparent"/>
+      <circle cx="${cx}" cy="${cy}" r="4.5" fill="${color(p.k)}" stroke="var(--bg)" stroke-width="1.5"/>
+      ${spot ? `<text class="nm" x="${spot.x}" y="${spot.y}" text-anchor="${spot.a}" font-size="12.5" fill="var(--ink)">${esc(m.short)}</text>` : ""}</g>`;
   });
-  el.innerHTML = s + "</svg>";
+  el.innerHTML = s + marks + "</svg>" + (cut ? `<p class="more-rows na">The axis starts at 60. Below it: ${low.map(p => `${esc(M.models[p.k].short)} (${p.y.toFixed(1)})`).join(", ")}.</p>` : "");
   wireTips(el);
 }
 
-const fmtIdx = v => v.toFixed(1), fmtMs = v => Math.round(v) + " ms", fmtUsd = v => v === 0 ? "Free" : "$" + (v < 1 ? v.toFixed(3) : v.toFixed(2)), fmtPct = v => v.toFixed(1) + "%";
+// Strips: groups of rows on one shared axis. Each row is a dataset, each tick a model.
+function strips(el, groups, { hi, lower, fmt, unit }) {
+  const axis = [0, 0.25, 0.5, 0.75, 1].map(f => `<span style="left:${100 * f}%">${Math.round(hi * f)}${f === 1 ? unit : ""}</span>`).join("");
+  el.innerHTML = groups.map(g => `<div class="grp"><span>${esc(g.title)}</span><div class="ax" aria-hidden="true">${axis}</div><span>${lower ? "Lowest" : "Highest"}${filtering() ? " shown" : ""}</span></div>` +
+    g.rows.map((r, i) => {
+      const lit = r.pts.filter(p => p.on), top = lit.slice().sort((a, b) => lower ? a.v - b.v : b.v - a.v)[0];
+      return `<div class="strip"><div class="nm">${r.title}<small>${esc(r.sub)}</small></div>
+        <svg data-g="${g.id}" data-r="${i}" tabindex="0" role="img" aria-label="${esc(r.label)}: ${top ? `${fmt(top.v)}, ${esc(M.models[top.k].label)}` : "no model"}"></svg>
+        <div class="best">${top ? `<b>${fmt(top.v)}</b>${esc(M.models[top.k].short)}` : "–"}</div></div>`;
+    }).join("")).join("");
+  el.querySelectorAll("svg").forEach(svg => {
+    const r = groups.find(g => g.id === svg.dataset.g).rows[svg.dataset.r];
+    const w = Math.max(svg.clientWidth, 120), h = 34, X = v => 1 + (w - 2) * Math.min(v, hi) / hi;
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const pts = r.pts.slice().sort((a, b) => a.on - b.on);
+    svg.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => `<line x1="${X(hi * f)}" x2="${X(hi * f)}" y1="0" y2="${h}" stroke="var(--rule)"/>`).join("") +
+      (r.base != null ? `<line x1="${X(r.base)}" x2="${X(r.base)}" y1="4" y2="${h - 4}" stroke="var(--ink-2)" stroke-dasharray="2 2"/>` : "") +
+      pts.map(p => `<rect x="${(X(p.v) - 1).toFixed(1)}" y="${p.on ? 9 : 12}" width="2" height="${p.on ? 16 : 10}" fill="${p.on ? color(p.k) : "var(--rule-2)"}"/>`).join("") +
+      `<rect class="cur" x="0" y="4" width="2" height="26" fill="var(--ink)" visibility="hidden"/>`;
+    const cur = svg.querySelector(".cur"), order = r.pts.slice().sort((a, b) => lower ? a.v - b.v : b.v - a.v);
+    const point = px => {
+      const pool = r.pts.some(p => p.on) ? r.pts.filter(p => p.on) : r.pts;
+      return pool.reduce((a, p) => Math.abs(X(p.v) - px) < Math.abs(X(a.v) - px) ? p : a, pool[0]);
+    };
+    const show = (p, e) => {
+      if (!p) return;
+      cur.setAttribute("x", (X(p.v) - 1).toFixed(1)); cur.setAttribute("visibility", "visible");
+      showTip(e, tipOf(p.k, [`${fmt(p.v)}, ${ordinal(1 + order.findIndex(o => o.v === p.v))} of ${order.length}`]));
+    };
+    svg.addEventListener("mousemove", e => { const b = svg.getBoundingClientRect(); show(point((e.clientX - b.left) * w / b.width), e); });
+    svg.addEventListener("mouseleave", () => { cur.setAttribute("visibility", "hidden"); hideTip(); });
+    svg.addEventListener("focus", () => { const b = svg.getBoundingClientRect(), p = order.find(o => o.on) || order[0]; if (p) show(p, { pageX: window.scrollX + b.left + X(p.v) * b.width / w, pageY: window.scrollY + b.bottom - 10 }); });
+    svg.addEventListener("blur", () => { cur.setAttribute("visibility", "hidden"); hideTip(); });
+  });
+}
 
-// ---------- headline and leader tiles: always the whole board ----------
+// ---------- Render ----------
+const textRanking = () => charted().filter(k => index(k) != null).sort(byDesc(index));
+const visionRanking = () => vruns().filter(k => vindex(k) != null).sort(byDesc(vindex));
+
 function render() {
   readUrl();
-  $("stamp").textContent = `Updated ${date(updated())}. ${runs().length} model runs across ${suites("all").length} text datasets` + (vruns().length ? ` and ${vsuites().length} image datasets.` : ".");
+  const sha = Object.values(R).map(r => r.data_sha256).find(Boolean);
+  const calls = Math.max(...runs().map(k => R[k].cost?.calls || 0));
+  $("facts").innerHTML = `<dt>Updated</dt><dd>${date(updated())}</dd>
+    <dt>Runs</dt><dd>${runs().length} from ${new Set(runs().map(k => M.models[k].maker)).size} makers</dd>
+    <dt>Datasets</dt><dd>${suites("all").length} text, ${vsuites().length} image</dd>` +
+    (sha ? `<dt>Data lock</dt><dd><code>sha256 ${sha.slice(0, 12)}</code></dd>` : "");
   $("foot-updated").textContent = `Last run ${date(updated())}`;
-  renderShell();
-  $("legend").innerHTML = [...new Set(charted().map(k => M.models[k].series))].map(sr => `<li><i style="background:var(--s${sr}, var(--muted))"></i>${esc(M.series[sr] || M.models[charted().find(k => M.models[k].series === sr)].maker)}</li>`).join("");
-  if (unlisted().length) $("leaderboard").insertAdjacentHTML("beforeend", `<p class="na">Not shown: ${unlisted().map(esc).join(", ")}. Add an entry to site/meta.json to include a run.</p>`);
-  renderChips(); renderRoadmap(); renderHeadline(); renderTiles();
+  $("board-lock").innerHTML = sha ? `Data lock <code>${sha.slice(0, 12)}</code>` : "";
+  if (calls) $("run-cost-sub").textContent = `USD for all ${calls.toLocaleString("en")} text cases, as billed or at list price.`;
+  const series = [...new Set(charted().map(k => M.models[k].series))].sort((a, b) => a - b);
+  $("legend").innerHTML = series.map(sr => `<li><i style="background:var(--s${sr}, var(--s9))"></i>${esc(M.series[sr] || M.models[charted().find(k => M.models[k].series === sr)].maker)}</li>`).join("") +
+    `<li class="base"><i></i>Best constant answer</li>`;
+  renderChips(); renderRoadmap(); renderLeaders();
   applyFilter();
-  watchNav();
 }
 
-function textRanking() { return charted().filter(k => index(k) != null).sort(byDesc(index)); }
-function visionRanking() { return vruns().filter(k => vindex(k) != null).sort(byDesc(vindex)); }
-const who = k => `${M.models[k].maker} ${M.models[k].label}`;
-
-function renderHeadline() {
+function renderLeaders() {
   const t = textRanking(), v = visionRanking();
-  if (!t.length) { $("headline").textContent = "No model has run every dataset yet."; return; }
-  $("headline").textContent =
-    !v.length ? `${who(t[0])} leads the System One Index.`
-    : t[0] === v[0] ? `${who(t[0])} leads both the System One Index and the Vision Index.`
-    : `${who(t[0])} leads the System One Index. On images, ${who(v[0])} leads the Vision Index.`;
-}
-
-function renderTiles() {
-  const t = textRanking(), v = visionRanking(), n = suites("all").length;
-  const tile = (href, k, label, value, unit, ctx) => `<a class="tile" href="${href}"><div class="k">${label}</div>
-    <div class="who">${logo(k)}<span>${esc(M.models[k].label)}</span></div>
-    <div class="v">${value}${unit ? `<small>${unit}</small>` : ""}</div><div class="ctx">${ctx}</div></a>`;
+  const full = charted().filter(k => index(k) != null);
+  const byEce = full.slice().sort((a, b) => R[a].all.ece - R[b].all.ece);
+  const paid = full.filter(k => per1k(k) > 0).sort((a, b) => per1k(a) - per1k(b));
+  const fig = (href, k, label, value, unit, ctx) => `<a href="${href}"><div class="k">${label}</div>
+    <div class="v">${value}${unit ? `<small>${unit}</small>` : ""}</div>
+    <div class="who">${logo(k)}<span>${esc(M.models[k].label)}</span></div><div class="ctx">${ctx}</div></a>`;
   const out = [];
-  if (t.length) {
-    let best = 0, tied = 0;
-    for (const s of suites("all")) {
-      const vs = charted().map(k => val(k, s)).filter(x => x != null), top = Math.max(...vs);
-      if (val(t[0], s) === top) { best++; if (vs.filter(x => x === top).length > 1) tied++; }
-    }
-    const lead = t[1] ? `${(index(t[0]) - index(t[1])).toFixed(1)} ahead of ${esc(M.models[t[1]].label)}. ` : "";
-    out.push(tile("#index", t[0], "System One Index · text", fmtIdx(index(t[0])), "of 100",
-      `${lead}Best on ${best} of ${n} datasets${tied ? `, ${tied} of them shared` : ""}.`));
-  }
-  if (v.length) {
-    const lead = v[1] ? `${(vindex(v[0]) - vindex(v[1])).toFixed(1)} ahead of ${esc(M.models[v[1]].label)}. ` : "";
-    const tl = t[0], vr = v.indexOf(tl);
-    const textLeader = !tl || tl === v[0] ? "" : vr >= 0 ? `${esc(M.models[tl].label)}, the text leader, is ${ordinal(vr + 1)} (${fmtIdx(vindex(tl))}).` : `${esc(M.models[tl].label)}, the text leader, doesn't read images.`;
-    out.push(tile("#vision", v[0], "Vision Index · images", fmtIdx(vindex(v[0])), "of 100", lead + textLeader));
-  }
-  const fast = charted().filter(k => !local(k) && R[k].latency_ms).sort((a, b) => R[a].latency_ms.p50 - R[b].latency_ms.p50);
-  if (fast.length) out.push(tile("#calibration", fast[0], "Fastest API model · text", Math.round(R[fast[0]].latency_ms.p50), "ms median",
-    fast[1] ? `Next: ${esc(M.models[fast[1]].label)}, ${fmtMs(R[fast[1]].latency_ms.p50)}. Timed from a cloud server; yours will differ.` : ""));
-  const paid = charted().filter(k => per1k(k) > 0).sort((a, b) => per1k(a) - per1k(b));
-  const free = charted().filter(k => per1k(k) === 0);
-  if (paid.length) out.push(tile("#tradeoffs", paid[0], "Cheapest paid model · text", fmtUsd(per1k(paid[0])), "per 1,000 calls",
-    `Index ${fmtIdx(index(paid[0]) ?? 0)}.` + (free.length ? ` ${free.map(k => esc(M.models[k].label)).join(", ")} ran on a free tier.` : "")));
-  $("tiles").innerHTML = out.join("");
+  if (t.length) out.push(fig("#index", t[0], "System One Index", fmtIdx(index(t[0])), "", t[1] ? `${(index(t[0]) - index(t[1])).toFixed(1)} ahead of ${esc(M.models[t[1]].short)}` : "&nbsp;"));
+  if (v.length) out.push(fig("#vision", v[0], "Vision Index", fmtIdx(vindex(v[0])), "", v[1] ? `${(vindex(v[0]) - vindex(v[1])).toFixed(1)} ahead of ${esc(M.models[v[1]].short)}` : "&nbsp;"));
+  if (byEce.length) out.push(fig("#calibration", byEce[0], "Lowest calibration error", fmtPct(100 * R[byEce[0]].all.ece), "", `Log loss ${fmtDec3(R[byEce[0]].all.nll)}`));
+  if (paid.length) out.push(fig("#tradeoffs", paid[0], "Lowest paid cost", fmtUsd(per1k(paid[0])), "per 1,000 calls", `Index ${fmtIdx(index(paid[0]))}`));
+  $("leaders").innerHTML = out.join("");
 }
 
 function renderChips() {
   const t = textRanking();
   const rank = k => { const i = t.indexOf(k); return i < 0 ? 999 : i; };
   const ms = [...new Set(runs().sort((a, b) => rank(a) - rank(b)).map(k => M.models[k].maker))];
-  $("maker-chips").innerHTML = ms.map(m => {
-    const k = runs().find(x => M.models[x].maker === m);
-    return `<button type="button" data-maker="${esc(m)}" aria-pressed="false">${logo(k, "sm")}${esc(m)}</button>`;
-  }).join("");
+  $("maker-chips").innerHTML = ms.map(m => `<button type="button" data-maker="${esc(m)}" aria-pressed="false">${makerLogo(m, "sm")}${esc(m)}</button>`).join("");
   $("maker-chips").querySelectorAll("button").forEach(b => b.onclick = () => {
     makers.has(b.dataset.maker) ? makers.delete(b.dataset.maker) : makers.add(b.dataset.maker);
     applyFilter();
   });
 }
 
-// ---------- charts that follow the filter ----------
 function draw() {
   hideTip();
-  const vis = charted().filter(shown);
+  const all = charted(), vis = all.filter(shown);
   const full = vis.filter(k => index(k) != null);
   const timed = full.filter(k => R[k].latency_ms && !local(k));
-  bars($("mini-index"), full.map(k => ({ k, v: index(k) })), { fmt: fmtIdx, max: 100, height: 200, limit: 5 });
-  bars($("mini-latency"), timed.map(k => ({ k, v: R[k].latency_ms.p50 })), { fmt: fmtMs, lower: true, height: 200, limit: 5 });
-  bars($("mini-cost"), full.filter(k => per1k(k) != null).map(k => ({ k, v: per1k(k) })), { fmt: fmtUsd, lower: true, height: 200, limit: 5 });
+  const n = suites(indexSet).length;
+  $("index-sub").textContent = `Mean accuracy over ${indexSet === "all" ? `all ${n} text datasets` : `the ${n} ${indexSet} datasets`}, equal weight. Higher is better.`;
+  ranked($("chart-index"), vis.filter(k => index(k, indexSet) != null).map(k => ({ k, v: index(k, indexSet) })), { fmt: fmtIdx, max: 100 });
 
-  const setName = { all: "all 16 datasets", English: `the ${suites("English").length} English datasets`, Arabic: `the ${suites("Arabic").length} Arabic datasets` }[indexSet];
-  $("index-title").textContent = indexSet === "all" ? "All datasets" : `${indexSet} datasets`;
-  $("index-sub").textContent = `Mean accuracy across ${setName}, equal weight per dataset. Higher is better.`;
-  bars($("chart-index"), vis.filter(k => index(k, indexSet) != null).map(k => ({ k, v: index(k, indexSet) })), { fmt: fmtIdx, max: 100, height: 300, labelKey: "label" });
+  scatter($("chart-vs-latency"), timed.map(k => ({ k, x: R[k].latency_ms.p50, y: index(k) })), { xFmt: fmtMs, xLabel: "Median latency per call", note: "Needs two timed API models." });
+  scatter($("chart-vs-cost"), full.filter(k => per1k(k) != null).map(k => ({ k, x: per1k(k), y: index(k) })), { xFmt: fmtUsd, xLabel: "USD per 1,000 calls", note: "Needs two priced models." });
 
-  scatter($("chart-vs-latency"), timed.map(k => ({ k, x: R[k].latency_ms.p50, y: index(k) })),
-    { xFmt: fmtMs, xLabel: "Median latency per call", note: "Needs at least two API models with latency." });
-  scatter($("chart-vs-cost"), full.filter(k => per1k(k) != null).map(k => ({ k, x: per1k(k), y: index(k) })),
-    { xFmt: fmtUsd, xLabel: "USD per 1,000 calls", note: "Needs at least two priced models." });
+  const lim = { limit: topRows, maxCols: 1, lower: true };
+  ranked($("chart-nll"), full.map(k => ({ k, v: R[k].all.nll })), { fmt: fmtDec3, ...lim });
+  ranked($("chart-ece"), full.map(k => ({ k, v: 100 * R[k].all.ece })), { fmt: fmtPct, ...lim });
+  ranked($("chart-latency"), timed.map(k => ({ k, v: R[k].latency_ms.p50, w: R[k].latency_ms.p95 })), { fmt: fmtMs, ...lim });
+  ranked($("chart-run-cost"), full.filter(k => R[k].cost?.usd != null).map(k => ({ k, v: R[k].cost.usd })), { fmt: fmtUsd, ...lim });
 
-  bars($("chart-ece"), full.map(k => ({ k, v: 100 * R[k].all.ece })), { fmt: fmtPct, lower: true, labelKey: "label" });
-  bars($("chart-latency"), timed.map(k => ({ k, v: R[k].latency_ms.p50, w: R[k].latency_ms.p95 })), { fmt: fmtMs, lower: true, labelKey: "label" });
-  bars($("chart-run-cost"), full.filter(k => R[k].cost?.usd != null).map(k => ({ k, v: R[k].cost.usd })), { fmt: fmtUsd, lower: true, labelKey: "label" });
-  bars($("chart-tokens"), full.filter(k => R[k].cost?.calls).map(k => ({ k, v: R[k].cost.input_tokens / R[k].cost.calls })), { fmt: v => Math.round(v).toLocaleString("en"), lower: true, labelKey: "label" });
-
-  // One shared calibration axis for every dataset chart, rounded up to the next 10 points and never below 50.
-  const eceMax = Math.max(50, 10 * Math.ceil(10 * Math.max(...suites("all").flatMap(s => charted().map(k => val(k, s, "ece") ?? 0)))));
-  let html = "";
-  for (const lang of M.languages) {
-    const ss = suites(lang);
-    if (!ss.length) continue;
-    html += `<p class="group-title">${lang}</p><div class="multiples">` + ss.map(s => `<div class="card"><h3>${benchTitle(s, M.suites[s].label)}</h3><p class="sub">${esc(M.suites[s].task)}, n=${R[charted().find(k => val(k, s) != null)]["suite:" + s].n}</p><div data-suite="${s}"></div></div>`).join("") + "</div>";
-  }
-  $("multiples").innerHTML = html;
-  document.querySelectorAll("#multiples [data-suite]").forEach(el => {
-    const s = el.dataset.suite;
-    bars(el, vis.filter(k => val(k, s) != null).map(k => ({ k, v: 100 * val(k, s, metric) })),
-      metric === "acc" ? { fmt: fmtIdx, max: 100, height: 190 } : { fmt: fmtPct, lower: true, height: 190, max: eceMax });
-  });
+  const eceMax = Math.max(20, 10 * Math.ceil(10 * Math.max(...suites("all").flatMap(s => all.map(k => val(k, s, "ece") ?? 0)))));
+  const stripOpts = metric === "acc" ? { hi: 100, lower: false, fmt: fmtIdx, unit: "" } : { hi: eceMax, lower: true, fmt: fmtPct, unit: "%" };
+  strips($("strips"), M.languages.map(lang => ({ id: lang, title: `${lang}, ${suites(lang).length} ${suites(lang).length === 1 ? "dataset" : "datasets"}`, rows: suites(lang).map(s => {
+    const first = all.find(k => val(k, s) != null);
+    return { label: M.suites[s].label, title: benchTitle(s, M.suites[s].label), sub: `${M.suites[s].task}, n=${first ? R[first]["suite:" + s].n : 0}`,
+      base: metric === "acc" && M.suites[s].constant != null ? 100 * M.suites[s].constant : null,
+      pts: all.filter(k => val(k, s, metric) != null).map(k => ({ k, v: 100 * val(k, s, metric), on: shown(k) })) };
+  }) })).filter(g => g.rows.length), stripOpts);
   drawVision();
 }
 
-// ---------- vision ----------
 function drawVision() {
   const all = vruns(), ks = all.filter(shown);
   $("vision").hidden = !all.length;
   if (!all.length) return;
-  $("vision-index-sub").textContent = `Mean accuracy across the ${vsuites().length} image datasets, equal weight per dataset. Box questions are scored on their own, below. Higher is better.`;
-  bars($("chart-vision-index"), ks.filter(k => vindex(k) != null).map(k => ({ k, v: vindex(k) })), { fmt: fmtIdx, max: 100, height: 260, labelKey: "label" });
-  $("vision-multiples").innerHTML = vsuites().map(s => {
-    const n = vval(all.find(k => vval(k, s) != null), s, "n");
-    return `<div class="card"><h3>${benchTitle(s, M.vision.suites[s].label)}</h3><p class="sub">${esc(M.vision.suites[s].task)}, n=${n}</p><div data-vsuite="${s}"></div></div>`;
-  }).join("");
-  document.querySelectorAll("#vision-multiples [data-vsuite]").forEach(el => {
-    const s = el.dataset.vsuite;
-    bars(el, ks.filter(k => vval(k, s) != null).map(k => ({ k, v: 100 * vval(k, s) })), { fmt: fmtIdx, max: 100, height: 190 });
-  });
+  $("vision-index-sub").textContent = `Mean accuracy over the ${vsuites().length} image datasets, equal weight. Box questions are scored apart.`;
+  ranked($("chart-vision-index"), ks.filter(k => vindex(k) != null).map(k => ({ k, v: vindex(k) })), { fmt: fmtIdx, max: 100 });
+  strips($("vision-strips"), [{ id: "vision", title: `Image datasets, ${vsuites().length}`, rows: vsuites().map(s => {
+    const sm = M.vision.suites[s], first = all.find(k => vval(k, s) != null);
+    return { label: sm.label, title: benchTitle(s, sm.label), sub: `${sm.task}, n=${first ? vval(first, s, "n") : 0}`,
+      base: sm.constant != null ? 100 * sm.constant : null,
+      pts: all.filter(k => vval(k, s) != null).map(k => ({ k, v: 100 * vval(k, s), on: shown(k) })) };
+  }) }], { hi: 100, lower: false, fmt: fmtIdx, unit: "" });
 }
 
 function renderVisionTables() {
@@ -941,56 +1033,63 @@ function renderVisionTables() {
   if (!all.length) return;
   const ks = all.filter(shown);
   const name = k => `<div class="model">${logo(k)}<span><b>${highlight(M.models[k].label)}</b><small>${highlight(M.models[k].maker)}</small></span></div>`;
-  const pct = v => v == null ? '<span class="na">–</span>' : (100 * v).toFixed(1);
+  const dash = '<span class="na">–</span>';
+  const pct = v => v == null ? dash : (100 * v).toFixed(1);
   const gap = (t, i) => {
-    if (t == null || i == null) return '<span class="na">–</span>';
+    if (t == null || i == null) return dash;
     const d = Math.round(1000 * (i - t)) / 10;
     return d === 0 ? "0.0" : `${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}`;
   };
   const none = cols => `<tr class="empty"><td colspan="${cols}">No vision run matches the filter.</td></tr>`;
   const byIdx = ks.slice().sort((a, b) => (vindex(b) ?? 0) - (vindex(a) ?? 0));
   const pairs = vsuites().filter(s => M.vision.suites[s].text);
-  $("vision-gap").innerHTML = `<thead><tr><th scope="col">Model</th>${pairs.map(s => `<th scope="col">${esc(M.vision.suites[s].short)}, text</th><th scope="col">As image</th><th scope="col">Gap</th>`).join("")}</tr></thead><tbody>` +
+  $("vision-gap").innerHTML = `<thead><tr><th scope="col" rowspan="2">Model</th>${pairs.map(s => `<th scope="colgroup" colspan="3" class="grp-h">${esc(M.vision.suites[s].short)}</th>`).join("")}</tr><tr>${pairs.map(() => `<th scope="col" class="sub-h">Text</th><th scope="col" class="sub-h">Image</th><th scope="col" class="sub-h">Gap</th>`).join("")}</tr></thead><tbody>` +
     (byIdx.map(k => `<tr><td>${name(k)}</td>${pairs.map(s => { const t = val(k, M.vision.suites[s].text), i = vval(k, s); return `<td>${pct(t)}</td><td>${pct(i)}</td><td>${gap(t, i)}</td>`; }).join("")}</tr>`).join("") || none(1 + 3 * pairs.length)) + "</tbody>";
 
   const boxSuites = Object.keys(M.vision.box || {});
   const boxedAll = all.filter(k => boxSuites.some(s => vval(k, s) != null)), boxed = boxedAll.filter(shown);
-  $("box-sub").textContent = `${boxSuites.map(s => `${M.vision.box[s].label}: ${M.vision.box[s].task.toLowerCase()}`).join("; ")}. A box counts as right when it overlaps the labelled box by at least half (IoU of 0.5 or more). Only ${boxedAll.map(k => M.models[k].label).join(", ") || "no model yet"} answers Box questions; every other model rejects them.`;
-  $("vision-box").innerHTML = `<thead><tr><th scope="col">Model</th><th scope="col">Right (IoU ≥ 0.5)</th><th scope="col">Mean IoU</th><th scope="col">Mean confidence</th><th scope="col">Calibration error</th></tr></thead><tbody>` +
+  $("box-sub").textContent = `${boxSuites.map(s => `${M.vision.box[s].label}: ${M.vision.box[s].task.toLowerCase()}`).join("; ")}. Right at IoU ≥ 0.5. Answered by ${boxedAll.map(k => M.models[k].label).join(", ") || "no model yet"}.`;
+  $("vision-box").innerHTML = `<thead><tr><th scope="col">Model</th><th scope="col">IoU ≥ 0.5</th><th scope="col">Mean IoU</th><th scope="col">Mean confidence</th><th scope="col">Calibration error</th></tr></thead><tbody>` +
     (boxed.flatMap(k => boxSuites.filter(s => vval(k, s) != null).map(s => `<tr><td>${name(k)}</td><td>${pct(vval(k, s))}%</td><td>${vval(k, s, "mean_iou").toFixed(2)}</td><td>${pct(vval(k, s, "mean_conf"))}%</td><td>${fmtPct(100 * vval(k, s, "ece"))}</td></tr>`)).join("") || none(5)) + "</tbody>";
 
-  $("vision-cost").innerHTML = `<thead><tr><th scope="col">Model</th><th scope="col">Calibration error</th><th scope="col">Median latency</th><th scope="col">Per 1,000 calls</th><th scope="col">Input tokens per call</th></tr></thead><tbody>` +
-    (byIdx.map(k => { const r = V[k], c = vper1k(k); return `<tr><td>${name(k)}</td><td>${r.all ? fmtPct(100 * r.all.ece) : "–"}</td><td>${r.latency_ms ? fmtMs(r.latency_ms.p50) : "–"}</td><td>${c != null ? fmtUsd(c) : '<span class="na">–</span>'}</td><td>${r.cost?.calls ? Math.round(r.cost.input_tokens / r.cost.calls).toLocaleString("en") : "–"}</td></tr>`; }).join("") || none(5)) + "</tbody>";
+  $("vision-cost").innerHTML = `<thead><tr><th scope="col">Model</th><th scope="col">Calibration error</th><th scope="col">Median latency</th><th scope="col">Cost per 1,000</th><th scope="col">Input tokens per call</th></tr></thead><tbody>` +
+    (byIdx.map(k => { const r = V[k], c = vper1k(k); return `<tr><td>${name(k)}</td><td>${r.all ? fmtPct(100 * r.all.ece) : dash}</td><td>${r.latency_ms ? fmtMs(r.latency_ms.p50) : dash}</td><td>${c != null ? fmtUsd(c) : dash}</td><td>${r.cost?.calls ? Math.round(r.cost.input_tokens / r.cost.calls).toLocaleString("en") : dash}</td></tr>`; }).join("") || none(5)) + "</tbody>";
 
-  // The vision note says plainly where the text leader lands here, so the two indexes never read as contradicting.
-  const noImg = (M.vision.no_image || []).filter(k => M.models[k]).map(k => M.models[k].label);
   const t = textRanking(), v = visionRanking(), vr = v.indexOf(t[0]);
-  const order = !t.length || !v.length ? "" : t[0] === v[0] ? `${M.models[v[0]].label} leads both indexes. `
-    : `The two indexes rank models differently: ${M.models[v[0]].label} leads here, while ${M.models[t[0]].label}, which leads the System One Index, ${vr >= 0 ? `is ${ordinal(vr + 1)} on images` : "doesn't read images"}. `;
-  $("vision-note").textContent = `${all.length} models on OpenRouter's Decisions API accept images, and run 5 image datasets in English and Arabic with the same request body. ` +
-    (noImg.length ? `${noImg.join(", ")} reject image input, so they have no vision score. ` : "") + order +
-    "The Vision Index is kept apart from the System One Index, so models without image input aren't penalised there.";
+  const order = !t.length || !v.length ? "" : t[0] === v[0] ? `${M.models[v[0]].label} leads both indexes.`
+    : `${M.models[v[0]].label} leads on images; ${M.models[t[0]].label}, first on text, ${vr >= 0 ? `is ${ordinal(vr + 1)}` : "doesn't read images"}.`;
+  $("vision-note").textContent = `${all.length} models read images, on OpenRouter and on their makers' own APIs. ${order}`;
 }
 
-// ---------- leaderboard ----------
-// Sortable columns. Each knows which way is better, so the first click on it puts the best first.
-const COLS = [
-  { id: "index", label: "Index", hint: "text, 16 datasets", get: x => x.idx, better: "high" },
-  { id: "en", label: "English", hint: "8 datasets", get: x => index(x.k, "English"), better: "high" },
-  { id: "ar", label: "Arabic", hint: "7 datasets", get: x => index(x.k, "Arabic"), better: "high" },
-  { id: "vision", label: "Vision Index", hint: "5 image datasets", get: x => vindex(x.k), better: "high" },
-  { id: "ece", label: "Calibration error", hint: "text", get: x => 100 * x.r.all.ece, better: "low" },
-  { id: "lat", label: "Median latency", hint: "text", get: x => x.r.latency_ms?.p50 ?? null, better: "low" },
-  { id: "cost", label: "Cost", hint: "per 1,000 text calls", get: x => per1k(x.k), better: "low" },
-];
+// ---------- Leaderboard ----------
+const LENSES = {
+  overview: [
+    { id: "index", label: "Index", hint: () => `${suites("all").length} text`, get: x => x.idx, better: "high" },
+    { id: "en", label: "English", hint: () => `${suites("English").length} datasets`, get: x => index(x.k, "English"), better: "high" },
+    { id: "ar", label: "Arabic", hint: () => `${suites("Arabic").length} datasets`, get: x => index(x.k, "Arabic"), better: "high" },
+    { id: "vision", label: "Vision", hint: () => `${vsuites().length} image`, get: x => vindex(x.k), better: "high" },
+    { id: "ece", label: "ECE", hint: () => "lower is better", get: x => 100 * x.r.all.ece, better: "low" },
+    { id: "lat", label: "Latency", hint: () => "median", get: x => x.r.latency_ms?.p50 ?? null, better: "low" },
+    { id: "cost", label: "Cost", hint: () => "per 1,000 calls", get: x => per1k(x.k), better: "low" },
+  ],
+  prob: [
+    { id: "index", label: "Index", hint: () => "accuracy", get: x => x.idx, better: "high" },
+    { id: "nll", label: "NLL", hint: () => "lower", get: x => x.r.all.nll, better: "low" },
+    { id: "brier", label: "Brier", hint: () => "lower", get: x => x.r.all.brier, better: "low" },
+    { id: "ece", label: "ECE", hint: () => "lower", get: x => 100 * x.r.all.ece, better: "low" },
+    { id: "auroc", label: "AUROC", hint: () => "higher", get: x => x.r.all.conf_auroc, better: "high" },
+    { id: "cov50", label: "Acc @ 50%", hint: () => "top half by confidence", get: x => 100 * x.r.all.acc_at_50cov, better: "high" },
+  ],
+};
 let sortBy = "index", sortDir = "desc";
 const expanded = new Set();
 
 function renderBoard() {
-  const all = suites("all").length;
-  COLS[1].hint = `${suites("English").length} datasets`; COLS[2].hint = `${suites("Arabic").length} datasets`; COLS[0].hint = `text, ${all} datasets`; COLS[3].hint = `${vsuites().length} image datasets`;
-  $("board").querySelector("thead").innerHTML = `<tr><th scope="col" class="rank">#</th><th scope="col">Model</th>${COLS.map(c =>
-    `<th scope="col"${c.id === sortBy ? ` aria-sort="${sortDir === "desc" ? "descending" : "ascending"}"` : ""}><button type="button" data-sort="${c.id}">${c.label}</button><small>${c.hint}</small></th>`).join("")}</tr>`;
+  const COLS = LENSES[boardLens];
+  if (!COLS.some(c => c.id === sortBy)) { sortBy = COLS[0].id; sortDir = COLS[0].better === "high" ? "desc" : "asc"; }
+  const allSuites = suites("all").length;
+  $("board").querySelector("thead").innerHTML = `<tr><th scope="col" class="rank"></th><th scope="col">Model</th>${COLS.map(c =>
+    `<th scope="col"${c.id === sortBy ? ` aria-sort="${sortDir === "desc" ? "descending" : "ascending"}"` : ""}><button type="button" data-sort="${c.id}">${c.label}</button><small>${c.hint()}</small></th>`).join("")}</tr>`;
   $("board").querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
     const c = COLS.find(x => x.id === b.dataset.sort);
     if (sortBy === c.id) sortDir = sortDir === "desc" ? "asc" : "desc";
@@ -1001,140 +1100,204 @@ function renderBoard() {
   const col = COLS.find(c => c.id === sortBy);
   const cmp = (a, b) => {
     const va = col.get(a), vb = col.get(b);
-    if (va == null && vb == null) return (b.idx ?? 100 * b.r.all.acc) - (a.idx ?? 100 * a.r.all.acc);
+    if (va == null && vb == null) return (b.idx ?? 0) - (a.idx ?? 0);
     if (va == null) return 1;
     if (vb == null) return -1;
     return sortDir === "desc" ? vb - va : va - vb;
   };
   const rows = runs().filter(shown).map(k => ({ k, m: M.models[k], r: R[k], cover: Object.keys(R[k]).filter(x => x.startsWith("suite:")).length, idx: index(k) }));
   const topText = textRanking()[0], topVision = visionRanking()[0];
+  const bestNll = charted().filter(k => index(k) != null).sort((a, b) => R[a].all.nll - R[b].all.nll)[0];
   const noImage = new Set(M.vision?.no_image || []);
   const cell = (label, html) => `<td data-label="${label}">${html}</td>`;
   const dash = '<span class="na">–</span>';
+  const bar = (v, top) => `<span class="idx${top ? " top" : ""}">${fmtIdx(v)}<i style="--w:${Math.min(100, v).toFixed(1)}%"></i></span>`;
+
   const line = (x, rank) => {
-    const c = per1k(x.k), vi = vindex(x.k), isOpen = expanded.has(x.k);
-    const bar = (v, k, top) => `<span class="idx${top ? " top1" : ""}">${fmtIdx(v)}<span style="--w:${v.toFixed(1)}%;--c:${color(k)}"></span></span>`;
+    const isOpen = expanded.has(x.k);
+    const cells = boardLens === "overview"
+      ? [
+          cell("Index", x.idx != null ? bar(x.idx, x.k === topText) : dash),
+          cell("English", index(x.k, "English") != null ? fmtIdx(index(x.k, "English")) : dash),
+          cell("Arabic", index(x.k, "Arabic") != null ? fmtIdx(index(x.k, "Arabic")) : dash),
+          cell("Vision", vindex(x.k) != null ? bar(vindex(x.k), x.k === topVision) : `<span class="na">${noImage.has(x.k) ? "Text only" : "Not run"}</span>`),
+          cell("ECE", fmtPct(100 * x.r.all.ece)),
+          cell("Latency", x.r.latency_ms ? fmtMs(x.r.latency_ms.p50) + (local(x.k) ? '<span class="tag">local</span>' : "") : dash),
+          cell("Cost", per1k(x.k) != null ? fmtUsd(per1k(x.k)) : `<span class="na">${local(x.k) ? "Local" : "–"}</span>`),
+        ].join("")
+      : [
+          cell("Index", x.idx != null ? bar(x.idx, x.k === topText) : dash),
+          cell("NLL", `<span class="${x.k === bestNll ? "top" : ""}">${fmtDec3(x.r.all.nll)}</span>`),
+          cell("Brier", fmtDec3(x.r.all.brier)),
+          cell("ECE", fmtPct(100 * x.r.all.ece)),
+          cell("AUROC", x.r.all.conf_auroc != null ? fmtDec3(x.r.all.conf_auroc) : dash),
+          cell("Acc @ 50%", fmtPct(100 * x.r.all.acc_at_50cov)),
+        ].join("");
     return `<tr class="row${x.m.chart === false ? " dim" : ""}" data-k="${esc(x.k)}">
       <td class="rank">${rank ?? ""}</td>
-      <td><div class="model"><button type="button" class="more" aria-expanded="${isOpen}" aria-controls="d-${esc(x.k)}">${logo(x.k)}<span><b>${highlight(x.m.label)}${x.m.tag ? `<span class="tag">${esc(x.m.tag)}</span>` : ""}${idTag(x.k)}${flagTag(x.k)}</b><small>${highlight(x.m.maker)}, ${highlight(x.m.access)}${x.r.all.failed ? `<span class="fail">${x.r.all.failed.toLocaleString("en")} failed, counted wrong</span>` : ""}</small></span></button></div></td>
-      ${cell("Index", x.idx != null ? bar(x.idx, x.k, x.k === topText) : dash)}
-      ${cell("English", index(x.k, "English") != null ? fmtIdx(index(x.k, "English")) : dash)}
-      ${cell("Arabic", index(x.k, "Arabic") != null ? fmtIdx(index(x.k, "Arabic")) : dash)}
-      ${cell("Vision Index", vi != null ? bar(vi, x.k, x.k === topVision) : `<span class="na">${noImage.has(x.k) ? "No image input" : "Not run"}</span>`)}
-      ${cell("Calibration error", fmtPct(100 * x.r.all.ece))}
-      ${cell("Median latency", x.r.latency_ms ? fmtMs(x.r.latency_ms.p50) + (local(x.k) ? '<span class="tag">local</span>' : "") : dash)}
-      ${cell("Cost per 1,000 calls", c != null ? fmtUsd(c) : `<span class="na">${local(x.k) ? "Local" : "Not reported"}</span>`)}
+      <td><div class="model"><button type="button" class="more" aria-expanded="${isOpen}" aria-controls="d-${esc(x.k)}">${logo(x.k)}<span><b>${highlight(x.m.label)}${x.m.tag ? `<span class="tag">${esc(x.m.tag)}</span>` : ""}${idTag(x.k)}${flagTag(x.k)}</b><small>${highlight(x.m.maker)}, ${highlight(x.m.access)}${x.r.all.failed ? ` <span class="fail">${x.r.all.failed.toLocaleString("en")} failed</span>` : ""}</small></span></button></div></td>
+      ${cells}
     </tr>` + (isOpen ? `<tr class="detail" id="d-${esc(x.k)}"><td colspan="${COLS.length + 2}">${detail(x)}</td></tr>` : "");
   };
+
   const group = (rs, title) => rs.length ? `<tr class="group"><td colspan="${COLS.length + 2}">${title}</td></tr>` + rs.map(x => line(x)).join("") : "";
   const cur = rows.filter(x => x.m.chart !== false);
-  const main = cur.filter(x => x.cover === all).sort(cmp);
+  const main = cur.filter(x => x.cover === allSuites).sort(cmp);
   const html = main.map((x, i) => line(x, i + 1)).join("") +
-    group(cur.filter(x => x.cover < all).sort(cmp), "Ran only some of the datasets") +
-    group(rows.filter(x => x.m.chart === false).sort(cmp), "Earlier runs and retired models, kept for reference");
-  $("board").querySelector("tbody").innerHTML = html || `<tr class="empty"><td colspan="${COLS.length + 2}">No model matches “${esc(query.trim())}”${makers.size ? ` from ${[...makers].map(esc).join(" or ")}` : ""}. <button type="button" class="filter-status" data-clear style="color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline">Clear the filter</button></td></tr>`;
+    group(cur.filter(x => x.cover < allSuites).sort(cmp), "Ran only some datasets") +
+    group(rows.filter(x => x.m.chart === false).sort(cmp), "Earlier runs and retired models");
+  $("board").querySelector("tbody").innerHTML = html || `<tr class="empty"><td colspan="${COLS.length + 2}">No model matches. <button type="button" class="link" data-clear>Clear the filter</button></td></tr>`;
   $("board").querySelectorAll("tr.row").forEach(tr => tr.onclick = e => {
     if (e.target.closest("a")) return;
     const k = tr.dataset.k;
     expanded.has(k) ? expanded.delete(k) : expanded.add(k);
     renderBoard();
-    $("board").querySelector(`tr.row[data-k="${CSS.escape(k)}"] .more`)?.focus({ preventScroll: true });
   });
 }
 
-// One model's run: where it came from, then every dataset with its rank among the charted models.
 function detail(x) {
   const m = x.m, cmpSet = charted();
   const rankIn = (get, k) => { const vs = cmpSet.map(get).filter(v => v != null); const me = get(k); return { r: 1 + vs.filter(v => v > me).length, n: vs.length, best: me === Math.max(...vs) }; };
-  const li = (label, v, rk) => `<li class="${rk.best ? "best" : ""}"><span>${esc(label)}</span><span><b>${(100 * v).toFixed(1)}</b><em>${ordinal(rk.r)}/${rk.n}</em></span></li>`;
+  const li = (label, v, rk, high) => `<li class="${rk.best ? "best" : ""}"><span>${label}</span><span><b>${high ? `<mark>${(100 * v).toFixed(1)}</mark>` : (100 * v).toFixed(1)}</b><em>${ordinal(rk.r)}/${rk.n}</em></span></li>`;
+  const anyHigh = Object.keys(FLAGS[x.k] || {}).length > 0;
   const text = Object.keys(M.suites).filter(s => val(x.k, s) != null)
-    .map(s => li(M.suites[s].label + (M.suites[s].lang !== "English" && !M.suites[s].label.includes(M.suites[s].lang) ? ` (${M.suites[s].lang})` : "") + (inDomain(x.k).includes(s) ? ", in-domain" : "") + (FLAGS[x.k]?.[s] != null ? ", unusually high" : ""), val(x.k, s), rankIn(k => val(k, s), x.k))).join("");
+    .map(s => li(esc(M.suites[s].label) + (inDomain(x.k).includes(s) ? "<sup>†</sup>" : ""), val(x.k, s), rankIn(k => val(k, s), x.k), FLAGS[x.k]?.[s] != null)).join("");
+  const key = [inDomain(x.k).length ? "† In-domain: trained on another split of this dataset." : "", anyHigh ? "<mark>Marked</mark> scores are unusually high for this model." : ""].filter(Boolean).join(" ");
   const wo = inDomain(x.k).length ? indexWithout(x.k) : null;
   const vis = V?.[x.k] ? vsuites().filter(s => vval(x.k, s) != null)
-    .map(s => li(M.vision.suites[s].label, vval(x.k, s), rankIn(k => vruns().includes(k) ? vval(k, s) : null, x.k))).join("") : "";
-  const box = V?.[x.k] ? Object.keys(M.vision?.box || {}).filter(s => vval(x.k, s) != null)
-    .map(s => `<li><span>${esc(M.vision.box[s].label)} boxes, right</span><span><b>${(100 * vval(x.k, s)).toFixed(1)}</b><em>IoU ${vval(x.k, s, "mean_iou").toFixed(2)}</em></span></li>`).join("") : "";
+    .map(s => li(esc(M.vision.suites[s].label), vval(x.k, s), rankIn(k => vruns().includes(k) ? vval(k, s) : null, x.k))).join("") : "";
   const noImage = (M.vision?.no_image || []).includes(x.k);
-  return `<div class="detail-grid">
-    <div><h4>This run</h4><dl>
+  return `<div class="drawer">
+    <div><h4>Run</h4><dl>
       <dt>Model id</dt><dd><code>${esc(m.slug)}</code></dd>
-      <dt>Maker</dt><dd>${esc(m.maker)}</dd>
-      <dt>Runs on</dt><dd>${esc(m.access)}</dd>
       <dt>Run date</dt><dd>${date(m.run)}</dd>
-      <dt>Latency</dt><dd>${esc(m.latency)}${x.r.latency_ms ? `, ${fmtMs(x.r.latency_ms.p50)} median, ${fmtMs(x.r.latency_ms.p95)} 95th percentile` : ""}</dd>
-      <dt>Accuracy</dt><dd>${(100 * x.r.all.acc).toFixed(1)}% over all ${x.r.all.n.toLocaleString("en")} questions</dd>
-      <dt>Datasets</dt><dd>${x.cover} of ${suites("all").length} text${V?.[x.k] ? `, ${vsuites().filter(s => vval(x.k, s) != null).length} of ${vsuites().length} image` : ""}</dd>
-      ${wo ? `<dt>In-domain</dt><dd>${esc(inDomain(x.k).map(s => M.suites[s].label).join(", "))}. ${esc(m.in_domain_source || "")}${wo.v != null ? ` Without them: ${fmtIdx(wo.v)} over ${wo.n} datasets, ${ordinal(wo.r)} of ${wo.of} on the same datasets.` : ""}</dd>` : ""}
-    </dl>${m.note ? `<p>${esc(m.note)}</p>` : ""}${PAGES[x.k] ? `<p><a href="${esc(PAGES[x.k])}">Full results page and comparisons →</a></p>` : ""}</div>
-    <div><h4>Text datasets, accuracy and rank</h4><ul>${text}</ul></div>
-    <div class="vision-only"><h4>Image datasets</h4>${vis || box ? `<ul>${vis}${box}</ul>` : `<p>${noImage ? "Rejects image input, so it has no vision score." : "Not run on the vision track."}</p>`}</div>
+      <dt>NLL, Brier</dt><dd>${fmtDec3(x.r.all.nll)}, ${fmtDec3(x.r.all.brier)}</dd>
+      <dt>Acc @ 50%</dt><dd>${fmtPct(100 * x.r.all.acc_at_50cov)}${x.r.all.conf_auroc != null ? `, AUROC ${fmtDec3(x.r.all.conf_auroc)}` : ""}</dd>
+      <dt>Latency</dt><dd>${esc(m.latency)}${x.r.latency_ms ? `. Median ${fmtMs(x.r.latency_ms.p50)}, 95th percentile ${fmtMs(x.r.latency_ms.p95)}` : ""}</dd>
+      ${wo && wo.v != null ? `<dt>Out of domain</dt><dd>${fmtIdx(wo.v)} over ${wo.n} datasets, ${ordinal(wo.r)} of ${wo.of}</dd>` : ""}
+    </dl>${m.note ? `<p>${esc(m.note)}</p>` : ""}${PAGES[x.k] ? `<p><a href="${esc(PAGES[x.k])}">Model page and head-to-head comparisons</a></p>` : ""}</div>
+    <div><h4>Text datasets, accuracy and rank</h4><ul>${text}</ul>${key ? `<p>${key}</p>` : ""}</div>
+    <div class="one"><h4>Image datasets</h4>${vis ? `<ul>${vis}</ul>` : `<p>${noImage ? "Text only." : "Not run on images."}</p>`}</div>
   </div>`;
 }
 
 function renderMatrix() {
-  const ks = runs().filter(shown);
-  const ranked = charted();  // earlier reference runs are listed but never marked as winners, and the filter never changes who won
-  if (!ks.length) { $("matrix").innerHTML = '<tbody><tr class="empty"><td>No model matches the filter.</td></tr></tbody>'; return; }
-  $("matrix").innerHTML = `<thead><tr><th scope="col">Dataset</th>${ks.map(k => `<th scope="col">${esc(M.models[k].label)}${M.models[k].chart === false ? ` (${esc(M.models[k].tag || "earlier run")})` : ""}</th>`).join("")}</tr></thead><tbody>` +
+  const ks = runs().filter(shown), ranked = charted();
+  if (!ks.length) { $("matrix").innerHTML = '<tbody><tr class="empty"><td>No model matches.</td></tr></tbody>'; return; }
+  $("matrix").innerHTML = `<thead><tr><th scope="col">Dataset</th>${ks.map(k => `<th scope="col" title="${esc(M.models[k].label)}">${esc(M.models[k].short)}</th>`).join("")}</tr></thead><tbody>` +
     suites("all").map(s => {
       const vs = ranked.map(k => val(k, s, metric)).filter(v => v != null);
       const best = metric === "acc" ? Math.max(...vs) : Math.min(...vs);
-      return `<tr><td>${esc(M.suites[s].label)} <span class="na">${M.suites[s].lang}</span></td>${ks.map(k => {
+      return `<tr><td>${esc(M.suites[s].label)}</td>${ks.map(k => {
         const v = val(k, s, metric);
-        return v == null ? '<td class="na">–</td>' : `<td class="${v === best && ranked.includes(k) ? "win" : ""}">${(100 * v).toFixed(1)}${metric === "ece" ? "%" : ""}</td>`;
+        return v == null ? '<td class="na">–</td>' : `<td class="${v === best && ranked.includes(k) ? "win" : ""}">${(100 * v).toFixed(1)}</td>`;
       }).join("")}</tr>`;
     }).join("") + "</tbody>";
 }
 
 function renderRoadmap() {
-  $("road").innerHTML = (M.roadmap || []).map(g => `<div class="card"><h3>${esc(g.title)}</h3><p class="count">${g.items.length} ${g.items.length === 1 ? "entry" : "entries"}</p><ul>${
-    g.items.map(i => `<li><b>${esc(i.name)}</b>${i.access ? `<code>${esc(i.access)}</code>` : ""}<span>${esc(i.note)}</span></li>`).join("")}</ul></div>`).join("");
+  $("road").innerHTML = (M.roadmap || []).map(g => `<div><h3>${esc(g.title)}</h3>${
+    g.items.map(i => `<details><summary>${esc(i.name)}${i.access ? `<code>${esc(i.access)}</code>` : ""}</summary><p>${esc(i.note)}</p></details>`).join("")}</div>`).join("");
 }
 
-// The explorer's maker list and the status bar.
-function renderShell() {
-  const t = textRanking(), rank = k => { const i = t.indexOf(k); return i < 0 ? 999 : i; };
-  const counts = {};
-  runs().forEach(k => { counts[M.models[k].maker] = (counts[M.models[k].maker] || 0) + 1; });
-  const ms = [...new Set(runs().sort((a, b) => rank(a) - rank(b)).map(k => M.models[k].maker))];
-  $("side-count").textContent = ms.length;
-  $("side-makers").innerHTML = ms.map(m => {
-    const k = runs().find(x => M.models[x].maker === m);
-    return `<li><button type="button" data-maker="${esc(m)}" aria-pressed="${makers.has(m)}">${logo(k, "sm")}<span>${esc(m)}</span><em>${counts[m]}</em></button></li>`;
-  }).join("");
-  $("side-makers").querySelectorAll("button").forEach(b => b.onclick = () => {
-    makers.has(b.dataset.maker) ? makers.delete(b.dataset.maker) : makers.add(b.dataset.maker);
-    applyFilter();
-  });
-  const sha = Object.values(R).map(r => r.data_sha256).find(Boolean);
-  $("st-runs").textContent = `${runs().length} runs · ${suites("all").length} text + ${vsuites().length} image datasets`;
-  $("st-data").textContent = sha ? `data ${sha.slice(0, 7)} ✓ locked` : "";
-  $("st-updated").textContent = `updated ${updated()}`;
-  $("board-meta").textContent = `${runs().length} rows · sorted by column`;
+// ---------- v2 Live Board ----------
+const V2_LABELS = {
+  d1_3_ultra: ["d1.3-ultra", "Liquid AI"],
+  d1_2_ultra: ["d1.2-ultra", "Liquid AI"],
+  d1_ultra: ["d1-ultra", "Liquid AI"],
+  glide: ["GLiDE", "Fastino"],
+  drex_max: ["Drex Max", "Nace AI"],
+  drex_v2: ["Drex v2.0", "Nace AI"],
+  msft_d1: ["Microsoft-Decision-1", "Microsoft"],
+  gemini_decision1: ["Gemini Decision 1", "Google"],
+  span02: ["Span-02", "Respan"],
+  pplx_v12: ["Decider V1.2", "Perplexity"],
+  pplx_flash_v12: ["Decider Flash V1.2", "Perplexity"],
+  jev_114: ["Jev 1.14", "TypeSafe"],
+  clef: ["Clef", "Cloudflare"],
+  luna: ["GPT-6 Luna Decisions", "OpenAI"],
+  mammoth1: ["Mammoth 1", "Baseten"],
+  elephant1: ["Elephant 1", "Baseten"],
+  baseline_gpt4o_mini: ["GPT-4o mini (chat baseline)", "OpenAI"],
+  baseline_gpt41_mini: ["GPT-4.1 mini (chat baseline)", "OpenAI"],
+};
+function renderV2Board() {
+  if (!V2RES) return;
+  $("v2-board-block").hidden = false;
+  const ks = Object.keys(V2RES).sort((a, b) => (V2RES[b].indexes?.core_acc ?? -1) - (V2RES[a].indexes?.core_acc ?? -1));
+  const sha = V2RES[ks[0]]?.audit?.vault_sha256 || "";
+  const totalDecs = V2RES[ks[0]]?.all?.n || 0;
+  $("v2-board-sub").innerHTML = `${ks.length} runs (16 decision models + 2 chat baselines) across 17 sealed suites (${totalDecs.toLocaleString("en")} decisions). <code>eval</code> lock <code title="${esc(sha)}">sha256 ${esc(sha.slice(0, 12))}</code>.`;
+  const f1 = v => v == null ? '<span class="na">—</span>' : Number(v).toFixed(1);
+  const fp = v => v == null ? '<span class="na">—</span>' : (100 * v).toFixed(1) + "%";
+  const fm = v => v == null ? '<span class="na">—</span>' : Math.round(v) + " ms";
+  const fc = v => v == null ? '<span class="na">—</span>' : "$" + Number(v).toFixed(3);
+  const head = v2Lens === "core"
+    ? `<tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Core</th><th scope="col">Prob skill</th><th scope="col">Acc @ 80%</th><th scope="col">Agentic</th><th scope="col">Arabic</th><th scope="col">Multi</th><th scope="col">ECE</th><th scope="col">p50 (c=1)</th><th scope="col">Cost / 1k</th></tr>`
+    : `<tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Core</th><th scope="col">Option flip ↓</th><th scope="col">Contrast ↑</th><th scope="col">Neg err ↓</th><th scope="col">Conj viol ↓</th><th scope="col">Batch flip ↓</th><th scope="col">Completion</th></tr>`;
+  const decModels = ks.filter(k => !k.startsWith("baseline_"));
+  const baseModels = ks.filter(k => k.startsWith("baseline_"));
+  const rowHtml = k => {
+    const r = V2RES[k], idx = r.indexes || {}, sig = V2SIG?.models?.[k];
+    const [lbl, mk] = V2_LABELS[k] || [k, ""];
+    const rk = sig ? `${sig.rank_min}–${sig.rank_max}` : "—";
+    const mcell = `<td><b>${esc(lbl)}</b> <small class="na">${esc(mk)}</small></td>`;
+    if (v2Lens === "core") {
+      return `<tr><td class="na">${rk}</td>${mcell}<td><b>${f1(idx.core_acc)}</b></td><td>${f1(idx.core_prob_skill)}</td><td>${f1(idx.core_acc_at_80cov)}%</td><td>${f1(idx.agentic_acc)}</td><td>${f1(idx.arabic_acc)}</td><td>${f1(idx.multilingual_acc)}</td><td>${fp(r.all?.ece)}</td><td>${fm(r.latency_c1_ms?.p50)}</td><td>${fc(r.cost?.usd_per_1k_calls)}</td></tr>`;
+    }
+    const ro = r["suite:robustness_order"] || {}, rc = r["suite:robustness_contrast"] || {}, mc = r["suite:metamorphic_coherence"] || {}, bd = r["suite:batch_drift"] || {};
+    return `<tr><td class="na">${rk}</td>${mcell}<td>${f1(idx.core_acc)}</td><td>${fp(ro.flip_rate)}</td><td>${fp(rc.contrast_acc)}</td><td>${mc.negation_symmetry_err != null ? mc.negation_symmetry_err.toFixed(3) : "—"}</td><td>${fp(mc.conjunction_violation_rate)}</td><td>${fp(bd.batch_flip_rate)}</td><td>${fp(r.all?.completion_rate)}</td></tr>`;
+  };
+  const cols = v2Lens === "core" ? 11 : 9;
+  $("v2-board").querySelector("thead").innerHTML = head;
+  $("v2-board").querySelector("tbody").innerHTML =
+    decModels.map(rowHtml).join("") +
+    (baseModels.length ? `<tr class="grp"><td colspan="${cols}">Plain chat LLM baselines (JSON-mode chat completions on identical cases)</td></tr>` + baseModels.map(rowHtml).join("") : "");
 }
 
-// Marks the nav link of the section on screen.
-function watchNav() {
-  if (!("IntersectionObserver" in window)) return;
-  const links = [...document.querySelectorAll(".top nav a[href^='#'], .tree a[href^='#']")];
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const id = e.target.id;
-    links.forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + id)));
-  }), { rootMargin: "-40% 0px -55% 0px" });
-  document.querySelectorAll("main .section[id]").forEach(s => io.observe(s));
+// ---------- v2 ----------
+// The spec's tracks, and which `track` values in v2_dev.json fall under each.
+const V2_TRACKS = [["Core text and agentic", ["core", "agentic"]], ["Robustness", ["robustness"]], ["Multilingual and Arabic", ["multilingual"]],
+  ["Vision and grounding", ["vision", "vision_box"]], ["Omnimodal, optional", ["omnimodal"]]];
+function renderV2() {
+  if (!V2DEV) { $("v2-dev-code").textContent = "v2_dev.json is not available."; return; }
+  const all = Object.values(V2DEV.suites), total = all.reduce((a, s) => a + s.target_eval_n, 0);
+  const known = new Set(V2_TRACKS.flatMap(t => t[1]));
+  const groups = [...V2_TRACKS, ...[...new Set(all.map(s => s.track))].filter(t => !known.has(t)).map(t => [t, [t]])]
+    .map(([name, keys]) => ({ name, rows: all.filter(s => keys.includes(s.track)) })).filter(g => g.rows.length);
+  $("suites-title").textContent = `${all.length} private suites in ${groups.length} tracks`;
+  $("v2-eval-n").textContent = `${total.toLocaleString("en")} scored cases`;
+  $("suites").innerHTML = `<thead><tr><th scope="col">Suite</th><th scope="col">Tests</th><th scope="col">Language</th><th scope="col">Questions</th><th scope="col">Eval cases</th></tr></thead><tbody>` +
+    groups.map(g => `<tr class="trk"><td colspan="4">${esc(g.name)}, ${g.rows.length} ${g.rows.length === 1 ? "suite" : "suites"}</td><td>${g.rows.reduce((a, o) => a + o.target_eval_n, 0).toLocaleString("en")}</td></tr>` +
+      g.rows.map(s => `<tr><td><b>${esc(s.label)}</b></td><td>${esc(s.description)}</td><td>${esc(s.lang)}</td><td><code>${esc(s.qtypes.join(" "))}</code></td><td>${s.target_eval_n.toLocaleString("en")}</td></tr>`).join("")).join("") +
+    `</tbody><tfoot><tr><td colspan="4">Total</td><td>${total.toLocaleString("en")}</td></tr></tfoot>`;
+
+  const samples = V2DEV.samples || [];
+  $("v2-dev-sub").innerHTML = `${samples.length} cases with the vault's schema and rubric, never scored on the board. <code>dev.lock.json</code> <code title="${esc(V2DEV.dev_lock_sha256)}">sha256 ${esc(V2DEV.dev_lock_sha256.slice(0, 16))}</code>`;
+  const show = idx => {
+    $("v2-dev-list").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+    $("v2-dev-code").textContent = JSON.stringify(samples[idx], null, 2);
+    $("v2-dev-code").scrollTop = 0;
+  };
+  $("v2-dev-list").innerHTML = samples.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${esc(V2DEV.suites[c.suite]?.label || c.suite)}<code>${esc(c.id)}</code></button>`).join("");
+  $("v2-dev-list").querySelectorAll("button").forEach((b, i) => b.onclick = () => show(i));
+  if (samples.length) show(0);
 }
 
-function tabs(id, onPick) {
+// ---------- Controls ----------
+function seg(id, onPick) {
   $(id).querySelectorAll("button").forEach(b => b.onclick = () => {
     $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     onPick(b);
   });
 }
-tabs("index-tabs", b => { indexSet = b.dataset.set; draw(); });
-tabs("metric-tabs", b => { metric = b.dataset.metric; draw(); renderMatrix(); });
-let rz;
-window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => R && draw(), 120); });
+seg("index-tabs", b => { indexSet = b.dataset.set; draw(); });
+seg("metric-tabs", b => { metric = b.dataset.metric; draw(); renderMatrix(); });
+seg("board-lens", b => { boardLens = b.dataset.lens; renderBoard(); });
+seg("v2-lens", b => { v2Lens = b.dataset.v2lens; renderV2Board(); });
+seg("rows-tabs", b => { topRows = Number(b.dataset.rows); draw(); });
+let rz, lastW = window.innerWidth;
+window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rz); rz = setTimeout(() => R && draw(), 140); });
 </script>
 </body>
 </html>
