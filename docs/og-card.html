@@ -1,5 +1,5 @@
-<!-- Source of site/og.png, the 1200x630 link-preview card. The strip is the System One Index of the 39 ranked
-     models on 11 November 2026; update IDX when the board changes, then re-render with headless Chrome. -->
+<!-- Source of site/og.png, the 1200x630 link-preview card. The strip is the v2.0 Private Core Index of the 18 evaluated
+     models (16 System One decision models + 2 JSON-mode chat baselines) on 4 December 2026; update IDX when the board changes, then re-render with headless Chrome. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -13,8 +13,8 @@
   .top { height: 92px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e5e5e2; }
   .brand { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 28px; }
   .url { color: #55575c; }
-  h1 { margin-top: 52px; font: 400 86px/1.04 "IBM Plex Serif", Georgia, serif; letter-spacing: -0.025em; }
-  .sub { margin-top: 24px; font-size: 28px; color: #55575c; }
+  h1 { margin-top: 52px; font: 400 84px/1.04 "IBM Plex Serif", Georgia, serif; letter-spacing: -0.025em; }
+  .sub { margin-top: 24px; font-size: 27px; color: #55575c; }
   .strip { position: absolute; left: 0; right: 0; bottom: 44px; }
   .strip .cap { display: flex; justify-content: space-between; font-size: 20px; color: #84868b; margin-bottom: 8px; }
   .strip .cap b { font-weight: 500; color: #161616; }
@@ -26,26 +26,26 @@
     <div class="top">
       <div class="brand">
         <svg width="40" height="40" viewBox="0 0 26 26"><rect x="1" y="7" width="24" height="12" rx="6" fill="none" stroke="#161616" stroke-width="2"/><rect x="4" y="10" width="13" height="6" rx="3" fill="#161616"/></svg>
-        System One Bench
+        System One Bench v2.0
       </div>
       <div class="url">systemonebench.dev</div>
     </div>
-    <h1>Every decision model,<br>measured the same way.</h1>
-    <p class="sub">Accuracy, calibration, latency and cost on frozen data.</p>
+    <h1>Every decision model,<br>measured on sealed data.</h1>
+    <p class="sub">1,315 private cases, 17 suites, zero data retention.</p>
     <div class="strip">
-      <div class="cap"><span>System One Index, one tick per model</span><span>Highest <b id="top"></b></span></div>
+      <div class="cap"><span>v2.0 Private Core Index, one tick per model (16 decision + 2 chat baselines)</span><span>Highest <b id="top"></b></span></div>
       <svg id="plot" width="1056" height="64" viewBox="0 0 1056 64"></svg>
     </div>
   </div>
 <script>
-  const IDX = [84.7, 84.6, 84.1, 84.1, 83.6, 82.9, 82.9, 82.7, 82.4, 82.3, 82.1, 82.0, 81.9, 81.6, 81.6, 80.3, 79.7, 79.5, 79.3, 79.0, 78.6, 78.4, 78.0, 77.6, 76.8, 76.0, 74.9, 73.3, 71.5, 68.8, 65.9, 65.2, 63.6, 63.6, 61.8, 61.0, 60.4, 50.4, 30.6];
+  const IDX = [94.0, 93.6, 93.5, 93.5, 93.1, 93.0, 92.6, 91.8, 91.8, 91.3, 91.1, 90.5, 90.0, 85.3, 82.1, 79.6, 77.4, 64.5];
   const W = 1056, X = v => 1 + (W - 2) * v / 100, best = Math.max(...IDX);
   document.getElementById("top").textContent = best.toFixed(1);
   document.getElementById("plot").innerHTML =
     [0, 25, 50, 75, 100].map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="40" stroke="#e5e5e2"/><text x="${X(t)}" y="60" font-size="18" fill="#84868b" text-anchor="${t === 0 ? "start" : t === 100 ? "end" : "middle"}">${t}</text>`).join("") +
     `<line x1="0" x2="${W}" y1="40.5" y2="40.5" stroke="#c8c8c4"/>` +
     `<rect x="${X(best) - 7}" y="2" width="14" height="36" fill="#ffe45e"/>` +
-    IDX.map(v => `<rect x="${(X(v) - 1.5).toFixed(1)}" y="6" width="3" height="28" fill="#161616"/>`).join("");
+    IDX.map((v, i) => `<rect x="${(X(v) - 1.5).toFixed(1)}" y="6" width="3" height="28" fill="${i >= 16 ? "#84868b" : "#161616"}"/>`).join("");
 </script>
 </body>
 </html>

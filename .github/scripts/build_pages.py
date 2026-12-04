@@ -19,6 +19,9 @@ OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 SITE = "https://systemonebench.dev"
 R = json.loads((OUT / "results.json").read_text())
 V = json.loads((OUT / "results_vision.json").read_text()) if (OUT / "results_vision.json").exists() else {}
+V2 = json.loads((OUT / "results_v2.json").read_text()) if (OUT / "results_v2.json").exists() else {}
+SIG = json.loads((OUT / "significance.json").read_text()) if (OUT / "significance.json").exists() else {}
+LOCK = json.loads((OUT / "data.lock.json").read_text()) if (OUT / "data.lock.json").exists() else {}
 M = json.loads((OUT / "meta.json").read_text())
 MODELS, SUITES = M["models"], M["suites"]
 VSUITES = (M.get("vision") or {}).get("suites", {})
@@ -204,7 +207,7 @@ dt { color: var(--muted); padding-right: 32px; } dd { overflow-wrap: anywhere; }
 .note { color: var(--ink-2); font-size: 14px; max-width: 80ch; }
 footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
 footer a { color: var(--ink-2); text-decoration: none; } footer a:hover { color: var(--ink); text-decoration: underline; }
-@media (max-width: 620px) { .wrap, .nav-in { padding-left: 16px; padding-right: 16px; } .nav-in { gap: 16px; } header nav { justify-content: flex-end; } header nav a:not(:nth-child(3)) { display: none; } }
+@media (max-width: 620px) { .wrap, .nav-in { padding-left: 16px; padding-right: 16px; } .nav-in { gap: 16px; } header nav { justify-content: flex-end; gap: 14px; } header nav a:not(:nth-child(3)):not(:last-of-type) { display: none; } header nav a:last-of-type { margin-left: 0; } }
 """
 # The same cookieless page-view counter as the main page (see site/index.html).
 ANALYTICS = """<script async src="https://us-assets.i.posthog.com/static/array.js" onload="posthog.init('phc_yCVgdaCDPPpPV77usF3Ar7FmwDY23xfCJaDN7hHSQprt', {api_host: 'https://us.i.posthog.com', cookieless_mode: 'always', person_profiles: 'identified_only', autocapture: false, disable_session_recording: true, capture_pageleave: true})"></script>"""
@@ -247,10 +250,10 @@ def page(path, title, description, body):
 <style>{CSS}</style>
 </head>
 <body>
-<header><div class="nav-in"><a class="mark" href="/">{MARK}System One Bench</a><nav><a href="/#leaderboard">Leaderboard</a><a href="/#datasets">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/#v2-private">v2</a><a href="https://github.com/alilibx/system-one-bench">GitHub</a></nav><button class="theme" id="theme" type="button" aria-label="Switch between light and dark"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button></div></header>
+<header><div class="nav-in"><a class="mark" href="/">{MARK}System One Bench</a><nav><a href="/#leaderboard">Leaderboard</a><a href="/#v1-vs-v2">v1 vs v2</a><a href="/blog/">Blog</a><a href="/benchmarks/">v1 Archive</a><a href="https://github.com/alilibx/system-one-bench">GitHub</a></nav><button class="theme" id="theme" type="button" aria-label="Switch between light and dark"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button></div></header>
 <div class="wrap">
 {body}
-<footer><a href="/">Leaderboard</a><a href="/results.json">results.json</a><a href="https://github.com/alilibx/system-one-bench/blob/main/CONTRIBUTING.md">Rules</a><a href="https://github.com/alilibx/system-one-bench/releases">Releases</a><a href="https://github.com/alilibx/system-one-bench">GitHub</a><a href="https://www.linkedin.com/company/system-one-bench/">LinkedIn</a><span>Results CC BY 4.0</span></footer>
+<footer><a href="/">v2.0 Leaderboard</a><a href="/blog/">Blog</a><a href="/results_v2.json">results_v2.json</a><a href="/results.json">v1 results.json</a><a href="https://github.com/alilibx/system-one-bench/blob/main/CONTRIBUTING.md">Rules</a><a href="https://github.com/alilibx/system-one-bench/releases">Releases</a><a href="https://github.com/alilibx/system-one-bench">GitHub</a><a href="https://www.linkedin.com/company/system-one-bench/">LinkedIn</a><span>Results CC BY 4.0</span></footer>
 </div>
 <script>document.getElementById("theme").addEventListener("click",function(){{var r=document.documentElement;r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{{localStorage.setItem("theme",r.dataset.theme);}}catch(e){{}}}});</script>
 </body>
@@ -576,7 +579,365 @@ def hub_page():
     return page("benchmarks", "Benchmark leaders: System One Bench", description, body)
 
 
+# ---------- Editorial Blog (v2.0 launch post & index) ----------
+V2_META = {
+    "d1_ultra": {"label": "d1-ultra", "maker": "Liquid AI", "v1": "d1_ultra"},
+    "d1_2_ultra": {"label": "d1.2-ultra", "maker": "Liquid AI", "v1": None},
+    "d1_3_ultra": {"label": "d1.3-ultra", "maker": "Liquid AI", "v1": None},
+    "glide": {"label": "GLiDE", "maker": "Fastino", "v1": "glide"},
+    "drex_max": {"label": "Drex Max", "maker": "Nace AI", "v1": "drex_max"},
+    "drex_v2": {"label": "Drex v2.0", "maker": "Nace AI", "v1": "drex_v2"},
+    "msft_d1": {"label": "Microsoft-Decision-1", "maker": "Microsoft", "v1": "msft_d1"},
+    "gemini_decision1": {"label": "Gemini Decision 1", "maker": "Google", "v1": "gemini_decision1"},
+    "span02": {"label": "Span-02", "maker": "Respan", "v1": "span02"},
+    "pplx_v12": {"label": "Decider V1.2", "maker": "Perplexity", "v1": "pplx_v12"},
+    "pplx_flash_v12": {"label": "Decider Flash V1.2", "maker": "Perplexity", "v1": "pplx_flash_v12"},
+    "jev_114": {"label": "Jev 1.14", "maker": "TypeSafe", "v1": "or_jev_114"},
+    "clef": {"label": "Clef", "maker": "Cloudflare", "v1": "clef"},
+    "luna": {"label": "GPT-6 Luna Decisions", "maker": "OpenAI", "v1": "luna"},
+    "mammoth1": {"label": "Mammoth 1", "maker": "Baseten", "v1": "mammoth1"},
+    "elephant1": {"label": "Elephant 1", "maker": "Baseten", "v1": "elephant1"},
+    "baseline_gpt4o_mini": {"label": "GPT-4o mini", "maker": "OpenAI", "v1": None, "baseline": True},
+    "baseline_gpt41_mini": {"label": "GPT-4.1 mini", "maker": "OpenAI", "v1": None, "baseline": True},
+}
+
+
+def logo_maker(mk):
+    if mk in LOGOS:
+        return f'<span class="logo" title="{e(mk)}"><img src="/{e(LOGOS[mk])}" alt="" loading="lazy"></span>'
+    w = mk.split()
+    return f'<span class="logo mono" aria-hidden="true">{e((w[0][0] + w[1][0] if len(w) > 1 else w[0][:2]).upper())}</span>'
+
+
+BLOG_CSS = """<style>
+.post-head { max-width: 72ch; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px; font-size: 13.5px; color: var(--muted); }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.share-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font: 500 13px/1.3 var(--sans); color: var(--ink); background: none; border: 1px solid var(--rule-2); border-radius: 2px; text-decoration: none; cursor: pointer; }
+.share-btn:hover { border-color: var(--ink); }
+.share-btn.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.share-btn.pri:hover { opacity: 0.88; }
+.blog-media { margin: 36px 0 0; max-width: 820px; border: 1px solid var(--rule-2); border-radius: 2px; overflow: hidden; background: #131313; }
+.blog-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.blog-media figcaption { padding: 9px 14px; font-size: 13px; color: var(--ink-2); background: var(--wash); border-top: 1px solid var(--rule); }
+.prose { max-width: 68ch; font-size: 15.5px; line-height: 1.68; }
+.prose p { margin: 16px 0 0; color: var(--ink); }
+.prose h2 { margin: 52px 0 12px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.prose h3 { font: 500 16px/1.3 var(--sans); margin: 28px 0 8px; color: var(--ink); }
+.prose ul { margin: 14px 0 0; padding-left: 20px; }
+.prose li { margin: 8px 0; color: var(--ink); }
+.prose li b { font-weight: 600; }
+.prose blockquote { margin: 22px 0; padding: 10px 18px; border-left: 2px solid var(--ink); background: var(--wash); color: var(--ink-2); font-size: 14.5px; }
+.prose pre { margin: 18px 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--rule-2); border-radius: 2px; overflow-x: auto; font: 12.5px/1.6 var(--mono); }
+.wide-block { margin: 24px 0 8px; }
+.wide-cap { font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 80ch; }
+tr.sep td { padding: 10px 0 6px; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule-2); background: var(--wash); padding-left: 10px; }
+.hl-cell { background: var(--hl); color: var(--hl-ink); padding: 1px 5px; border-radius: 2px; font-weight: 600; }
+.shift-up { color: #0b6e4f; font-weight: 600; }
+.shift-dn { color: #b3261a; font-weight: 600; }
+.shift-eq { color: var(--muted); }
+:root[data-theme="dark"] .shift-up { color: #34d399; }
+:root[data-theme="dark"] .shift-dn { color: #ff7b6b; }
+.post-list { margin-top: 32px; border-top: 1px solid var(--ink); }
+.post-item { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.post-item:hover .post-title { text-decoration: underline; text-underline-offset: 4px; }
+.post-date { font-size: 13px; color: var(--muted); padding-top: 4px; }
+.post-title { font: 400 24px/1.2 var(--serif); color: var(--ink); letter-spacing: -.01em; }
+.post-summary { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); max-width: 66ch; }
+.post-tags { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 620px) { .post-item { grid-template-columns: 1fr; } }
+</style>"""
+
+
+def blog_pages():
+    if not V2:
+        return []
+    ordered = sorted(V2.keys(), key=lambda k: (V2[k].get("indexes") or {}).get("core_acc") or -1, reverse=True)
+    dec_models = [k for k in ordered if not V2_META.get(k, {}).get("baseline")]
+    base_models = [k for k in ordered if V2_META.get(k, {}).get("baseline")]
+    sig_models = (SIG.get("models") or {})
+    eval_lock = ((LOCK.get("splits") or {}).get("eval") or {})
+    canary_lock = ((LOCK.get("splits") or {}).get("canary") or {})
+    eval_sha = (eval_lock.get("sha256") or "80bb0791faeb")[:12]
+    canary_sha = (canary_lock.get("sha256") or "aaef89bde586")[:12]
+    n_cases = eval_lock.get("n_cases", 1315)
+    n_questions = eval_lock.get("n_questions", 3360)
+    n_canary = canary_lock.get("n_cases", 204)
+
+    def v2_row(k):
+        d = V2[k]
+        ix = d.get("indexes") or {}
+        sm = sig_models.get(k) or {}
+        m = V2_META.get(k, {"label": k, "maker": "Other"})
+        rk = f"{sm['rank_min']}–{sm['rank_max']}" if sm.get("rank_min") is not None else "–"
+        opt_flip = (d.get("suite:robustness_order") or {}).get("flip_rate")
+        b_flip = (d.get("suite:batch_drift") or {}).get("batch_flip_rate")
+        ece = (d.get("all") or {}).get("ece")
+        comp = (d.get("all") or {}).get("completion_rate")
+        c1 = (d.get("latency_c1_ms") or {}).get("p50")
+        cost = (d.get("cost") or {}).get("usd_per_1k_calls")
+        comp_note = f' <small>({100 * comp:.1f}% done)</small>' if comp is not None and comp < 0.999 else ""
+        return (
+            f'<tr>'
+            f'<td>{rk}</td>'
+            f'<td class="m">{logo_maker(m["maker"])}<b>{e(m["label"])}</b> <small>{e(m["maker"])}</small>{comp_note}</td>'
+            f'<td class="best">{fidx(ix["core_acc"])}</td>'
+            f'<td>{fidx(ix["core_prob_skill"])}</td>'
+            f'<td>{fidx(ix["core_acc_at_80cov"])}%</td>'
+            f'<td>{fidx(ix["agentic_acc"])}</td>'
+            f'<td>{fidx(ix["arabic_acc"])}</td>'
+            f'<td>{fpct(100 * ece) if ece is not None else "–"}</td>'
+            f'<td>{fpct(100 * opt_flip) if opt_flip is not None else "–"}</td>'
+            f'<td>{fpct(100 * b_flip) if b_flip is not None else "–"}</td>'
+            f'<td>{fms(c1) if c1 is not None else "–"}</td>'
+            f'<td>{fusd(cost) if cost is not None else "–"}</td>'
+            f'</tr>'
+        )
+
+    v2_rows = "".join(v2_row(k) for k in dec_models)
+    if base_models:
+        v2_rows += '<tr class="sep"><td colspan="12">Plain chat LLM baselines (JSON mode, same frozen cases &amp; ZDR)</td></tr>'
+        v2_rows += "".join(v2_row(k) for k in base_models)
+
+    # 14-model v1 Public vs v2.0 Private rank-shift table
+    shared = [k for k in dec_models if V2_META.get(k, {}).get("v1") and V2_META[k]["v1"] in R and index(V2_META[k]["v1"]) is not None]
+    v1_order = sorted(shared, key=lambda k: index(V2_META[k]["v1"]), reverse=True)
+    v2_order = sorted(shared, key=lambda k: V2[k]["indexes"]["core_acc"], reverse=True)
+    shift_rows = []
+    for k in v2_order:
+        m = V2_META[k]
+        v1k = m["v1"]
+        r1 = v1_order.index(k) + 1
+        r2 = v2_order.index(k) + 1
+        delta = r1 - r2
+        s1 = index(v1k)
+        s2 = V2[k]["indexes"]["core_acc"]
+        comp = (V2[k].get("all") or {}).get("completion_rate", 1.0)
+        b_flip = (V2[k].get("suite:batch_drift") or {}).get("batch_flip_rate", 0.0)
+        if delta > 0:
+            s_html = f'<span class="shift-up">+{delta}</span>'
+        elif delta < 0:
+            s_html = f'<span class="shift-dn">{delta}</span>'
+        else:
+            s_html = '<span class="shift-eq">0</span>'
+        if k in ("mammoth1", "elephant1"):
+            note = "HTTP 422 on 58/80 multiturn_state cases (role:'tool'); 96.2 / 93.5 Arabic"
+        elif k == "gemini_decision1":
+            note = "17 HTTP 400 rejections (64-char key limit); 0.0% conjunction violations"
+        elif k == "pplx_v12":
+            note = "Strong Agentic (93.9) &amp; Contrast (96.7%); 8.3% batch-packing drift"
+        elif k == "span02":
+            note = "Multilingual #1 (94.5), 0.0% batch flip; high negation asymmetry (0.141)"
+        elif k == "jev_114":
+            note = "Lowest ECE on board (0.9%) and 0.0% option-order flip"
+        elif k == "d1_ultra":
+            note = "Highest Core (94.0), Prob Skill (84.6), Agentic (94.3); 0.0% batch flip"
+        elif k == "msft_d1":
+            note = "0.0% option-order flip and 0.0% batch-packing drift"
+        elif k == "drex_max":
+            note = "Highest paired contrast accuracy (98.3%); steady #3"
+        elif k == "glide":
+            note = "Second on Core (93.6) and Prob Skill (84.1); steady #2"
+        elif k == "pplx_flash_v12":
+            note = "Fastest (301 ms) and cheapest ($0.006/1k) model on the board"
+        else:
+            note = f"Completion {100 * comp:.1f}%, batch flip {100 * b_flip:.1f}%"
+        v1_link = f'/models/{slugs[v1k]}/' if v1k in slugs else "/"
+        shift_rows.append(
+            f'<tr>'
+            f'<td class="m">{logo_maker(m["maker"])}<a href="{v1_link}"><b>{e(m["label"])}</b></a> <small>{e(m["maker"])}</small></td>'
+            f'<td>#{r1} <small>({fidx(s1)})</small></td>'
+            f'<td>#{r2} <small>({fidx(s2)})</small></td>'
+            f'<td>{s_html}</td>'
+            f'<td class="m"><small>{note}</small></td>'
+            f'</tr>'
+        )
+
+    top_k = dec_models[0]
+    top_label = V2_META[top_k]["label"]
+    top_core = fidx(V2[top_k]["indexes"]["core_acc"])
+    top_rk = f"{sig_models[top_k]['rank_min']}–{sig_models[top_k]['rank_max']}" if top_k in sig_models else "1–8"
+    v1_ties = sum(1 for b in BENCHES if bench_standing(b)[1])
+
+    article_url = f"{SITE}/blog/v2-private/"
+    li_share = f"https://www.linkedin.com/sharing/share-offsite/?url={article_url}"
+    article_title = "System One Bench v2.0: Moving to a Sealed Private Vault"
+    article_desc = (
+        f"Why we replaced public Hugging Face splits with {n_cases:,} sealed private cases ({n_questions:,} decisions) "
+        f"under zero data retention, full results for 18 models, and what changed from v1 to v2."
+    )
+
+    article_body = f"""{BLOG_CSS}
+<article>
+<div class="post-head">
+  <p class="eyebrow"><a href="/blog/">Blog</a> / Release</p>
+  <h1>{e(article_title)}</h1>
+  <p class="lede">{e(article_desc)}</p>
+  <div class="post-meta">
+    <span>4 December 2026</span>
+    <span>7 min read</span>
+    <span>Eval vault <code>sha256:{e(eval_sha)}</code></span>
+    <span>ZDR enforced</span>
+  </div>
+  <div class="share-row">
+    <a class="share-btn pri" href="/">Open live v2.0 leaderboard</a>
+    <button class="share-btn" type="button" id="copy-link">Copy article link</button>
+    <a class="share-btn" href="{li_share}" target="_blank" rel="noopener">Share on LinkedIn</a>
+  </div>
+</div>
+
+<div class="tiles">
+  {tile("Sealed evaluation set", f"{n_cases:,} cases", f"{n_questions:,} decisions across 17 suites")}
+  {tile("Models evaluated", str(len(ordered)), f"{len(dec_models)} System One + {len(base_models)} chat JSON baselines")}
+  {tile("Top Core Index", top_core, f"{e(top_label)}, bootstrap rank {top_rk}")}
+  {tile("Public vault hashes", f"<code>{e(eval_sha)}</code>", f"Plus {n_canary} canary cases (<code>{e(canary_sha)}</code>)")}
+</div>
+
+<figure class="blog-media">
+  <video src="/media/system-one-v2.mp4" poster="/media/system-one-v2-poster.png" controls muted playsinline preload="metadata" aria-label="System One Bench v2.0 Private launch reel"></video>
+  <figcaption>16-second overview: why v1 saturated, how the sealed ZDR vault works, calibration vs. chat baselines, and the v2.0 tracks.</figcaption>
+</figure>
+
+<div class="prose">
+  <h2>1. Why v1 broke</h2>
+  <p>System One Bench v1 measured 39 decision models on 22 public datasets from Hugging Face. That worked for launch, when nobody had a common ruler for fast classification and routing APIs. Six months later, public splits stopped separating models cleanly:</p>
+  <ul>
+    <li><b>Statistical ties everywhere:</b> {v1_ties} of {len(BENCHES)} v1 benchmarks ended in a statistical tie for first place. On the v1 Text Index, the top 10 models sat within 2.4 points of each other.</li>
+    <li><b>Visible contamination signals:</b> Our median-polish outlier check flagged {len(FLAGS)} model-dataset cells where a model scored at least 10 points and 3.5 standard deviations above what its other scores predicted.</li>
+    <li><b>Scoring bugs we wanted to fix openly:</b> Auditing v1 uncovered three real bugs in <code>score.py</code>: failed API calls fell back to <code>argmax = 0</code> (giving accidental credit when option 0 was gold), <code>all.macro_f1</code> pooled heterogeneous label spaces across suites, and <code>ece()</code> dropped predictions with <code>conf == 0.0</code>.</li>
+  </ul>
+  <p>We archived v1 in full at <a href="/benchmarks/">/benchmarks/</a> and promoted <b>System One Bench v2.0 Private</b> to the main leaderboard. Every v1 scoring bug is fixed in the open <a href="https://github.com/alilibx/system-one-bench/blob/main/v2/scorer.py"><code>v2/scorer.py</code></a> engine.</p>
+
+  <h2>2. Open spec, private vault</h2>
+  <p>Keeping test cases secret only works if everything around them is inspectable. v2.0 splits the benchmark down a hard line:</p>
+  <ul>
+    <li><b>Public in <code>alilibx/system-one-bench</code>:</b> The full suite specification, exact scoring and bootstrap code, runner with Zero Data Retention enforcement, 19 public dev samples, per-suite aggregate scores, and the pre-run SHA-256 lockfile (<a href="/data.lock.json"><code>data.lock.json</code></a>).</li>
+    <li><b>Sealed in a private vault:</b> The {n_cases:,} <code>eval</code> cases ({n_questions:,} decisions), a {n_canary}-case quarterly <code>canary</code> holdout (<code>sha256:{e(canary_sha)}</code>) for drift detection, and raw per-case predictions.</li>
+    <li><b>Multi-family blind verification:</b> Every private case was drafted under ZDR across distinct model families and cross-verified blindly by a different family before admission (78.1% pre-filter consensus; disagreements were discarded rather than patched).</li>
+    <li><b>Hard ZDR in code:</b> <a href="https://github.com/alilibx/system-one-bench/blob/main/v2/runner.py"><code>v2/runner.py</code></a> rejects <code>:free</code> routes outright and injects <code>provider.data_collection = "deny"</code> on every OpenRouter request.</li>
+  </ul>
+</div>
+
+<div class="wide-block">
+  <div class="card">
+    <table>
+      <tr><th class="m">Dimension</th><th class="m">v1 Public (Archived)</th><th class="m">v2.0 Private (Live Default)</th></tr>
+      <tr><td class="m"><b>Test data</b></td><td class="m">22 public Hugging Face splits</td><td class="m">17 sealed private suites ({n_cases:,} cases, {n_questions:,} decisions) + {n_canary} canary</td></tr>
+      <tr><td class="m"><b>Contamination control</b></td><td class="m">Post-hoc outlier flags ({len(FLAGS)} flagged)</td><td class="m">Private vault, pre-run SHA-256 lock, ZDR enforced on every call</td></tr>
+      <tr><td class="m"><b>Primary metrics</b></td><td class="m">Accuracy, Macro-F1, ECE</td><td class="m">Core Acc, Probabilistic Skill (NLL/Brier), Acc @ 80% coverage, AURC, RPS</td></tr>
+      <tr><td class="m"><b>New failure probes</b></td><td class="m">None</td><td class="m">Option-order flips, minimal-edit counterfactuals, probability laws, 16-Q batch drift</td></tr>
+      <tr><td class="m"><b>Agentic &amp; Arabic coverage</b></td><td class="m">Generic NLI / sentiment + MSA Arabic</td><td class="m">MCP tool gates, trace judging, cascade routing, PR diffs, 5 Arabic dialects + Arabizi</td></tr>
+      <tr><td class="m"><b>Rankings &amp; failures</b></td><td class="m">Point ranks; failed calls fell back to option 0</td><td class="m">5,000-resample cluster-paired bootstrap rank ranges; failed calls strictly wrong</td></tr>
+    </table>
+  </div>
+  <p class="wide-cap">Structural comparison between v1 Public and v2.0 Private.</p>
+</div>
+
+<div class="prose">
+  <h2>3. Full v2.0 Private results</h2>
+  <p>We ran 16 dedicated System One decision models and 2 plain chat LLM baselines in strict JSON mode (<code>GPT-4o mini</code> and <code>GPT-4.1 mini</code>) on the exact same frozen {n_cases:,} cases. Notice the <b>Rank CI</b> column: the top eight decision models sit inside a tight statistical band on Core Accuracy (<code>91.8</code> to <code>94.0</code>), so the differentiators that actually matter in production are <b>Probabilistic Skill</b>, <b>Acc @ 80% coverage</b> (System 1 → System 2 escalation), <b>robustness</b>, <b>latency</b>, and <b>cost</b>.</p>
+</div>
+
+<div class="wide-block">
+  <div class="card">
+    <table>
+      <tr>
+        <th>Rank CI</th><th class="m">Model</th><th>Core</th><th>Prob Skill</th><th>Acc@80%</th><th>Agentic</th><th>Arabic</th><th>ECE</th><th>Opt Flip</th><th>Batch Flip</th><th>p50 (c=1)</th><th>$/1k</th>
+      </tr>
+      {v2_rows}
+    </table>
+  </div>
+  <p class="wide-cap">All 18 models evaluated on sealed split <code>eval</code> (<code>sha256:{e(eval_sha)}</code>). Rank CI is the 95% cluster-paired bootstrap rank range across 5,000 resamples. Latency is sequential single-stream median (c=1, n=40). Failed API calls count as wrong.</p>
+</div>
+
+<div class="prose">
+  <h2>4. v1 Public vs. v2.0 Private: who moved and why</h2>
+  <p>Fourteen decision models ran on both v1 Public and v2.0 Private. Comparing their relative rank within that shared 14-model cohort shows that removing public splits and adding agentic, multi-turn, and robustness checks reshuffles the board meaningfully:</p>
+</div>
+
+<div class="wide-block">
+  <div class="card">
+    <table>
+      <tr><th class="m">Model (14 shared)</th><th>v1 Public rank</th><th>v2.0 Private rank</th><th>Shift</th><th class="m">What drove the move</th></tr>
+      {''.join(shift_rows)}
+    </table>
+  </div>
+  <p class="wide-cap">Relative ranks within the 14 decision models evaluated on both v1 Public and v2.0 Private. <code>d1.2-ultra</code> and <code>d1.3-ultra</code> are new in v2.0.</p>
+</div>
+
+<div class="prose">
+  <ul>
+    <li><b>Biggest climbers:</b> <code>Span-02</code> (+5), <code>Gemini Decision 1</code> (+4), <code>Jev 1.14</code> (+4), <code>d1-ultra</code> (+3), <code>Microsoft-Decision-1</code> (+3), and <code>Drex v2.0</code> (+3). Models that previously trailed on public Hugging Face splits jumped when every prompt was unseen and dialectal Arabic, tool routing, and multi-turn state tracking counted equally.</li>
+    <li><b>Why <code>Decider V1.2</code> moved from #1 to #7 (shared):</b> It remains strong on Agentic Control (93.9) and minimal-edit counterfactuals (96.7%) with 0.0% conjunction violations, but showed 8.3% batch-packing drift and lower calibration skill (77.0) than the top group.</li>
+    <li><b>Why <code>Mammoth 1</code> and <code>Elephant 1</code> dropped 8 spots:</b> Both actually excelled on Arabic (96.2 and 93.5) and Agentic Control (92.6 and 92.2). Their Core drop is almost entirely due to Baseten’s OpenRouter endpoint returning <code>HTTP 422</code> on 58 of 80 <code>multiturn_state</code> cases containing <code>role: "tool"</code> messages (96.4% overall completion). Similarly, <code>Gemini Decision 1</code> lost 17 cases (97.2% completion) to a 64-character question-key limit (<code>HTTP 400</code>). Under v2’s rule, schema rejections are penalized honestly instead of silently skipped.</li>
+  </ul>
+
+  <h2>5. Decision models vs. “just prompt a chat LLM for JSON”</h2>
+  <p>The most common question we hear from engineering teams is whether dedicated System One models beat a cheap chat model forced into JSON mode. On identical frozen cases under ZDR, the gap is not close:</p>
+  <ul>
+    <li><b>Accuracy (+16 to +29 pts):</b> The top six decision models score <code>93.0–94.0</code> Core vs. <code>77.4</code> for <code>GPT-4o mini</code> and <code>64.5</code> for <code>GPT-4.1 mini</code> (whose completion rate fell to 79.7% because of malformed JSON outputs on multi-question schemas).</li>
+    <li><b>Calibration (+85 to +93 Prob Skill):</b> Top decision models reach <code>81.0–84.6</code> Probabilistic Skill (and <code>0.9%–3.7%</code> ECE). <code>GPT-4o mini</code> scored <b>&minus;8.1</b>—worse than uniform guessing on NLL/Brier because its self-reported probabilities are severely overconfident.</li>
+    <li><b>Latency &amp; cost (6&times;–8&times; faster, 15&times;–70&times; cheaper):</b> Sequential median latency is <code>301–498 ms</code> across the fast decision models vs. <code>2,154–2,337 ms</code> for the chat baselines, at <code>$0.006–$0.037</code> per 1,000 calls vs. <code>$0.184–$0.439</code>.</li>
+  </ul>
+
+  <h2>6. Failure modes v1 never saw</h2>
+  <p>Track B introduces four behavioral stress tests that run the same underlying decision under controlled perturbations. They exposed sharp architectural differences even among models tied on Core Accuracy:</p>
+  <ul>
+    <li><b>Batch-question drift (1Q vs. 16Q):</b> Packing an identical question alongside 15 unrelated questions flipped <b>8.3%</b> of <code>Decider V1.2</code> answers, <b>6.7%</b> of <code>Gemini Decision 1</code> answers, and <b>30.0%–31.7%</b> of chat baseline answers—while <code>d1-ultra</code>, <code>Microsoft-Decision-1</code>, <code>Span-02</code>, <code>Drex v2.0</code>, <code>Mammoth 1</code>, and <code>Elephant 1</code> recorded <b>0.0% drift</b>.</li>
+    <li><b>Conjunction law violations (<code>P(A&and;B) &le; min(P(A), P(B))</code>):</b> <code>Gemini Decision 1</code> and <code>Decider V1.2</code> had <b>0.0%</b> violations, whereas <code>GPT-6 Luna Decisions</code> violated the probability bound <b>17.2%</b> of the time and <code>Microsoft-Decision-1</code> / <code>Decider Flash V1.2</code> violated it <b>13.8%</b> of the time.</li>
+    <li><b>Option-order flips:</b> Shuffling choice labels flipped <b>0.0%</b> of answers on <code>Microsoft-Decision-1</code> and <code>Jev 1.14</code>, and <b>1.0%</b> on <code>Gemini Decision 1</code>, compared to <b>13.0%</b> on <code>GPT-6 Luna Decisions</code> and <b>19.0%</b> on both chat baselines.</li>
+    <li><b>Selective System 1 &rarr; System 2 escalation:</b> When routing the 20% lowest-confidence decisions to a slow reasoner (<code>Acc @ 80% coverage</code>), <code>d1.2-ultra</code> reaches <b>97.7%</b> and <code>d1-ultra</code> / <code>GLiDE</code> reach <b>97.6%</b>—confirming that native decision probabilities actually know when to escalate.</li>
+    <li><b>Minimal-edit counterfactuals:</b> <code>Drex Max</code> achieved <b>98.3%</b> paired contrast accuracy (getting both sides of a single-clause flip right), followed by <code>d1.2-ultra</code> and <code>Decider V1.2</code> at <b>96.7%</b>.</li>
+  </ul>
+
+  <h2>7. What comes next (v2.1) &amp; how to verify</h2>
+  <p>Everything needed to audit our methodology or test your own model against the public dev split is live in the repository:</p>
+  <pre>git clone https://github.com/alilibx/system-one-bench
+python3 -m v2.vault validate --vault v2/dev_samples --split dev
+python3 -m unittest v2/tests/test_v2.py -v</pre>
+  <p>Next up for <b>v2.1</b>: sealed Private Vision suites (UI state verification, messy receipts and forms, multi-image before/after diffs, and bounding-box grounding) plus our optional Omnimodal track (audio triage, multi-page PDF policy audits, and short-clip video checks). If you build a System One decision model and want an official ZDR run on the private vault, open an issue on <a href="https://github.com/alilibx/system-one-bench">GitHub</a>.</p>
+</div>
+</article>
+<script>
+(function(){{
+  var b = document.getElementById("copy-link");
+  if (!b) return;
+  b.addEventListener("click", function(){{
+    var url = "{article_url}";
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(url).then(function(){{
+        b.textContent = "Copied link";
+        setTimeout(function(){{ b.textContent = "Copy article link"; }}, 2000);
+      }});
+    }}
+  }});
+}})();
+</script>
+"""
+    u_article = page("blog/v2-private", f"{article_title}: System One Bench", article_desc, article_body)
+
+    index_desc = "Dispatches, release notes, and empirical analysis from System One Bench."
+    index_body = f"""{BLOG_CSS}
+<p class="eyebrow">System One Bench</p>
+<h1>Blog</h1>
+<p class="lede">Release notes, methodology deep dives, and empirical findings from our evaluations of decision models.</p>
+<div class="post-list">
+  <a class="post-item" href="/blog/v2-private/">
+    <div class="post-date">4 Dec 2026<br>7 min read</div>
+    <div>
+      <div class="post-title">{e(article_title)}</div>
+      <p class="post-summary">{e(article_desc)}</p>
+      <div class="post-tags">Release &middot; 18 models &middot; 1,315 sealed cases &middot; v1 vs v2</div>
+    </div>
+  </a>
+</div>
+"""
+    u_index = page("blog", "Blog: System One Bench", index_desc, index_body)
+    return [u_index, u_article]
+
+
 urls = [SITE + "/"]
+urls += blog_pages()
 urls += [model_page(k) for k in runs]
 urls += [compare_page(a, b) for i, a in enumerate(text_rank) for b in text_rank[i + 1:]]
 urls += [hub_page()] + [bench_page(b) for b in BENCHES]
@@ -584,6 +945,11 @@ urls += [hub_page()] + [bench_page(b) for b in BENCHES]
                                  + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 # shields.io endpoint badges for the README: https://img.shields.io/endpoint?url=https://systemonebench.dev/badge/<name>.json
 badges = {"models": ("models", str(len(runs)))}
+if V2:
+    v2_dec = sorted([k for k in V2 if not V2_META.get(k, {}).get("baseline")],
+                    key=lambda k: (V2[k].get("indexes") or {}).get("core_acc") or -1, reverse=True)
+    if v2_dec:
+        badges["v2-leader"] = ("v2.0 private leader", f"{V2_META[v2_dec[0]]['label']} · {fidx(V2[v2_dec[0]]['indexes']['core_acc'])}")
 if text_rank:
     badges["text-leader"] = ("text leader", f"{MODELS[text_rank[0]]['label']} · {fidx(index(text_rank[0]))}")
 if vision_rank:
